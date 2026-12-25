@@ -41,6 +41,7 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
     deco_frame_opts = set(catalog.get("decoFrameOptions", []))
     deco_motif_opts = set(catalog.get("decoMotifOptions", []))
     finish_opts = set(catalog.get("surfaceFinishOptions", []))
+    cam_opts = set(catalog.get("cameraMotionOptions", []))
     trans_types = set(catalog.get("transitionTypes", []))
     easing_types = set(catalog.get("easingTypes", []))
 
@@ -121,6 +122,12 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
             sf = params.get("surfaceFinish")
             if sf is not None and finish_opts and sf not in finish_opts:
                 errors.append(f"{label}: invalid surfaceFinish {sf!r}")
+            ad = params.get("autoDice")
+            if ad is not None and not isinstance(ad, bool):
+                errors.append(f"{label}: autoDice={ad!r} must be a boolean")
+            cm = params.get("cameraMotion")
+            if cm is not None and cam_opts and cm not in cam_opts:
+                errors.append(f"{label}: invalid cameraMotion {cm!r}")
             for pk, pv in params.items():
                 if pk in param_ranges:
                     lo, hi = param_ranges[pk]

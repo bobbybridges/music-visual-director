@@ -87,19 +87,20 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
             cuePulse,
           );
 
-          // Sweeping brass searchlight cones behind towers
+          // Sweeping brass searchlight cones counter-paired & steered by melody & brightness
           if (beamSweep > 0.02) {
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
             for (let i = 0; i < 4; i++) {
               const bx = width * (0.14 + (i / 3) * 0.72);
-              const sway = Math.sin(sceneTime * (0.45 + i * 0.11) + i * 1.6) * 0.55 * beamSweep
-                + (pointer.x - 0.5) * 0.5 * beamSweep;
-              const angle = -Math.PI * 0.5 + sway * 0.75;
+              const pairDir = i < 2 ? 1 : -1;
+              const sway = Math.sin(sceneTime * (0.38 + (i % 2) * 0.14) + i * 0.8) * 0.42 * beamSweep * pairDir
+                + (audio.dominantPitch - 0.5) * 0.48 * beamSweep * pairDir;
+              const angle = -Math.PI * 0.5 + sway * 0.72;
               const len = height * 1.15;
-              const spread = 0.05 + audio.mid * 0.04;
+              const spread = 0.045 + audio.mid * 0.065 + audio.spectralCentroid * 0.025;
               const grad = ctx.createLinearGradient(bx, height, bx + Math.cos(angle) * len, height + Math.sin(angle) * len);
-              grad.addColorStop(0, palette.css(palette.accent, 0.22 + cuePulse * 0.16));
+              grad.addColorStop(0, palette.css(palette.accent, 0.2 + audio.mid * 0.18));
               grad.addColorStop(1, palette.css(palette.accent, 0));
               ctx.fillStyle = grad;
               ctx.beginPath();
@@ -113,17 +114,18 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
             ctx.restore();
           }
 
-          // Back skyline terraced silhouettes
+          // Back skyline terraced silhouettes — each tower is a live architectural pipe-organ band
           const spec = litWindows ? audio.spectrum : null;
           const centerIdx = Math.floor(towerCount / 2);
           const slotW = width / towerCount;
           for (let i = 0; i < towerCount; i++) {
             if (i === centerIdx) continue;
             const distFromCenter = Math.abs(i - centerIdx) / Math.max(1, centerIdx);
-            const sp = audio.spectrum[(i * 11) % 96] ?? 0.25;
+            const bandIdx = Math.floor((1 - distFromCenter) * 62 + 8);
+            const sp = audio.spectrum[bandIdx] ?? 0.2;
             const tw = slotW * (0.86 - distFromCenter * 0.12);
             const tx = i * slotW + (slotW - tw) * 0.5;
-            const th = height * (0.34 + (1 - distFromCenter) * 0.24 + sp * 0.08 * params.intensity);
+            const th = height * (0.28 + (1 - distFromCenter) * 0.22 + sp * 0.24 * Math.min(1.6, params.intensity));
             drawZigguratSilhouette(
               ctx,
               tx,
@@ -132,16 +134,30 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
               th,
               3 + (i % 3),
               mixRgb(palette.bgRgb, palette.secondaryRgb, 0.16 + distFromCenter * 0.08, 1),
-              palette.css(palette.primary, 0.72),
+              palette.css(palette.primary, 0.72 + sp * 0.28),
               palette.accent,
               spec,
-              cuePulse * 0.7,
+              sp * 0.9,
             );
+            // Smooth bottom-to-top golden VU window ladder driven by each tower's spectrum band
+            if (litWindows) {
+              const rows = Math.max(4, Math.floor(th / 26));
+              const litRows = Math.round(sp * rows * 1.15);
+              const winW = Math.max(4, tw * 0.16);
+              for (let r = 0; r < rows; r++) {
+                const wy = height - 18 - r * 22;
+                if (wy < height - th + 28) break;
+                const on = r < litRows;
+                ctx.fillStyle = palette.css(palette.accent, on ? (0.48 + (r / rows) * 0.48) : 0.06);
+                ctx.fillRect(tx + tw * 0.28 - winW * 0.5, wy, winW, 9);
+                ctx.fillRect(tx + tw * 0.72 - winW * 0.5, wy, winW, 9);
+              }
+            }
           }
 
           // Hero Central Chrysler Tower with fluted terraced arch crown
           const heroW = Math.min(width * 0.24, 290);
-          const heroBaseH = height * 0.48;
+          const heroBaseH = height * (0.46 + audio.bass * 0.06);
           const heroTop = height - heroBaseH;
           const hcx = width * 0.5;
           drawZigguratSilhouette(
@@ -155,15 +171,17 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
             palette.accent,
             palette.accent,
             spec,
-            cuePulse,
+            audio.energy * 0.8,
           );
 
-          // Stacked fluted Chrysler crown arches
+          // Stacked fluted Chrysler crown arches with upward-cascading golden highlight wave
+          const crownWave = (sceneTime * 1.45) % crownTiers;
           for (let t = 0; t < crownTiers; t++) {
             const f = t / crownTiers;
             const arx = heroW * (0.36 * (1 - f * 0.62));
             const ary = (height * 0.075) * (1 - f * 0.35);
             const ay = heroTop - t * (height * 0.045);
+            const waveGlow = Math.max(0, 1 - Math.abs(crownWave - t) * 0.8);
             drawSteppedArch(
               ctx,
               hcx,
@@ -171,9 +189,9 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
               arx,
               ary,
               2,
-              t % 2 === 0 ? palette.accent : palette.primary,
-              mixRgb(palette.bgRgb, palette.accentRgb, 0.2 + (t % 2) * 0.14, 1),
-              1.6,
+              waveGlow > 0.35 ? palette.accent : (t % 2 === 0 ? palette.accent : palette.primary),
+              mixRgb(palette.bgRgb, palette.accentRgb, 0.16 + waveGlow * 0.36 + audio.mid * 0.14, 1),
+              1.4 + waveGlow * 1.2,
             );
             // Triangular starburst windows around each crown tier
             const winN = Math.max(3, 7 - t);
@@ -181,8 +199,8 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
               const wa = Math.PI + ((w + 0.5) / winN) * Math.PI;
               const wx = hcx + Math.cos(wa) * arx * 0.74;
               const wy = ay + Math.sin(wa) * ary * 0.72;
-              const lit = (audio.spectrum[(w * 7 + t * 13) % 100] ?? 0.3) + cuePulse * 0.4;
-              ctx.fillStyle = palette.css(palette.accent, clamp(0.3 + lit * 0.7, 0.25, 1));
+              const lit = (audio.spectrum[(w * 7 + t * 13) % 100] ?? 0.25) + waveGlow * 0.45;
+              ctx.fillStyle = palette.css(palette.accent, clamp(0.22 + lit * 0.78, 0.2, 1));
               ctx.beginPath();
               ctx.moveTo(wx, wy - 6);
               ctx.lineTo(wx + 4, wy + 2);
@@ -192,11 +210,33 @@ export const CAT12_ARTDECO: SceneDefinition[] = [
             }
           }
 
-          // Needle spire & pulsing starburst beacon
+          // Needle spire, live gilded Art Deco radio broadcast waveform & pulsing beacon
           const needleBase = heroTop - crownTiers * height * 0.045;
-          const needleTop = Math.max(height * 0.06, needleBase - height * (0.14 + cuePulse * 0.04));
+          const needleTop = Math.max(height * 0.06, needleBase - height * (0.14 + audio.treble * 0.035));
           drawPinstripeRule(ctx, hcx, needleBase, hcx, needleTop, palette.primary, palette.accent, 4, 1.4);
-          drawStarburstMedallion(ctx, hcx, needleTop, 16 + cuePulse * 14, 8, sceneTime * 0.35, palette.primary, palette.accent, 1.3);
+          // Live concentric broadcast radio wave arcs tracing audio.waveform outward from spire tip
+          ctx.save();
+          const wfLen = audio.waveform.length;
+          for (let ring = 0; ring < 3; ring++) {
+            const ph = ((sceneTime * 0.48 + ring / 3) % 1);
+            const rr = 22 + ph * Math.min(width, height) * 0.34;
+            ctx.strokeStyle = palette.css(ring % 2 === 0 ? palette.accent : palette.primary, (1 - ph) * 0.55);
+            ctx.lineWidth = 1.6 - ph * 0.8;
+            ctx.beginPath();
+            for (let i = 0; i <= 64; i++) {
+              const u = i / 64;
+              const ang = -Math.PI + u * Math.PI;
+              const sample = audio.waveform[Math.floor(u * (wfLen - 1))] ?? 0;
+              const r = rr + sample * (18 + audio.energy * 26) * (1 - ph * 0.4);
+              const px = hcx + Math.cos(ang) * r;
+              const py = needleTop + Math.sin(ang) * r * 0.58;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+          drawStarburstMedallion(ctx, hcx, needleTop, 16 + audio.energy * 12, 8, sceneTime * 0.3, palette.primary, palette.accent, 1.3);
 
           // Expanding starburst flares on click / phrase cue
           for (let i = flares.length - 1; i >= 0; i--) {

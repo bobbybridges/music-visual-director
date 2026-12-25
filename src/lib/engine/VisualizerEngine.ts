@@ -1,20 +1,26 @@
 import {
   DEFAULT_SCENE_PARAMS,
   type AudioFeatures,
+  type AudioFocus,
   type CueTransition,
   type CustomParamValues,
+  type DecoFrameStyle,
+  type DecoMotifStyle,
+  type NumericSceneParams,
+  type PaletteColors,
   type PointerState,
   type SceneDefinition,
   type SceneParams,
   type SelfTestError,
   type SelfTestResult,
 } from '../types';
-import { getPaletteColors } from '../palettes';
+import { PALETTE_LIST, getPaletteColors } from '../palettes';
 import { AudioAnalyzer } from '../audio/AudioAnalyzer';
 import { JazzSynthDemo } from '../audio/JazzSynthDemo';
 import { Canvas2DHost } from '../renderers/Canvas2DHost';
 import { WebGLShaderHost } from '../renderers/WebGLShaderHost';
 import { Three3DHost } from '../renderers/Three3DHost';
+import { NEUTRAL_CAMERA_POSE, Stage3DCamera, type CameraRigPose } from '../renderers/Stage3DCamera';
 import { renderArtDecoStageLayer } from '../renderers/ArtDecoLayer';
 import { renderSurfaceFinishOverlay } from '../renderers/SurfaceFinishLayer';
 import { isGeometricTransition, renderGeometricTransition } from '../renderers/GeometricTransitions';
@@ -28,6 +34,7 @@ export interface VisualizerEngineOptions {
   onSceneChange?: (scene: SceneDefinition) => void;
   onStageClick?: (x: number, y: number) => void;
   onStats?: (stats: { fps: number; audio: AudioFeatures; sceneId: string }) => void;
+  onDiceRolled?: (params: SceneParams) => void;
 }
 
 export class VisualizerEngine {
@@ -45,6 +52,7 @@ export class VisualizerEngine {
   private readonly host2D: Canvas2DHost;
   private readonly hostGL: WebGLShaderHost;
   private readonly host3D: Three3DHost;
+  private readonly stage3D: Stage3DCamera;
 
   private width = 1280;
   private height = 720;
@@ -103,26 +111,40 @@ export class VisualizerEngine {
   private onSceneChange?: (scene: SceneDefinition) => void;
   private onStageClick?: (x: number, y: number) => void;
   private onStats?: (stats: { fps: number; audio: AudioFeatures; sceneId: string }) => void;
+  private onDiceRolled?: (params: SceneParams) => void;
   private directorRipples: Array<{ x: number; y: number; life: number; color: string }> = [];
   private hideDirectorRipples = false;
-  private sceneElapsed = 0;
   private totalElapsed = 0;
   private lastUserPointerTime = -10;
   private autoClickCooldown = 0;
-  private camZoom = 1.03;
-  private camZoomVel = 0;
-  private camRoll = 0;
-  private camRollVel = 0;
-  private camPanX = 0;
-  private camPanY = 0;
-  private hitFlash = 0;
-  private invertFlash = 0;
+  private autoDiceCooldown = 0;
+  private prevRawEnergy = 0;
+  private energyEma = 0.18;
+  private diceRngState = 133791;
+  private diceCamSpinSign = 1;
+  private diceCamOffset: CameraRigPose = { yaw: 0, pitch: 0, roll: 0, panX: 0, panY: 0, zoom: 1 };
+  private diceCamTarget: CameraRigPose = { yaw: 0, pitch: 0, roll: 0, panX: 0, panY: 0, zoom: 1 };
+  private liveColorRgb: {
+    bg: [number, number, number];
+    primary: [number, number, number];
+    secondary: [number, number, number];
+    accent: [number, number, number];
+  } | null = null;
+  private diceMorph: {
+    elapsed: number;
+    duration: number;
+    fromNum: Partial<Record<keyof NumericSceneParams, number>>;
+    toNum: Partial<Record<keyof NumericSceneParams, number>>;
+    fromCustom: Record<string, number>;
+    toCustom: Record<string, number>;
+  } | null = null;
 
   constructor(container: HTMLElement, options: VisualizerEngineOptions) {
     this.container = container;
     this.onSceneChange = options.onSceneChange;
     this.onStageClick = options.onStageClick;
     this.onStats = options.onStats;
+    this.onDiceRolled = options.onDiceRolled;
 
     this.displayCanvas = document.createElement('canvas');
     this.displayCanvas.style.width = '100%';
@@ -151,6 +173,7 @@ export class VisualizerEngine {
     this.host2D = new Canvas2DHost(this.width, this.height, Math.min(this.dpr, 1.5));
     this.hostGL = new WebGLShaderHost(this.width, this.height);
     this.host3D = new Three3DHost(this.width, this.height);
+    this.stage3D = new Stage3DCamera(this.width, this.height);
 
     if (options.initialParams) {
       this.params = { ...this.params, ...options.initialParams };
@@ -266,6 +289,7 @@ export class VisualizerEngine {
     this.host2D.resize(w, h, dpr);
     this.hostGL.resize(w, h);
     this.host3D.resize(w, h);
+    this.stage3D.resize(this.displayCanvas.width, this.displayCanvas.height);
   }
 
   public setFixedSize(w: number, h: number, dpr = 1): void {
@@ -283,6 +307,7 @@ export class VisualizerEngine {
     this.host2D.resize(w, h, dpr);
     this.hostGL.resize(w, h);
     this.host3D.resize(w, h);
+    this.stage3D.resize(this.displayCanvas.width, this.displayCanvas.height);
   }
 
   public stepOfflineFrame(
@@ -365,6 +390,281 @@ export class VisualizerEngine {
     }
   }
 
+  private nextDiceRand(): number {
+    // Mulberry32 deterministic PRNG for reproducible offline exports & varied live playback
+    this.diceRngState = (this.diceRngState + 0x6d2b79f5) | 0;
+    let t = Math.imul(this.diceRngState ^ (this.diceRngState >>> 15), 1 | this.diceRngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  private hashSeed(str: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h | 0;
+  }
+
+  private hslToHex(hDeg: number, s: number, l: number): string {
+    const h = ((hDeg % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c * 0.5;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    const toByte = (v: number) => Math.max(0, Math.min(255, Math.round((v + m) * 255))).toString(16).padStart(2, '0');
+    return `#${toByte(r)}${toByte(g)}${toByte(b)}`;
+  }
+
+  private pickVaried(min: number, max: number, cur: number, step: number, r: () => number): number {
+    const span = max - min;
+    if (span <= 0) return min;
+    const minDelta = span * 0.28;
+    let best = cur;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const candidate = min + r() * span;
+      if (Math.abs(candidate - cur) >= minDelta) {
+        best = candidate;
+        break;
+      }
+      best = candidate;
+    }
+    const snapped = step > 0 ? Math.round(best / step) * step : best;
+    return Math.max(min, Math.min(max, Number(snapped.toFixed(3))));
+  }
+
+  private buildSmoothPalette(target: PaletteColors, dt: number): PaletteColors {
+    if (!this.liveColorRgb) {
+      this.liveColorRgb = {
+        bg: [...target.bgRgb],
+        primary: [...target.primaryRgb],
+        secondary: [...target.secondaryRgb],
+        accent: [...target.accentRgb],
+      };
+      return target;
+    }
+    const k = Math.min(1, dt * 7.5);
+    const lerpTriple = (cur: [number, number, number], dst: [number, number, number]) => {
+      cur[0] += (dst[0] - cur[0]) * k;
+      cur[1] += (dst[1] - cur[1]) * k;
+      cur[2] += (dst[2] - cur[2]) * k;
+    };
+    lerpTriple(this.liveColorRgb.bg, target.bgRgb);
+    lerpTriple(this.liveColorRgb.primary, target.primaryRgb);
+    lerpTriple(this.liveColorRgb.secondary, target.secondaryRgb);
+    lerpTriple(this.liveColorRgb.accent, target.accentRgb);
+
+    const toHex = (rgb: [number, number, number]) =>
+      `#${rgb.map((v) => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0')).join('')}`;
+    const bgHex = toHex(this.liveColorRgb.bg);
+    const priHex = toHex(this.liveColorRgb.primary);
+    const secHex = toHex(this.liveColorRgb.secondary);
+    const accHex = toHex(this.liveColorRgb.accent);
+    return {
+      ...target,
+      bg: bgHex,
+      primary: priHex,
+      secondary: secHex,
+      accent: accHex,
+      bgRgb: [...this.liveColorRgb.bg],
+      primaryRgb: [...this.liveColorRgb.primary],
+      secondaryRgb: [...this.liveColorRgb.secondary],
+      accentRgb: [...this.liveColorRgb.accent],
+    };
+  }
+
+  private computeCameraPose(mode: SceneParams['cameraMotion'], t: number, audio: AudioFeatures, dt: number): CameraRigPose {
+    // Smoothly glide Dice camera vantage offset toward latest target
+    const ck = Math.min(1, dt * 2.8);
+    this.diceCamOffset.yaw += (this.diceCamTarget.yaw - this.diceCamOffset.yaw) * ck;
+    this.diceCamOffset.pitch += (this.diceCamTarget.pitch - this.diceCamOffset.pitch) * ck;
+    this.diceCamOffset.roll += (this.diceCamTarget.roll - this.diceCamOffset.roll) * ck;
+    this.diceCamOffset.panX += (this.diceCamTarget.panX - this.diceCamOffset.panX) * ck;
+    this.diceCamOffset.panY += (this.diceCamTarget.panY - this.diceCamOffset.panY) * ck;
+    this.diceCamOffset.zoom += (this.diceCamTarget.zoom - this.diceCamOffset.zoom) * ck;
+
+    const m = mode ?? 'orbit';
+    if (m === 'off') return NEUTRAL_CAMERA_POSE;
+
+    const dir = this.diceCamSpinSign;
+    const is3D = this.activeScene?.meta.engine === 'three3d';
+    if (m === 'pan') {
+      return {
+        yaw: Math.sin(t * 0.24 * dir) * 0.16 + this.diceCamOffset.yaw * 0.45,
+        pitch: Math.cos(t * 0.19) * 0.14 + this.diceCamOffset.pitch * 0.45,
+        roll: Math.sin(t * 0.15) * 0.04 + this.diceCamOffset.roll * 0.4,
+        panX: Math.sin(t * 0.28 * dir) * 0.24 + this.diceCamOffset.panX * 0.5,
+        panY: Math.cos(t * 0.19) * 0.16 + this.diceCamOffset.panY * 0.5,
+        zoom: Math.max(0.85, Math.min(1.42, 1.14 + Math.sin(t * 0.22) * 0.06 + audio.bass * 0.04 + (this.diceCamOffset.zoom - 1) * 0.4)),
+      };
+    }
+    if (m === 'cinema') {
+      return {
+        yaw: (is3D ? t * 0.34 * dir : Math.sin(t * 0.36 * dir) * 0.42) + this.diceCamOffset.yaw,
+        pitch: Math.sin(t * 0.23 + 0.7) * 0.32 + this.diceCamOffset.pitch,
+        roll: Math.sin(t * 0.18 * dir) * 0.12 + this.diceCamOffset.roll,
+        panX: Math.sin(t * 0.27 * dir + 0.5) * 0.20 + this.diceCamOffset.panX,
+        panY: Math.cos(t * 0.21) * 0.14 + this.diceCamOffset.panY,
+        zoom: Math.max(0.82, Math.min(1.48, 1.12 + Math.sin(t * 0.29) * 0.15 + audio.bass * 0.05 + (this.diceCamOffset.zoom - 1) * 0.7)),
+      };
+    }
+    // Default: 'orbit'
+    return {
+      yaw: (is3D ? t * 0.26 * dir : Math.sin(t * 0.32 * dir) * 0.32) + this.diceCamOffset.yaw * 0.75,
+      pitch: Math.sin(t * 0.21 + 0.8) * 0.21 + this.diceCamOffset.pitch * 0.75,
+      roll: Math.sin(t * 0.17 * dir) * 0.07 + this.diceCamOffset.roll * 0.6,
+      panX: Math.sin(t * 0.25 * dir) * 0.11 + this.diceCamOffset.panX * 0.65,
+      panY: Math.cos(t * 0.18) * 0.08 + this.diceCamOffset.panY * 0.65,
+      zoom: Math.max(0.84, Math.min(1.42, 1.06 + Math.sin(t * 0.24) * 0.10 + audio.bass * 0.04 + (this.diceCamOffset.zoom - 1) * 0.65)),
+    };
+  }
+
+  public rollDice(smooth = true): SceneParams {
+    const r = () => this.nextDiceRand();
+
+    // Always choose a noticeably different palette & bold vivid color chord (zero white BG flashes!)
+    const otherPalettes = PALETTE_LIST.filter((p) => p.id !== this.params.palette);
+    const chosenPal = (otherPalettes.length > 0 ? otherPalettes : PALETTE_LIST)[Math.floor(r() * Math.max(1, otherPalettes.length || PALETTE_LIST.length))];
+    const colorStrategy = r();
+    let customColors: [string, string, string, string] | undefined;
+    let nextHueShift = 0;
+
+    if (colorStrategy < 0.35) {
+      // Fresh high-contrast harmonically generated 4-color chord (dark safe BG!)
+      const baseH = r() * 360;
+      const spread = r() < 0.5 ? 120 + r() * 60 : 40 + r() * 55;
+      customColors = [
+        this.hslToHex(baseH, 0.38 + r() * 0.22, 0.04 + r() * 0.045),
+        this.hslToHex(baseH, 0.8 + r() * 0.16, 0.52 + r() * 0.1),
+        this.hslToHex(baseH + spread, 0.78 + r() * 0.18, 0.5 + r() * 0.12),
+        this.hslToHex(baseH + spread * 0.5 + 180, 0.72 + r() * 0.24, 0.84 + r() * 0.1),
+      ];
+      nextHueShift = 0;
+    } else if (colorStrategy < 0.75) {
+      customColors = undefined;
+      const delta = (45 + r() * 135) * (r() < 0.5 ? -1 : 1);
+      nextHueShift = Math.round((((this.params.hueShift + delta + 540) % 360) - 180));
+    } else {
+      customColors = undefined;
+      nextHueShift = 0;
+    }
+
+    const frames: DecoFrameStyle[] = ['none', 'proscenium', 'chrysler-arch', 'ziggurat-corner', 'marquee-double', 'diamond-keyline'];
+    const motifs: DecoMotifStyle[] = ['none', 'sunburst-rays', 'fan-scales', 'chevron-weave', 'diamond-lattice', 'compass-halo'];
+    const focuses: AudioFocus[] = ['full', 'bass', 'lowMid', 'mid', 'highMid', 'treble', 'beat'];
+    const otherFocuses = focuses.filter((f) => f !== this.params.audioFocus);
+    const otherFrames = frames.slice(1).filter((f) => f !== this.params.decoFrame);
+    const otherMotifs = motifs.slice(1).filter((m) => m !== this.params.decoMotif);
+
+    const rotSign = r() < 0.65 ? (this.params.rotation >= 0 ? -1 : 1) : (r() < 0.5 ? 1 : -1);
+    const numTargets: Partial<Record<keyof NumericSceneParams, number>> = {
+      complexity: this.pickVaried(0.15, 1.0, this.params.complexity, 0.01, r),
+      scale: this.pickVaried(0.65, 1.62, this.params.scale, 0.01, r),
+      symmetry: this.pickVaried(0.0, 1.0, this.params.symmetry, 0.01, r),
+      rotation: Number((rotSign * (0.32 + r() * 1.48)).toFixed(2)),
+      speed: this.pickVaried(0.55, 1.85, this.params.speed, 0.01, r),
+      intensity: this.pickVaried(0.78, 1.52, this.params.intensity, 0.01, r),
+      bloom: this.pickVaried(0.14, 0.82, this.params.bloom, 0.01, r),
+      trail: this.pickVaried(0.0, 0.60, this.params.trail, 0.01, r),
+      hueShift: nextHueShift,
+    };
+
+    const discretePatch: Partial<SceneParams> = {
+      palette: chosenPal.id,
+      customColors,
+      audioFocus: otherFocuses[Math.floor(r() * otherFocuses.length)] ?? 'full',
+      decoFrame: r() < 0.6 ? otherFrames[Math.floor(r() * otherFrames.length)] : 'none',
+      decoMotif: r() < 0.5 ? otherMotifs[Math.floor(r() * otherMotifs.length)] : 'none',
+      decoAccent: Number((0.35 + r() * 0.6).toFixed(2)),
+      decoLineWeight: Number((0.75 + r() * 1.65).toFixed(2)),
+    };
+
+    // Aggressively vary custom scene controls so each Dice hit feels genuinely new
+    const fromCustom: Record<string, number> = {};
+    const toCustom: Record<string, number> = {};
+    const customDiscrete: CustomParamValues = {};
+    const defs = this.activeScene?.meta.customParams ?? [];
+    const curCustom = this.params.custom ?? {};
+    for (const def of defs) {
+      if (def.type === 'range') {
+        const curVal = Number(curCustom[def.key] ?? def.default);
+        fromCustom[def.key] = curVal;
+        toCustom[def.key] = this.pickVaried(def.min, def.max, curVal, def.step, r);
+      } else if (def.type === 'select') {
+        if (def.options.length > 1 && r() < 0.85) {
+          const curStr = String(curCustom[def.key] ?? def.default);
+          const others = def.options.filter((o) => o.value !== curStr);
+          customDiscrete[def.key] = others[Math.floor(r() * others.length)].value;
+        }
+      } else if (def.type === 'toggle') {
+        if (r() < 0.55) {
+          customDiscrete[def.key] = !Boolean(curCustom[def.key] ?? def.default);
+        }
+      }
+    }
+
+    // Shift 3D camera vantage smoothly too!
+    if (r() < 0.5) this.diceCamSpinSign = (this.diceCamSpinSign === 1 ? -1 : 1);
+    this.diceCamTarget = {
+      yaw: (r() - 0.5) * 0.55,
+      pitch: (r() - 0.5) * 0.36,
+      roll: (r() - 0.5) * 0.14,
+      panX: (r() - 0.5) * 0.24,
+      panY: (r() - 0.5) * 0.18,
+      zoom: 0.96 + r() * 0.26,
+    };
+
+    const mergedCustom: CustomParamValues = { ...curCustom, ...customDiscrete };
+    this.params = { ...this.params, ...discretePatch, custom: mergedCustom };
+
+    let targetResult: SceneParams;
+    if (smooth) {
+      const fromNum: Partial<Record<keyof NumericSceneParams, number>> = {};
+      const cleanToNum: Partial<Record<keyof NumericSceneParams, number>> = {};
+      for (const [k, v] of Object.entries(numTargets) as Array<[keyof NumericSceneParams, number | undefined]>) {
+        if (typeof v === 'number') {
+          fromNum[k] = this.params[k];
+          cleanToNum[k] = v;
+        }
+      }
+      this.diceMorph = {
+        elapsed: 0,
+        duration: 0.55,
+        fromNum,
+        toNum: cleanToNum,
+        fromCustom,
+        toCustom,
+      };
+      targetResult = {
+        ...this.params,
+        ...cleanToNum,
+        custom: { ...mergedCustom, ...toCustom },
+      };
+    } else {
+      const cleanToNum: Partial<Record<keyof NumericSceneParams, number>> = {};
+      for (const [k, v] of Object.entries(numTargets) as Array<[keyof NumericSceneParams, number | undefined]>) {
+        if (typeof v === 'number') cleanToNum[k] = v;
+      }
+      this.diceMorph = null;
+      this.params = {
+        ...this.params,
+        ...cleanToNum,
+        custom: { ...mergedCustom, ...toCustom },
+      };
+      targetResult = this.getParams();
+    }
+
+    this.onDiceRolled?.(targetResult);
+    return targetResult;
+  }
+
   public getActiveScene(): SceneDefinition | null {
     return this.activeScene;
   }
@@ -406,12 +706,12 @@ export class VisualizerEngine {
 
     this.activeScene = def;
     this.sceneTime = 0;
-    this.sceneElapsed = 0;
-    this.camZoom = 1.045;
-    this.camZoomVel = 0.25;
+    this.diceMorph = null;
+    this.autoDiceCooldown = 0.85;
+    this.diceRngState = (this.hashSeed(def.meta.id) ^ Math.round(this.showClockTime * 10 + 1337)) | 0;
 
     // Seed fresh scene-specific custom defaults when entering a new scene.
-    // Keep modular Art Deco frame/motif sticky across manual browsing unless explicitly overridden.
+    // Keep modular Art Deco frame/motif & Auto-Dice sticky across manual browsing unless explicitly overridden.
     const defaultsCustom = this.buildDefaultCustom(def);
     const stickyDeco = {
       decoFrame: this.params.decoFrame ?? 'none',
@@ -419,6 +719,8 @@ export class VisualizerEngine {
       decoAccent: this.params.decoAccent ?? 0.6,
       decoLineWeight: this.params.decoLineWeight ?? 1.25,
       surfaceFinish: this.params.surfaceFinish ?? 'studio',
+      autoDice: this.params.autoDice ?? false,
+      cameraMotion: this.params.cameraMotion ?? 'orbit',
     };
     if (applyDefaults && def.meta.defaultParams) {
       this.params = {
@@ -429,6 +731,8 @@ export class VisualizerEngine {
         decoAccent: def.meta.defaultParams.decoAccent !== undefined ? def.meta.defaultParams.decoAccent : stickyDeco.decoAccent,
         decoLineWeight: def.meta.defaultParams.decoLineWeight !== undefined ? def.meta.defaultParams.decoLineWeight : stickyDeco.decoLineWeight,
         surfaceFinish: def.meta.defaultParams.surfaceFinish !== undefined ? def.meta.defaultParams.surfaceFinish : stickyDeco.surfaceFinish,
+        autoDice: def.meta.defaultParams.autoDice !== undefined ? def.meta.defaultParams.autoDice : stickyDeco.autoDice,
+        cameraMotion: def.meta.defaultParams.cameraMotion !== undefined ? def.meta.defaultParams.cameraMotion : stickyDeco.cameraMotion,
         custom: { ...defaultsCustom, ...(def.meta.defaultParams.custom ?? {}) },
       };
     } else {
@@ -525,76 +829,83 @@ export class VisualizerEngine {
     this.pointer.clickPulse = Math.max(0, this.pointer.clickPulse - dt * 2.1);
 
     this.totalElapsed += dt;
-    this.sceneElapsed += dt;
     this.autoClickCooldown = Math.max(0, this.autoClickCooldown - dt);
+    this.autoDiceCooldown = Math.max(0, this.autoDiceCooldown - dt);
 
     const audio = this.audio.sample(dt, this.params.audioFocus, this.params.reactivity);
     const beatTriggered = audio.beatPulse > 0.78 && this.prevBeatPulse <= 0.78;
     this.prevBeatPulse = audio.beatPulse;
 
-    // Autonomous musical pointer steers parallax, lenses & gravity when user isn't hovering
-    if (this.audio.getMode() !== 'idle' && (this.hideDirectorRipples || this.totalElapsed - this.lastUserPointerTime > 1.5)) {
-      const tx = Math.max(0.16, Math.min(0.84, 0.5 + audio.cues.orientationAngle * 0.26 + Math.sin(audio.cues.barPhase * Math.PI * 2) * 0.14));
-      const ty = Math.max(0.16, Math.min(0.84, 0.5 - (audio.dominantPitch - 0.5) * 0.34 + Math.cos(this.totalElapsed * 0.85) * 0.1));
-      const lerpK = Math.min(1, dt * 3.8);
+    // Auto-Dice literally triggers the exact same full Dice roll on abrupt musical hits (1.8s cooldown)
+    const energyJump = audio.rawEnergy - this.prevRawEnergy;
+    const energyRatio = audio.rawEnergy / Math.max(0.04, this.energyEma);
+    if (
+      this.params.autoDice &&
+      this.audio.getMode() !== 'idle' &&
+      !this.transition.active &&
+      this.autoDiceCooldown <= 0
+    ) {
+      const isAbrupt =
+        (audio.spectralFlux > 0.44 && energyRatio > 1.28 && audio.rawEnergy > 0.12) ||
+        (energyJump > 0.11 && audio.rawEnergy > 0.16) ||
+        (audio.cues.phraseHit && audio.cues.bassHit && audio.energy > 0.52);
+      if (isAbrupt) {
+        this.rollDice(true);
+        this.autoDiceCooldown = 1.8;
+      }
+    }
+    this.prevRawEnergy = audio.rawEnergy;
+    this.energyEma += (audio.rawEnergy - this.energyEma) * Math.min(1, dt * 1.4);
+
+    // Advance smooth Auto-Dice / Dice parameter interpolation
+    if (this.diceMorph) {
+      this.diceMorph.elapsed += dt;
+      const u = Math.min(1, this.diceMorph.elapsed / Math.max(0.05, this.diceMorph.duration));
+      const e = applyEasing(u, 'easeInOutCubic');
+      const nextParams: Partial<SceneParams> = {};
+      for (const [k, target] of Object.entries(this.diceMorph.toNum) as Array<[keyof NumericSceneParams, number]>) {
+        const start = this.diceMorph.fromNum[k] ?? target;
+        (nextParams as Record<string, number>)[k] = start + (target - start) * e;
+      }
+      const nextCustom: CustomParamValues = { ...(this.params.custom ?? {}) };
+      for (const [ck, target] of Object.entries(this.diceMorph.toCustom)) {
+        const start = this.diceMorph.fromCustom[ck] ?? target;
+        nextCustom[ck] = start + (target - start) * e;
+      }
+      this.params = { ...this.params, ...nextParams, custom: nextCustom };
+      if (u >= 1) this.diceMorph = null;
+    }
+
+    // Gentle autonomous musical pointer for smooth parallax, sunbeams & lenses (never spamming clicks)
+    if (this.audio.getMode() !== 'idle' && (this.hideDirectorRipples || this.totalElapsed - this.lastUserPointerTime > 1.8)) {
+      const tx = Math.max(0.2, Math.min(0.8, 0.5 + audio.cues.orientationAngle * 0.22 + Math.sin(audio.cues.barPhase * Math.PI * 2) * 0.1));
+      const ty = Math.max(0.2, Math.min(0.8, 0.5 - (audio.dominantPitch - 0.5) * 0.24 + Math.cos(this.totalElapsed * 0.45) * 0.08));
+      const lerpK = Math.min(1, dt * 1.8);
       this.pointer.x += (tx - this.pointer.x) * lerpK;
       this.pointer.y += (ty - this.pointer.y) * lerpK;
       this.pointer.ndcX = this.pointer.x * 2 - 1;
       this.pointer.ndcY = 1 - this.pointer.y * 2;
-      if (this.autoClickCooldown <= 0 && (audio.cues.phraseHit || (audio.cues.bassHit && audio.cues.midHit))) {
+      if (this.autoClickCooldown <= 0 && audio.cues.phraseHit) {
         this.pointer.justClicked = true;
-        this.pointer.clickPulse = 1.0;
+        this.pointer.clickPulse = 0.85;
         this.pointer.clickX = this.pointer.x;
         this.pointer.clickY = this.pointer.y;
         this.pointer.clickCount++;
-        this.autoClickCooldown = 0.85;
+        this.autoClickCooldown = 3.5;
       }
     }
 
-    // Evolving live harmonic color breathing steered by pitch & phrase drift
-    const liveHueShift =
-      this.params.hueShift +
-      audio.cues.harmonicHue * 0.75 * Math.min(1.4, this.params.reactivity) +
-      Math.sin(this.sceneElapsed * 0.65) * 18 * Math.min(1, this.params.reactivity);
-    const palette = getPaletteColors(this.params.palette, liveHueShift, this.params.customColors);
+    // Smooth liquid stage-lighting crossfade of palette colors (seizure-safe bold shifts!)
+    const liveHueShift = this.params.hueShift + audio.cues.harmonicHue * 0.32 * Math.min(1, this.params.reactivity);
+    const rawPalette = getPaletteColors(this.params.palette, liveHueShift, this.params.customColors);
+    const palette = this.buildSmoothPalette(rawPalette, dt);
 
-    // Elastic musical time-warp: scenes physically surge forward on kick/horn hits & breathe in quiet gaps
-    const grooveSurge = 0.55 + audio.energy * 0.8 + audio.beatPulse * 1.55 + audio.cues.midPulse * 0.95 + audio.cues.treblePulse * 0.65;
-    const timeScale = 1 + (grooveSurge - 1) * Math.min(1.25, this.params.reactivity * 0.78);
-    this.sceneTime += dt * Math.max(0.05, this.params.speed) * timeScale;
+    // Smooth, silky musical time flow responding gracefully to energy & bass swell
+    const flow = 0.82 + audio.energy * 0.45 + audio.cues.bassPulse * 0.18;
+    this.sceneTime += dt * Math.max(0.05, this.params.speed) * flow;
 
-    // Physics-sprung kinetic stage camera
-    const reactK = Math.min(1.25, this.params.reactivity);
-    if (audio.cues.bassHit || beatTriggered) {
-      this.camZoomVel += (0.55 + audio.energy * 0.65) * reactK;
-    }
-    if (audio.cues.midHit) {
-      this.camRollVel += audio.cues.orientationSign * (0.22 + audio.mid * 0.28) * reactK;
-    }
-    const targetZoom = 1.035 + audio.energy * 0.035;
-    this.camZoomVel += (targetZoom - this.camZoom) * 42 * dt;
-    this.camZoomVel *= Math.exp(-8.5 * dt);
-    this.camZoom = Math.max(1.02, Math.min(1.18, this.camZoom + this.camZoomVel * dt));
-
-    const targetRoll = audio.cues.orientationAngle * 0.032;
-    this.camRollVel += (targetRoll - this.camRoll) * 32 * dt;
-    this.camRollVel *= Math.exp(-7.5 * dt);
-    this.camRoll = Math.max(-0.085, Math.min(0.085, this.camRoll + this.camRollVel * dt));
-
-    const panTargX = Math.sin(this.totalElapsed * 0.55) * 0.014 * reactK;
-    const panTargY = Math.cos(this.totalElapsed * 0.42) * 0.012 * reactK;
-    this.camPanX += (panTargX - this.camPanX) * Math.min(1, dt * 3.0);
-    this.camPanY += (panTargY - this.camPanY) * Math.min(1, dt * 3.0);
-
-    // Beat-locked phrase accent flash & brief climax invert punch
-    if (audio.cues.phraseHit) {
-      this.hitFlash = Math.max(this.hitFlash, 0.55);
-    }
-    if (audio.cues.energyState === 'climax' && audio.cues.trebleHit && this.invertFlash <= 0) {
-      this.invertFlash = 0.075;
-    }
-    this.hitFlash = Math.max(0, this.hitFlash - dt * 2.8);
-    this.invertFlash = Math.max(0, this.invertFlash - dt);
+    const cameraMotion = this.params.cameraMotion ?? 'orbit';
+    const cameraPose = this.computeCameraPose(cameraMotion, this.totalElapsed, audio, dt);
 
     const finish = this.params.surfaceFinish ?? 'studio';
     const effectiveParams: SceneParams = (finish === 'archival-crisp' || finish === 'plotter-paper')
@@ -610,19 +921,22 @@ export class VisualizerEngine {
         this.packCustomVec(this.activeScene, custom);
         this.hostGL.render(audio, effectiveParams, palette, this.sceneTime, dt, this.pointer, this.customVec);
       } else if (engine === 'three3d') {
-        this.host3D.render(audio, effectiveParams, palette, this.sceneTime, dt, beatTriggered, this.pointer, custom);
+        this.host3D.render(audio, effectiveParams, palette, this.sceneTime, dt, beatTriggered, this.pointer, custom, cameraPose);
       }
     }
     this.pointer.justClicked = false;
 
-    // Composite to visible display canvas (with transitions)
+    // Composite to visible display canvas (with transitions & universal 3D perspective camera rig)
     const dctx = this.displayCtx;
     dctx.save();
     dctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     dctx.globalCompositeOperation = 'source-over';
     dctx.globalAlpha = 1;
 
-    const activeSrc = this.getActiveSourceCanvas();
+    const rawActiveSrc = this.getActiveSourceCanvas();
+    const activeSrc = (cameraMotion !== 'off' && this.activeScene && this.activeScene.meta.engine !== 'three3d')
+      ? this.stage3D.project(rawActiveSrc, cameraPose)
+      : rawActiveSrc;
 
     if (this.transition.active) {
       this.transition.elapsed += dt;
@@ -853,32 +1167,8 @@ export class VisualizerEngine {
       if (rawT >= 1) {
         this.transition.active = false;
       }
-    } else if (this.params.reactivity > 0.05) {
-      dctx.save();
-      dctx.translate(this.width * (0.5 + this.camPanX), this.height * (0.5 + this.camPanY));
-      dctx.rotate(this.camRoll);
-      dctx.scale(this.camZoom, this.camZoom);
-      dctx.drawImage(activeSrc, -this.width * 0.5, -this.height * 0.5, this.width, this.height);
-      dctx.restore();
     } else {
       dctx.drawImage(activeSrc, 0, 0, this.width, this.height);
-    }
-
-    // Crisp musical accent wash & brief McLaren optical invert on climax hits
-    if (this.hitFlash > 0.01) {
-      dctx.save();
-      dctx.globalAlpha = this.hitFlash * 0.16;
-      dctx.fillStyle = palette.accent;
-      dctx.fillRect(0, 0, this.width, this.height);
-      dctx.restore();
-    }
-    if (this.invertFlash > 0.005) {
-      dctx.save();
-      dctx.globalCompositeOperation = 'difference';
-      dctx.globalAlpha = 0.72;
-      dctx.fillStyle = '#ffffff';
-      dctx.fillRect(0, 0, this.width, this.height);
-      dctx.restore();
     }
 
     // Modular Art Deco architectural frame & geometric linework stage layer
@@ -1032,6 +1322,7 @@ export class VisualizerEngine {
     this.host2D.dispose();
     this.hostGL.dispose();
     this.host3D.dispose();
+    this.stage3D.dispose();
     this.displayCanvas.remove();
   }
 }

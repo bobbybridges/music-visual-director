@@ -109,6 +109,7 @@ export class TimelinePanel {
         <div class="topbar-spacer"></div>
         <span class="time-readout" data-role="time">0:00 / 0:00</span>
         <select class="select" style="max-width:155px" data-role="preset-select">
+          <option value="/shows/christmas-holiday-reel.show.json">Christmas Holiday Reel (4:04)</option>
           <option value="/shows/groovin-hard.show.json">Groovin' Hard · 65-Scene (5s)</option>
           <option value="/shows/visual-music-masters.show.json">Visual Music Masters (9)</option>
           <option value="/shows/mclaren-visual-music.show.json">Norman McLaren (6)</option>

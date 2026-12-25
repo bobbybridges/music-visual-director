@@ -120,7 +120,15 @@ export type DecoMotifStyle =
   | 'diamond-lattice'
   | 'compass-halo';
 
-export type SurfaceFinish = 'studio' | 'archival-crisp' | 'plotter-paper' | 'film-celluloid';
+export type SurfaceFinish =
+  | 'studio'
+  | 'archival-crisp'
+  | 'plotter-paper'
+  | 'film-celluloid'
+  | 'winter-snowfall'
+  | 'holiday-garland';
+
+export type CameraMotionMode = 'off' | 'orbit' | 'pan' | 'cinema';
 
 export interface SceneParams extends NumericSceneParams {
   palette: string;
@@ -132,6 +140,8 @@ export interface SceneParams extends NumericSceneParams {
   decoAccent?: number;     // 0..1
   decoLineWeight?: number; // 0.5..3
   surfaceFinish?: SurfaceFinish;
+  autoDice?: boolean;
+  cameraMotion?: CameraMotionMode;
 }
 
 export const DEFAULT_SCENE_PARAMS: SceneParams = {
@@ -153,6 +163,8 @@ export const DEFAULT_SCENE_PARAMS: SceneParams = {
   decoAccent: 0.6,
   decoLineWeight: 1.25,
   surfaceFinish: 'studio',
+  autoDice: false,
+  cameraMotion: 'orbit',
 };
 
 export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: number; step: number; label: string }> = {
@@ -169,6 +181,7 @@ export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: 
 };
 
 export type SceneCategory =
+  | 'holiday'
   | 'fischinger'
   | 'mclaren'
   | 'whitney'
@@ -191,6 +204,7 @@ export type SceneCategory =
   | 'shaders';
 
 export const CATEGORY_LABELS: Record<SceneCategory, string> = {
+  holiday: 'Holiday & Winter',
   fischinger: 'Oskar Fischinger',
   mclaren: 'Norman McLaren',
   whitney: 'John Whitney',

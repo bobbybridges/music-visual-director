@@ -20,8 +20,10 @@ import { CAT17_PBR3D } from './cat17-pbr3d';
 import { CAT18_GAUNTLET } from './cat18-gauntlet';
 import { CAT19_FISCHINGER } from './cat19-fischinger';
 import { CAT20_WHITNEY } from './cat20-whitney';
+import { CAT21_HOLIDAY } from './cat21-holiday';
 
 export const ALL_SCENES: SceneDefinition[] = [
+  ...CAT21_HOLIDAY,
   ...CAT19_FISCHINGER,
   ...CAT15_MCLAREN,
   ...CAT20_WHITNEY,

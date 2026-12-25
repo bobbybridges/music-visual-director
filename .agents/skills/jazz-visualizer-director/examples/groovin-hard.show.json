@@ -77,7 +77,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -116,7 +116,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -155,7 +155,7 @@
       },
       "transition": {
         "type": "chevron-louver-wipe",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -194,7 +194,7 @@
       },
       "transition": {
         "type": "ziggurat-iris",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -233,7 +233,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -278,8 +278,8 @@
         }
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.22,
+        "type": "shape-morph",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -318,7 +318,7 @@
       },
       "transition": {
         "type": "deco-fan-unfold",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -357,7 +357,7 @@
       },
       "transition": {
         "type": "chevron-louver-wipe",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -403,7 +403,7 @@
       },
       "transition": {
         "type": "deco-fan-unfold",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -442,7 +442,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -487,7 +487,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -526,7 +526,7 @@
       },
       "transition": {
         "type": "ribbon-weave-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -565,7 +565,7 @@
       },
       "transition": {
         "type": "chevron-louver-wipe",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -607,8 +607,8 @@
         }
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.22,
+        "type": "kaleido-shard-morph",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -647,7 +647,7 @@
       },
       "transition": {
         "type": "deco-fan-unfold",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -693,7 +693,7 @@
       },
       "transition": {
         "type": "ziggurat-iris",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -732,7 +732,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -771,7 +771,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -810,7 +810,7 @@
       },
       "transition": {
         "type": "chevron-louver-wipe",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -853,7 +853,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -892,7 +892,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -931,7 +931,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -975,7 +975,7 @@
       },
       "transition": {
         "type": "ziggurat-iris",
-        "duration": 0.6,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1014,7 +1014,7 @@
       },
       "transition": {
         "type": "curtain-iris",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1058,7 +1058,7 @@
       },
       "transition": {
         "type": "ribbon-weave-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1097,7 +1097,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1143,7 +1143,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1182,7 +1182,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1221,7 +1221,7 @@
       },
       "transition": {
         "type": "ribbon-weave-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1260,7 +1260,7 @@
       },
       "transition": {
         "type": "deco-fan-unfold",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1307,7 +1307,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1351,7 +1351,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1390,7 +1390,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1429,7 +1429,7 @@
       },
       "transition": {
         "type": "ziggurat-iris",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1468,7 +1468,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1506,8 +1506,8 @@
         "bloom": 0.58
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.22,
+        "type": "shape-morph",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1553,7 +1553,7 @@
       },
       "transition": {
         "type": "chevron-louver-wipe",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1592,7 +1592,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1636,7 +1636,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1675,7 +1675,7 @@
       },
       "transition": {
         "type": "ribbon-weave-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1714,7 +1714,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1753,7 +1753,7 @@
       },
       "transition": {
         "type": "chevron-louver-wipe",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1799,7 +1799,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1838,7 +1838,7 @@
       },
       "transition": {
         "type": "ribbon-weave-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1877,7 +1877,7 @@
       },
       "transition": {
         "type": "diamond-tile-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1916,7 +1916,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -1959,7 +1959,7 @@
       },
       "transition": {
         "type": "ziggurat-iris",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2004,8 +2004,8 @@
         }
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.22,
+        "type": "shape-morph",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2044,7 +2044,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2085,7 +2085,7 @@
       },
       "transition": {
         "type": "zoom-blend",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2124,7 +2124,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2167,8 +2167,8 @@
         }
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.2,
+        "type": "ziggurat-iris",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2214,7 +2214,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.4,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2252,8 +2252,8 @@
         "bloom": 0.45
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.2,
+        "type": "shape-morph",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2300,7 +2300,7 @@
       },
       "transition": {
         "type": "deco-fan-unfold",
-        "duration": 0.55,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2339,7 +2339,7 @@
       },
       "transition": {
         "type": "ribbon-weave-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2378,7 +2378,7 @@
       },
       "transition": {
         "type": "ziggurat-iris",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2417,7 +2417,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2456,7 +2456,7 @@
       },
       "transition": {
         "type": "shape-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2495,7 +2495,7 @@
       },
       "transition": {
         "type": "kaleido-shard-morph",
-        "duration": 0.5,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2540,8 +2540,8 @@
         }
       },
       "transition": {
-        "type": "flash-cut",
-        "duration": 0.25,
+        "type": "diamond-tile-morph",
+        "duration": 0.72,
         "easing": "easeInOutCubic"
       },
       "automation": [
@@ -2581,7 +2581,7 @@
       },
       "transition": {
         "type": "zoom-blend",
-        "duration": 0.45,
+        "duration": 0.68,
         "easing": "easeInOutCubic"
       },
       "automation": [

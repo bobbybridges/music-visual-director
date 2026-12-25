@@ -402,26 +402,27 @@ export const ESCHER_DIORAMAS: SceneDefinition[] = [
           drawIsoBox(ctx, 2.35, 1.9, -0.8, 0.65, 2.4, 0.65, s, cx, cy, stoneTop, stoneLeft, stoneRight, ink, hatch);
           drawIsoBox(ctx, -2.75, 2.45, -1.65, 0.55, 2.95, 0.55, s, cx, cy, stoneTop, stoneLeft, stoneRight, ink, hatch);
 
-          // Glowing Gothic arch windows on both towers
-          const drawWindow = (wx: number, wy: number, wz: number) => {
+          // Glowing Gothic arch windows mapped bottom-to-top to instrument registers (sub, lowMid, mid, highMid)
+          const drawWindow = (wx: number, wy: number, wz: number, bandVal: number) => {
             const p = isoProject(wx, wy, wz, s, cx, cy);
-            const flicker = 0.72 + 0.28 * Math.sin(sceneTime * 3.5 + wx * 4);
+            const glow = 0.24 + bandVal * 0.92;
             ctx.save();
             ctx.fillStyle = lanternCol;
+            ctx.globalAlpha = Math.max(0.2, Math.min(1, glow));
             ctx.shadowColor = lanternCol;
-            ctx.shadowBlur = (10 + params.bloom * 18) * flicker;
+            ctx.shadowBlur = (8 + params.bloom * 22) * glow;
             ctx.beginPath();
-            ctx.arc(p[0], p[1] - s * 0.18, s * 0.16, Math.PI, 0);
-            ctx.lineTo(p[0] + s * 0.16, p[1] + s * 0.22);
-            ctx.lineTo(p[0] - s * 0.16, p[1] + s * 0.22);
+            ctx.arc(p[0], p[1] - s * 0.18, s * (0.15 + bandVal * 0.03), Math.PI, 0);
+            ctx.lineTo(p[0] + s * (0.15 + bandVal * 0.03), p[1] + s * 0.22);
+            ctx.lineTo(p[0] - s * (0.15 + bandVal * 0.03), p[1] + s * 0.22);
             ctx.closePath();
             ctx.fill();
             ctx.restore();
           };
-          drawWindow(-1.62, 3.0, -2.0);
-          drawWindow(-1.62, 1.5, -2.0);
-          drawWindow(2.0, 2.6, -2.0);
-          drawWindow(2.0, 1.1, -2.0);
+          drawWindow(-1.62, 3.0, -2.0, audio.highMid);
+          drawWindow(-1.62, 1.5, -2.0, audio.lowMid);
+          drawWindow(2.0, 2.6, -2.0, audio.mid);
+          drawWindow(2.0, 1.1, -2.0, audio.sub);
 
           // Draw aqueduct troughs with stone parapets
           const screenCh = chPts.map(([x, y, z]) => isoProject(x, y, z, s, cx, cy));
@@ -441,18 +442,18 @@ export const ESCHER_DIORAMAS: SceneDefinition[] = [
           ctx.lineWidth = s * 0.54;
           ctx.stroke();
 
-          // Luminous water bed inside the aqueduct
+          // Luminous water bed swelling smoothly with bass & sub energy
           ctx.strokeStyle = waterCol;
-          ctx.lineWidth = s * 0.34;
+          ctx.lineWidth = s * (0.31 + audio.bass * 0.1 + audio.sub * 0.06);
           ctx.stroke();
 
-          // Flowing water caustic streak lines along aqueduct
+          // Flowing water caustic streak lines accelerating gently with bass
           ctx.save();
           ctx.strokeStyle = foamCol;
-          ctx.lineWidth = s * 0.12;
-          ctx.globalAlpha = 0.65;
+          ctx.lineWidth = s * (0.1 + audio.energy * 0.06);
+          ctx.globalAlpha = 0.52 + audio.energy * 0.32;
           ctx.setLineDash([s * 0.55, s * 0.65]);
-          ctx.lineDashOffset = -sceneTime * s * 2.1 * flowRate * params.speed;
+          ctx.lineDashOffset = -sceneTime * s * (2.0 + audio.bass * 1.4) * flowRate * params.speed;
           ctx.stroke();
           ctx.setLineDash([]);
           ctx.restore();

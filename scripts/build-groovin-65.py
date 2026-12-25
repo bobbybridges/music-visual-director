@@ -347,6 +347,13 @@ for i, row in enumerate(RAW_CUES, 1):
         "params": params,
     }
     if ttype is not None:
+        # Never use jarring flash-cut transitions — glide smoothly with geometric morphs
+        if ttype == "flash-cut":
+            morph_cycle = ["deco-fan-unfold", "shape-morph", "diamond-tile-morph", "kaleido-shard-morph", "ribbon-weave-morph", "ziggurat-iris"]
+            ttype = morph_cycle[i % len(morph_cycle)]
+            tdur = 0.72
+        elif tdur < 0.65:
+            tdur = 0.68
         cue["transition"] = {"type": ttype, "duration": tdur, "easing": "easeInOutCubic"}
     # Ensure EVERY cue visibly evolves from start to finish with purposeful automation sweeps
     cue_auto = list(auto)

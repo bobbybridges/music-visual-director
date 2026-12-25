@@ -170,6 +170,38 @@ export const PALETTES: Record<string, PaletteDef> = {
     secondary: '#0891b2',
     accent: '#67e8f9',
   },
+  'holly-hearth': {
+    id: 'holly-hearth',
+    name: 'Holly Hearth',
+    bg: '#05130d',
+    primary: '#dc2626',
+    secondary: '#10b981',
+    accent: '#fde68a',
+  },
+  'winter-frost': {
+    id: 'winter-frost',
+    name: 'Winter Frost',
+    bg: '#040b18',
+    primary: '#38bdf8',
+    secondary: '#cbd5e1',
+    accent: '#f8fafc',
+  },
+  'gilded-noel': {
+    id: 'gilded-noel',
+    name: 'Gilded Noel',
+    bg: '#140408',
+    primary: '#f59e0b',
+    secondary: '#be123c',
+    accent: '#fef3c7',
+  },
+  'aurora-pine': {
+    id: 'aurora-pine',
+    name: 'Aurora Pine',
+    bg: '#031014',
+    primary: '#34d399',
+    secondary: '#fbbf24',
+    accent: '#a78bfa',
+  },
 };
 
 export const PALETTE_LIST: PaletteDef[] = Object.values(PALETTES);

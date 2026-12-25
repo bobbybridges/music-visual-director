@@ -1,7 +1,12 @@
 {
   "version": "1.0",
-  "sceneCount": 176,
+  "sceneCount": 182,
   "categories": [
+    {
+      "id": "holiday",
+      "label": "Holiday & Winter",
+      "count": 6
+    },
     {
       "id": "fischinger",
       "label": "Oskar Fischinger",
@@ -303,6 +308,46 @@
         "#0891b2",
         "#67e8f9"
       ]
+    },
+    {
+      "id": "holly-hearth",
+      "name": "Holly Hearth",
+      "colors": [
+        "#05130d",
+        "#dc2626",
+        "#10b981",
+        "#fde68a"
+      ]
+    },
+    {
+      "id": "winter-frost",
+      "name": "Winter Frost",
+      "colors": [
+        "#040b18",
+        "#38bdf8",
+        "#cbd5e1",
+        "#f8fafc"
+      ]
+    },
+    {
+      "id": "gilded-noel",
+      "name": "Gilded Noel",
+      "colors": [
+        "#140408",
+        "#f59e0b",
+        "#be123c",
+        "#fef3c7"
+      ]
+    },
+    {
+      "id": "aurora-pine",
+      "name": "Aurora Pine",
+      "colors": [
+        "#031014",
+        "#34d399",
+        "#fbbf24",
+        "#a78bfa"
+      ]
     }
   ],
   "paramRanges": {
@@ -376,7 +421,15 @@
     "studio",
     "archival-crisp",
     "plotter-paper",
-    "film-celluloid"
+    "film-celluloid",
+    "winter-snowfall",
+    "holiday-garland"
+  ],
+  "cameraMotionOptions": [
+    "off",
+    "orbit",
+    "pan",
+    "cinema"
   ],
   "transitionTypes": [
     "shape-morph",
@@ -405,6 +458,476 @@
     "sinePulse"
   ],
   "scenes": [
+    {
+      "id": "holiday-snowflake-crystal",
+      "name": "Dendritic Snowflake Crystal",
+      "category": "holiday",
+      "engine": "canvas2d",
+      "description": "High-precision hexagonal ice crystal unfurling recursively with musical harmony, framed by concentric winter halos, a live waveform frost aura, and orbiting micro-crystals.",
+      "tags": [
+        "holiday",
+        "christmas",
+        "winter",
+        "snowflake",
+        "crystal",
+        "geometry",
+        "flat-math"
+      ],
+      "energyRange": [
+        0.02,
+        0.92
+      ],
+      "bestFor": [
+        "piano intro",
+        "sleigh bells",
+        "delicate winter ballad",
+        "final resolve"
+      ],
+      "defaultParams": {
+        "palette": "winter-frost",
+        "bloom": 0.35,
+        "speed": 0.9,
+        "surfaceFinish": "winter-snowfall"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "branches",
+          "label": "Branch Depth",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "select",
+          "key": "symmetryFold",
+          "label": "Symmetry Fold",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6-Fold"
+            },
+            {
+              "value": "8",
+              "label": "8-Fold"
+            },
+            {
+              "value": "12",
+              "label": "12-Fold"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "frostDrift",
+          "label": "Frost Drift",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "select",
+          "key": "crystalStyle",
+          "label": "Crystal Form",
+          "default": "dendritic",
+          "options": [
+            {
+              "value": "dendritic",
+              "label": "Dendritic"
+            },
+            {
+              "value": "stellar",
+              "label": "Stellar"
+            },
+            {
+              "value": "fern",
+              "label": "Fern"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holiday-stained-glass-rose",
+      "name": "Cathedral Rose Window",
+      "category": "holiday",
+      "engine": "canvas2d",
+      "description": "Soaring Gothic Christmas rose window with ornate leadwork and jewel-toned petals illuminating like a pipe organ from bass core to treble outer lancets under sweeping sunbeams.",
+      "tags": [
+        "holiday",
+        "christmas",
+        "cathedral",
+        "stained-glass",
+        "gothic",
+        "organ",
+        "geometry"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "brass chorale",
+        "sacred ballad",
+        "gloria swell",
+        "cathedral climax"
+      ],
+      "defaultParams": {
+        "palette": "gilded-noel",
+        "bloom": 0.4,
+        "speed": 0.85,
+        "surfaceFinish": "winter-snowfall"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "petals",
+          "label": "Lancet Petals",
+          "min": 8,
+          "max": 24,
+          "step": 2,
+          "default": 16
+        },
+        {
+          "type": "range",
+          "key": "leadWeight",
+          "label": "Lead Weight",
+          "min": 0.5,
+          "max": 2.5,
+          "step": 0.1,
+          "default": 1.3
+        },
+        {
+          "type": "toggle",
+          "key": "cathedralRays",
+          "label": "Sunbeams",
+          "default": true
+        },
+        {
+          "type": "select",
+          "key": "glassMode",
+          "label": "Glass Palette",
+          "default": "nativity-gold",
+          "options": [
+            {
+              "value": "nativity-gold",
+              "label": "Nativity Gold"
+            },
+            {
+              "value": "winter-sapphire",
+              "label": "Winter Sapphire"
+            },
+            {
+              "value": "holly-ruby",
+              "label": "Holly Ruby"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holiday-snowglobe-village",
+      "name": "Alpine Snowglobe Village",
+      "category": "holiday",
+      "engine": "canvas2d",
+      "description": "Wes Anderson geometric Christmas village nestled inside an ornate brass-pedestal glass snowglobe with music-lit cafe windows, a circling holiday express train, chimney smoke, and swirling snow.",
+      "tags": [
+        "holiday",
+        "christmas",
+        "snowglobe",
+        "village",
+        "slice-of-life",
+        "train",
+        "cozy"
+      ],
+      "energyRange": [
+        0.02,
+        0.92
+      ],
+      "bestFor": [
+        "warm horn chorale",
+        "nostalgic waltz",
+        "holiday showcase",
+        "cozy finale"
+      ],
+      "defaultParams": {
+        "palette": "holly-hearth",
+        "bloom": 0.3,
+        "speed": 1,
+        "surfaceFinish": "studio"
+      },
+      "interactionHint": "Move pointer across the dome to swirl the snow.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "snowSwirl",
+          "label": "Snow Swirl",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "range",
+          "key": "villageDensity",
+          "label": "Chalets",
+          "min": 4,
+          "max": 10,
+          "step": 1,
+          "default": 7
+        },
+        {
+          "type": "range",
+          "key": "trainSpeed",
+          "label": "Train Speed",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "showPedestal",
+          "label": "Brass Pedestal",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "holiday-aurora-pines",
+      "name": "Aurora Pines & Mirror Lake",
+      "category": "holiday",
+      "engine": "canvas2d",
+      "description": "Luminous polar aurora borealis curtains undulating directly to the live waveform above layered snow-dusted evergreens and a shimmering frozen mirror lake.",
+      "tags": [
+        "holiday",
+        "winter",
+        "aurora",
+        "landscape",
+        "reflection",
+        "waveform",
+        "calm"
+      ],
+      "energyRange": [
+        0.02,
+        0.9
+      ],
+      "bestFor": [
+        "midnight ballad",
+        "ambient winter",
+        "silent night",
+        "peaceful interlude"
+      ],
+      "defaultParams": {
+        "palette": "aurora-pine",
+        "bloom": 0.45,
+        "speed": 0.85,
+        "surfaceFinish": "winter-snowfall"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "curtains",
+          "label": "Aurora Ribbons",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "range",
+          "key": "starDensity",
+          "label": "Star Density",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.75
+        },
+        {
+          "type": "range",
+          "key": "lakeReflect",
+          "label": "Lake Mirror",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "pineLayers",
+          "label": "Pine Layers",
+          "min": 2,
+          "max": 4,
+          "step": 1,
+          "default": 3
+        }
+      ]
+    },
+    {
+      "id": "holiday-cathedral-bells",
+      "name": "Cathedral Carillon Bells",
+      "category": "holiday",
+      "engine": "canvas2d",
+      "description": "Ornate Art Deco golden belfry housing swinging brass cathedral bells driven by separate frequency bands, emitting concentric golden acoustic shockwave rings through snowy midnight air.",
+      "tags": [
+        "holiday",
+        "christmas",
+        "bells",
+        "cathedral",
+        "chimes",
+        "art-deco",
+        "acoustic"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "tubular bells",
+        "chime climax",
+        "grand finale",
+        "majestic brass"
+      ],
+      "defaultParams": {
+        "palette": "gilded-noel",
+        "bloom": 0.35,
+        "speed": 1,
+        "surfaceFinish": "winter-snowfall"
+      },
+      "customParams": [
+        {
+          "type": "select",
+          "key": "bellCount",
+          "label": "Carillon Bells",
+          "default": "5",
+          "options": [
+            {
+              "value": "3",
+              "label": "3 Bells"
+            },
+            {
+              "value": "5",
+              "label": "5 Bells"
+            },
+            {
+              "value": "7",
+              "label": "7 Bells"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "swingDepth",
+          "label": "Swing Arc",
+          "min": 0.2,
+          "max": 1.4,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "ringDecay",
+          "label": "Ring Decay",
+          "min": 0.3,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.72
+        },
+        {
+          "type": "range",
+          "key": "snowDensity",
+          "label": "Snowfall",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6
+        }
+      ]
+    },
+    {
+      "id": "holiday-ornament-orrery",
+      "name": "Holiday Ornament Orrery 3D",
+      "category": "holiday",
+      "engine": "three3d",
+      "description": "Physically lit Three.js chandelier of glossy blown-glass crimson, emerald, and gold ornaments spiraling around glowing golden rings beneath a Bethlehem star and drifting 3D snow.",
+      "tags": [
+        "holiday",
+        "christmas",
+        "3d",
+        "pbr",
+        "ornaments",
+        "chandelier",
+        "tree"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "brass fanfare",
+        "gloria climax",
+        "holiday centerpiece",
+        "3d showcase"
+      ],
+      "defaultParams": {
+        "palette": "holly-hearth",
+        "bloom": 0.35,
+        "speed": 0.9,
+        "surfaceFinish": "winter-snowfall"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "orbitSpeed",
+          "label": "Orbit Speed",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "range",
+          "key": "ornamentTiers",
+          "label": "Tiers",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "candleWarmth",
+          "label": "Candle Warmth",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "select",
+          "key": "treeForm",
+          "label": "Formation",
+          "default": "spire",
+          "options": [
+            {
+              "value": "spire",
+              "label": "Spire"
+            },
+            {
+              "value": "chandelier",
+              "label": "Chandelier"
+            },
+            {
+              "value": "orrery",
+              "label": "Orrery"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "fischinger-optical-poem",
       "name": "An Optical Poem · 1938",

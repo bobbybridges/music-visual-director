@@ -25,6 +25,9 @@ export const CAT17_PBR3D: SceneDefinition[] = [
       let arches: import('three').Mesh[] = [];
       let floorMat: import('three').MeshStandardMaterial | null = null;
       let centerOrb: import('three').Mesh | null = null;
+      let haloRing: import('three').Mesh | null = null;
+      const waveHist = [0, 0, 0, 0, 0, 0];
+      let histAccum = 0;
       return {
         init({ THREE, scene, camera, palette }) {
           camera.position.set(0, 3.2, 16);
@@ -80,7 +83,7 @@ export const CAT17_PBR3D: SceneDefinition[] = [
             scene.add(lintel);
           }
 
-          // Floating brushed-brass acoustic monolith sphere at nave focal point
+          // Floating brushed-brass acoustic monolith sphere + rotating halo ring
           centerOrb = new THREE.Mesh(
             new THREE.SphereGeometry(1.65, 48, 32),
             new THREE.MeshStandardMaterial({ color: palette.primary, metalness: 0.92, roughness: 0.18 }),
@@ -88,37 +91,60 @@ export const CAT17_PBR3D: SceneDefinition[] = [
           centerOrb.position.set(0, 3.2, -3);
           centerOrb.castShadow = true;
           scene.add(centerOrb);
+
+          haloRing = new THREE.Mesh(
+            new THREE.TorusGeometry(2.55, 0.09, 20, 64),
+            new THREE.MeshStandardMaterial({ color: palette.accent, metalness: 0.96, roughness: 0.16 }),
+          );
+          haloRing.position.set(0, 3.2, -3);
+          scene.add(haloRing);
         },
-        update({ camera, audio, palette, sceneTime, pointer, custom }) {
+        update({ camera, audio, palette, sceneTime, dt, pointer, custom }) {
           const sunAngle = Number(custom.sunAngle ?? 0.35);
           const refl = Number(custom.waterReflect ?? 0.78);
           const bounce = Number(custom.pillarBounce ?? 0.35);
           if (sunLight) {
-            const a = sunAngle * 1.4 + Math.sin(sceneTime * 0.25) * 0.45 + (pointer.x - 0.5) * 0.9;
+            const a = sunAngle * 1.4 + Math.sin(sceneTime * 0.25) * 0.45 + (pointer.x - 0.5) * 0.6;
             sunLight.position.set(Math.sin(a) * 14, 12 + Math.cos(a) * 4, 8);
           }
           if (floorMat) {
             floorMat.roughness = Math.max(0.05, 1.0 - refl * 0.9);
           }
+          // Rolling acoustic wave propagating smoothly front-to-back down the 6 colonnade arches
+          histAccum += dt;
+          if (histAccum >= 0.085) {
+            histAccum = 0;
+            waveHist.pop();
+            waveHist.unshift(audio.energy);
+          }
           arches.forEach((col, i) => {
-            const sp = audio.spectrum[(i * 7) % 80] ?? 0;
-            col.scale.y = 0.85 + sp * 0.65 * Math.max(0.4, bounce) + audio.cues.midPulse * 0.22;
+            const archIdx = Math.floor(i / 2);
+            const echo = waveHist[archIdx] ?? 0;
+            const sp = audio.spectrum[(archIdx * 12) % 80] ?? 0;
+            col.scale.y = 0.88 + (echo * 0.38 + sp * 0.28) * Math.max(0.5, bounce);
             col.position.y = (9.5 * col.scale.y) * 0.5;
           });
           if (centerOrb) {
-            centerOrb.position.y = 3.2 + Math.sin(sceneTime * 1.4) * 0.65 + audio.cues.bassPulse * 1.1;
-            centerOrb.scale.setScalar(0.92 + audio.beatPulse * 0.38 + audio.cues.midPulse * 0.18);
+            centerOrb.position.y = 3.2 + Math.sin(sceneTime * 0.95) * 0.42 + audio.bass * 0.45;
+            centerOrb.scale.setScalar(0.95 + audio.bass * 0.14);
             const om = centerOrb.material as import('three').MeshStandardMaterial;
             om.color.set(palette.primary);
             om.emissive.set(palette.accent);
-            om.emissiveIntensity = 0.12 + audio.cues.treblePulse * 0.85;
+            om.emissiveIntensity = 0.1 + audio.mid * 0.35;
           }
-          // Dynamic architectural dolly & sweeping pan synced to the music
-          const orbitT = sceneTime * 0.36;
-          camera.position.x = Math.sin(orbitT) * 3.8 + (pointer.x - 0.5) * 3.0;
-          camera.position.y = 2.6 + Math.cos(orbitT * 0.7) * 1.4 + audio.cues.bassPulse * 0.65;
-          camera.position.z = 14.5 - Math.sin(orbitT * 0.5) * 4.5 - audio.cues.bassPulse * 1.8;
-          camera.lookAt(Math.sin(orbitT * 0.5) * 1.2, 3.2 + audio.cues.midPulse * 0.4, -3.5);
+          if (haloRing && centerOrb) {
+            haloRing.position.y = centerOrb.position.y;
+            haloRing.rotation.x = Math.PI * 0.38 + Math.sin(sceneTime * 0.55) * 0.35;
+            haloRing.rotation.y = sceneTime * 0.65;
+            haloRing.scale.setScalar(0.96 + audio.mid * 0.22);
+            (haloRing.material as import('three').MeshStandardMaterial).color.set(palette.accent);
+          }
+          // Silky continuous museum dolly sweep (zero jerky camera kicks!)
+          const orbitT = sceneTime * 0.28;
+          camera.position.x = Math.sin(orbitT) * 3.4;
+          camera.position.y = 2.8 + Math.cos(orbitT * 0.7) * 0.85;
+          camera.position.z = 14.8 - Math.sin(orbitT * 0.5) * 3.2;
+          camera.lookAt(Math.sin(orbitT * 0.4) * 0.8, 3.2, -3.5);
         },
       };
     },
@@ -201,23 +227,23 @@ export const CAT17_PBR3D: SceneDefinition[] = [
           const glow = Number(custom.goldGlow ?? 1.0);
           const spin = Number(custom.spinSpeed ?? 0.5);
           if (sculpture) {
-            sculpture.rotation.y += dt * (0.65 + audio.energy * 1.2 + audio.cues.midPulse * 1.4) * Math.max(0.3, spin);
-            sculpture.rotation.x = Math.sin(sceneTime * 0.7) * 0.42 + (pointer.y - 0.5) * 0.35;
-            sculpture.scale.setScalar(0.92 + audio.cues.bassPulse * 0.24);
+            sculpture.rotation.y += dt * (0.48 + audio.energy * 0.42) * Math.max(0.3, spin);
+            sculpture.rotation.x = Math.sin(sceneTime * 0.45) * 0.28 + (pointer.y - 0.5) * 0.2;
+            sculpture.scale.setScalar(0.96 + audio.bass * 0.12);
           }
           if (goldMat) {
-            goldMat.emissive.set(audio.cues.treblePulse > 0.5 ? palette.accent : palette.primary);
-            goldMat.emissiveIntensity = (0.32 + audio.cues.bassPulse * 2.2 + audio.cues.treblePulse * 1.2) * glow;
+            goldMat.emissive.set(palette.primary);
+            goldMat.emissiveIntensity = (0.3 + audio.bass * 0.85 + audio.mid * 0.55) * glow;
           }
           if (spot) {
-            spot.position.x = Math.sin(sceneTime * 0.6) * 8 + (pointer.x - 0.5) * 5;
-            spot.intensity = 65 + audio.energy * 85 + audio.cues.bassPulse * 55;
+            spot.position.x = Math.sin(sceneTime * 0.35) * 6.5;
+            spot.intensity = 70 + audio.energy * 48;
           }
-          // Sweeping gallery orbit around sculpture
-          camera.position.x = Math.sin(sceneTime * 0.42) * 5.2;
-          camera.position.z = Math.cos(sceneTime * 0.42) * 9.2 - audio.cues.bassPulse * 1.2;
-          camera.position.y = 2.6 + Math.sin(sceneTime * 0.55) * 1.2;
-          camera.lookAt(0, 2.7, 0);
+          // Smooth graceful museum turntable orbit
+          camera.position.x = Math.sin(sceneTime * 0.3) * 4.8;
+          camera.position.z = Math.cos(sceneTime * 0.3) * 9.5;
+          camera.position.y = 2.7 + Math.sin(sceneTime * 0.4) * 0.65;
+          camera.lookAt(0, 2.6, 0);
         },
       };
     },
@@ -242,6 +268,7 @@ export const CAT17_PBR3D: SceneDefinition[] = [
     },
     create3D: () => {
       const prisms: Array<import('three').Mesh> = [];
+      const rays: Array<import('three').Mesh> = [];
       let beamMat: import('three').MeshBasicMaterial | null = null;
       return {
         init({ THREE, scene, camera, palette }) {
@@ -292,30 +319,53 @@ export const CAT17_PBR3D: SceneDefinition[] = [
             prisms.push(m);
           });
 
-          beamMat = new THREE.MeshBasicMaterial({ color: palette.accent, transparent: true, opacity: 0.42 });
-          const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.28, 16, 12), beamMat);
+          beamMat = new THREE.MeshBasicMaterial({ color: 0xfff8e7, transparent: true, opacity: 0.42 });
+          const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 9, 12), beamMat);
           beam.rotation.z = Math.PI * 0.5;
-          beam.position.set(0, 1.5, 0);
+          beam.position.set(-4.5, 1.5, 0);
           scene.add(beam);
+
+          // 5-ray dispersive rainbow spectrum fan exiting the central prism
+          rays.length = 0;
+          const specCols = [0xff4d4d, 0xffa62b, 0xffe047, 0x2dd4bf, 0x60a5fa];
+          specCols.forEach((hex) => {
+            const mat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.46 });
+            const rMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.24, 9.5, 12), mat);
+            rMesh.geometry.translate(0, 4.75, 0);
+            rMesh.rotation.z = -Math.PI * 0.5;
+            rMesh.position.set(0.3, 1.5, 0);
+            scene.add(rMesh);
+            rays.push(rMesh);
+          });
         },
-        update({ camera, audio, palette, sceneTime, dt, custom }) {
+        update({ camera, audio, sceneTime, dt, custom }) {
           const iri = Number(custom.iridescence ?? 0.85);
           const spd = Number(custom.rotationSpeed ?? 0.6);
           prisms.forEach((p, idx) => {
-            p.rotation.y += dt * (0.75 + idx * 0.25 + audio.cues.midPulse * 1.8) * Math.max(0.4, spd);
-            p.rotation.x += dt * (0.28 + audio.cues.treblePulse * 0.9) * (idx % 2 === 0 ? 1 : -1);
-            p.position.y = 1.45 + Math.sin(sceneTime * 1.5 + idx * 2) * 0.42 + audio.cues.bassPulse * 0.65;
-            p.scale.setScalar(0.9 + audio.beatPulse * 0.26);
-            (p.material as import('three').MeshPhysicalMaterial).iridescence = Math.min(1, iri * (0.7 + audio.energy * 0.5));
+            p.rotation.y += dt * (0.42 + idx * 0.12) * Math.max(0.4, spd);
+            p.rotation.x += dt * 0.14 * (idx % 2 === 0 ? 1 : -1);
+            p.position.y = 1.45 + Math.sin(sceneTime * 1.1 + idx * 2) * 0.25 + audio.bass * 0.22;
+            p.scale.setScalar(0.96 + audio.mid * 0.1);
+            (p.material as import('three').MeshPhysicalMaterial).iridescence = Math.min(1, iri * (0.75 + audio.energy * 0.35));
           });
           if (beamMat) {
-            beamMat.color.set(audio.cues.treblePulse > 0.45 ? palette.secondary : palette.accent);
-            beamMat.opacity = 0.25 + audio.energy * 0.65 + audio.cues.bassPulse * 0.2;
+            beamMat.opacity = 0.28 + audio.energy * 0.45;
           }
-          camera.position.x = Math.sin(sceneTime * 0.38) * 6.5;
-          camera.position.z = Math.cos(sceneTime * 0.38) * 10.0 - audio.cues.bassPulse * 1.1;
-          camera.position.y = 3.2 + Math.sin(sceneTime * 0.5) * 1.1;
-          camera.lookAt(0, 1.5, 0);
+          // Open and sweep the 5-ray rainbow refraction fan smoothly with pitch & mid energy
+          const fanSpread = 0.16 + audio.mid * 0.22;
+          const tiltBias = (audio.dominantPitch - 0.5) * 0.22;
+          rays.forEach((r, i) => {
+            const offset = i - 2;
+            const bandVal = audio.spectrum[16 + i * 18] ?? 0.25;
+            r.rotation.z = -Math.PI * 0.5 + offset * fanSpread * 0.45 + tiltBias;
+            r.rotation.y = offset * fanSpread * 0.72 + Math.sin(sceneTime * 0.45) * 0.12;
+            const mat = r.material as import('three').MeshBasicMaterial;
+            mat.opacity = 0.22 + bandVal * 0.68;
+          });
+          camera.position.x = Math.sin(sceneTime * 0.28) * 5.8;
+          camera.position.z = Math.cos(sceneTime * 0.28) * 10.2;
+          camera.position.y = 3.2 + Math.sin(sceneTime * 0.35) * 0.65;
+          camera.lookAt(0.4, 1.5, 0);
         },
       };
     },
@@ -394,15 +444,20 @@ export const CAT17_PBR3D: SceneDefinition[] = [
             tines.push(tine);
           }
         },
-        update({ audio, dt, custom }) {
+        update({ camera, audio, sceneTime, dt, custom }) {
           const spd = Number(custom.drumSpeed ?? 1.0);
           const bounce = Number(custom.tineBounce ?? 1.0);
-          if (drum) drum.rotation.x += dt * 0.65 * spd * (0.7 + audio.energy * 0.6);
+          if (drum) drum.rotation.x += dt * 0.55 * spd * (0.7 + audio.energy * 0.5);
           tines.forEach((tine, idx) => {
             const sp = audio.spectrum[Math.floor((idx / 24) * 96)] ?? 0;
-            tine.rotation.x = -sp * 0.24 * bounce;
-            tine.position.y = 0.65 + sp * 0.1 * bounce;
+            tine.rotation.x = -sp * 0.28 * bounce;
+            tine.position.y = 0.65 + sp * 0.14 * bounce;
           });
+          // Gentle macro glide panning across the plucked steel comb
+          camera.position.x = Math.sin(sceneTime * 0.38) * 3.8;
+          camera.position.y = 3.8 + Math.cos(sceneTime * 0.3) * 0.6;
+          camera.position.z = 8.4 + Math.sin(sceneTime * 0.25) * 1.2;
+          camera.lookAt(Math.sin(sceneTime * 0.38) * 1.4, 0.9, 0.4);
         },
       };
     },
@@ -463,11 +518,11 @@ export const CAT17_PBR3D: SceneDefinition[] = [
           }
           scene.add(inst);
         },
-        update({ audio, sceneTime, dt, custom }) {
+        update({ camera, audio, sceneTime, dt, custom }) {
           if (!inst || !dummy) return;
           const m = Math.max(1, Math.round(Number(custom.modeM ?? 3)));
-          const n = Math.max(1, Math.round(Number(custom.modeN ?? 5))) + (audio.cues.phraseCount % 2);
-          const amp = 0.04 + audio.energy * 0.16;
+          const n = Math.max(1, Math.round(Number(custom.modeN ?? 5))) + (Math.sin(sceneTime * 0.22) > 0 ? 1 : 0);
+          const amp = 0.04 + audio.energy * 0.18;
 
           for (let i = 0; i < COUNT; i++) {
             const nx = gx[i] / 3.9;
@@ -476,8 +531,8 @@ export const CAT17_PBR3D: SceneDefinition[] = [
               - Math.cos(m * Math.PI * nx * 0.5) * Math.cos(n * Math.PI * nz * 0.5);
             const energy = Math.abs(val);
             if (energy > 0.12) {
-              gx[i] += (Math.sin(i * 12.7 + sceneTime * 20) * energy * 1.45) * dt * (1 + audio.bass * 3);
-              gz[i] += (Math.cos(i * 9.3 + sceneTime * 19) * energy * 1.45) * dt * (1 + audio.bass * 3);
+              gx[i] += (Math.sin(i * 12.7 + sceneTime * 16) * energy * 1.25) * dt * (1 + audio.bass * 2.2);
+              gz[i] += (Math.cos(i * 9.3 + sceneTime * 15) * energy * 1.25) * dt * (1 + audio.bass * 2.2);
               if (gx[i] > 3.85) gx[i] = -3.85;
               if (gx[i] < -3.85) gx[i] = 3.85;
               if (gz[i] > 3.85) gz[i] = -3.85;
@@ -488,6 +543,10 @@ export const CAT17_PBR3D: SceneDefinition[] = [
             inst.setMatrixAt(i, dummy.matrix);
           }
           inst.instanceMatrix.needsUpdate = true;
+          camera.position.x = Math.sin(sceneTime * 0.24) * 5.2;
+          camera.position.z = Math.cos(sceneTime * 0.24) * 8.6;
+          camera.position.y = 6.8 + Math.sin(sceneTime * 0.3) * 0.8;
+          camera.lookAt(0, 0, 0);
         },
       };
     },

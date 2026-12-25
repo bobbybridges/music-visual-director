@@ -101,7 +101,9 @@ const recordParamPatch = (patch: Partial<SceneParams>) => {
       } else if (val === undefined) {
         engine.director.recordKeyframe({ time: t, kind: 'color', target: 'palette', value: engine.getParams().palette });
       }
-    } else if ((key === 'decoFrame' || key === 'decoMotif' || key === 'audioFocus' || key === 'surfaceFinish') && typeof val === 'string') {
+    } else if ((key === 'decoFrame' || key === 'decoMotif' || key === 'audioFocus' || key === 'surfaceFinish' || key === 'cameraMotion') && typeof val === 'string') {
+      engine.director.recordKeyframe({ time: t, kind: 'toggle', target: key, value: val });
+    } else if (key === 'autoDice' && typeof val === 'boolean') {
       engine.director.recordKeyframe({ time: t, kind: 'toggle', target: key, value: val });
     }
   }
@@ -135,6 +137,11 @@ engine = new VisualizerEngine(stageEl, {
   onStats: ({ fps, audio }) => {
     topBar?.updateStats(fps, audio);
     paramPanel?.sync(engine.getParams());
+  },
+  onDiceRolled: (rolled) => {
+    paramPanel?.sync(engine.getParams());
+    paramPanel?.pulseDiceIndicator();
+    broadcastState('params', rolled);
   },
 });
 
@@ -409,6 +416,12 @@ paramPanel = new ParamPanel(
     void CustomModelStore.loadGlbFromFile(file).then(() => {
       engine.setScene('pbr-glb-model-stage', { type: 'shape-morph', duration: 1.2 }, true);
     });
+  },
+  () => {
+    const rolled = engine.rollDice(true);
+    recordParamPatch(rolled);
+    broadcastState('params', rolled);
+    paramPanel.sync(engine.getParams());
   },
 );
 

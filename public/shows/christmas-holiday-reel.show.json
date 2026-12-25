@@ -1,0 +1,1834 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Christmas Holiday Highlight Reel",
+    "artist": "Christmas Medley (Remastered \u00b7 Cut at 4:20)",
+    "bpm": 96,
+    "duration": 244.0,
+    "mood": "festive symphonic brass holiday",
+    "notes": "Cut first 4:20 (260s) before choreography. Zero flashes/strobes/shakes. Auto-Dice enabled on abrupt brass entrances & climaxes.",
+    "globalPalette": "holly-hearth",
+    "audioUrl": "/audio/christmas-medley-trimmed.mp3"
+  },
+  "cues": [
+    {
+      "id": "xmas-01",
+      "name": "Winter Piano Prelude",
+      "startTime": 0.0,
+      "endTime": 5.0,
+      "sceneId": "holiday-snowflake-crystal",
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "mid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "branches": 4,
+          "symmetryFold": "6",
+          "frostDrift": 0.7,
+          "crystalStyle": "dendritic"
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.86,
+          "to": 1.08,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "complexity",
+          "from": 0.35,
+          "to": 0.72,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-02",
+      "name": "Warm Horn Snowglobe",
+      "startTime": 5.0,
+      "endTime": 11.5,
+      "sceneId": "holiday-snowglobe-village",
+      "transition": {
+        "type": "curtain-iris",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "studio",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0,
+        "custom": {
+          "snowSwirl": 0.55,
+          "villageDensity": 7,
+          "trainSpeed": 0.9,
+          "showPedestal": true
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.06,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "custom.snowSwirl",
+          "from": 0.4,
+          "to": 0.85,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-03",
+      "name": "Frozen Aqueduct Chorale",
+      "startTime": 11.5,
+      "endTime": 18.0,
+      "sceneId": "escher-impossible-waterfall",
+      "transition": {
+        "type": "water-morph",
+        "duration": 0.9,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "complexity",
+          "from": 0.4,
+          "to": 0.78,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "rotation",
+          "from": -0.25,
+          "to": 0.35,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-04",
+      "name": "Brass Fanfare Spire",
+      "startTime": 18.0,
+      "endTime": 24.5,
+      "sceneId": "deco-chrysler-spire",
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.8,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "intensity",
+          "from": 0.95,
+          "to": 1.38,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "scale",
+          "from": 0.9,
+          "to": 1.15,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-05",
+      "name": "Ornament Orrery Fanfare",
+      "startTime": 24.5,
+      "endTime": 31.0,
+      "sceneId": "holiday-ornament-orrery",
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "bass",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "orbitSpeed": 0.8,
+          "ornamentTiers": 5,
+          "candleWarmth": 0.9,
+          "treeForm": "spire"
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.orbitSpeed",
+          "from": 0.65,
+          "to": 1.15,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.95,
+          "to": 1.12,
+          "curve": "sinePulse"
+        }
+      ]
+    },
+    {
+      "id": "xmas-06",
+      "name": "Holly Optical March",
+      "startTime": 31.0,
+      "endTime": 36.5,
+      "sceneId": "fischinger-optical-poem",
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.8,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "beat",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.9,
+          "to": 1.35,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "complexity",
+          "from": 0.42,
+          "to": 0.85,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-07",
+      "name": "Noel Bouncer Swing",
+      "startTime": 36.5,
+      "endTime": 42.0,
+      "sceneId": "math-shape-bouncer-lab",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.8,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "mid",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "symmetry",
+          "from": 0.3,
+          "to": 0.88,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.9,
+          "to": 1.16,
+          "curve": "sinePulse"
+        }
+      ]
+    },
+    {
+      "id": "xmas-08",
+      "name": "Painted Sleigh Ribbons",
+      "startTime": 42.0,
+      "endTime": 47.0,
+      "sceneId": "mclaren-begone-dull-care",
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.8,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "highMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.85,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "hueShift",
+          "from": -15,
+          "to": 20,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-09",
+      "name": "Rose Window Explosion",
+      "startTime": 47.0,
+      "endTime": 53.0,
+      "sceneId": "holiday-stained-glass-rose",
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "full",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "petals": 16,
+          "leadWeight": 1.25,
+          "cathedralRays": true,
+          "glassMode": "nativity-gold"
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.9,
+          "to": 1.14,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "intensity",
+          "from": 0.95,
+          "to": 1.32,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-10",
+      "name": "Prism Light Fanfare",
+      "startTime": 53.0,
+      "endTime": 59.0,
+      "sceneId": "pbr-optical-prism-bench",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "highMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.4,
+          "to": 0.5,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "bloom",
+          "from": 0.25,
+          "to": 0.55,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-11",
+      "name": "Soaring Arabesque Brass",
+      "startTime": 59.0,
+      "endTime": 65.0,
+      "sceneId": "whitney-arabesque",
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "mid",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "symmetry",
+          "from": 0.25,
+          "to": 0.92,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "speed",
+          "from": 0.9,
+          "to": 1.4,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-12",
+      "name": "Grand Concrete Hall Peak",
+      "startTime": 65.0,
+      "endTime": 71.0,
+      "sceneId": "pbr-brutalist-concert-hall",
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.9,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "bass",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "intensity",
+          "from": 0.95,
+          "to": 1.35,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "bloom",
+          "from": 0.22,
+          "to": 0.5,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-13",
+      "name": "Aurora Cadence Calm",
+      "startTime": 71.0,
+      "endTime": 77.5,
+      "sceneId": "holiday-aurora-pines",
+      "transition": {
+        "type": "water-morph",
+        "duration": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "aurora-pine",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "curtains": 4,
+          "starDensity": 0.8,
+          "lakeReflect": 0.9,
+          "pineLayers": 3
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.curtains",
+          "from": 3,
+          "to": 5,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 1.02,
+          "to": 0.96,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-14",
+      "name": "Guilloche Frost Whisper",
+      "startTime": 77.5,
+      "endTime": 84.0,
+      "sceneId": "math-guilloche-engraving",
+      "transition": {
+        "type": "crossfade",
+        "duration": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "mid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.85,
+          "to": 0.5,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "complexity",
+          "from": 0.72,
+          "to": 0.42,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-15",
+      "name": "12-Fold Star Crystal",
+      "startTime": 84.0,
+      "endTime": 90.0,
+      "sceneId": "holiday-snowflake-crystal",
+      "transition": {
+        "type": "curtain-iris",
+        "duration": 0.95,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "mid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "branches": 5,
+          "symmetryFold": "12",
+          "frostDrift": 0.85,
+          "crystalStyle": "stellar"
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.88,
+          "to": 1.08,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "rotation",
+          "from": -0.3,
+          "to": 0.3,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-16",
+      "name": "Kintsugi Winter Marble",
+      "startTime": 90.0,
+      "endTime": 96.0,
+      "sceneId": "pbr-kintsugi-marble-gallery",
+      "transition": {
+        "type": "pan-dolly",
+        "duration": 0.95,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "bloom",
+          "from": 0.25,
+          "to": 0.45,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.95,
+          "to": 1.08,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-17",
+      "name": "Midnight Village Waltz",
+      "startTime": 96.0,
+      "endTime": 102.0,
+      "sceneId": "holiday-snowglobe-village",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.95,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "aurora-pine",
+        "audioFocus": "mid",
+        "surfaceFinish": "studio",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "snowSwirl": 0.75,
+          "villageDensity": 9,
+          "trainSpeed": 0.7,
+          "showPedestal": true
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.snowSwirl",
+          "from": 0.45,
+          "to": 0.95,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.96,
+          "to": 1.06,
+          "curve": "sinePulse"
+        }
+      ]
+    },
+    {
+      "id": "xmas-18",
+      "name": "Poincare Ice Dome",
+      "startTime": 102.0,
+      "endTime": 108.0,
+      "sceneId": "escher-poincare-disk",
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.9,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "mid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.35,
+          "to": 0.45,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "complexity",
+          "from": 0.48,
+          "to": 0.82,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-19",
+      "name": "Stained Frost Voronoi",
+      "startTime": 108.0,
+      "endTime": 114.0,
+      "sceneId": "geo-voronoi-stained",
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.9,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.15,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "hueShift",
+          "from": -12,
+          "to": 12,
+          "curve": "sinePulse"
+        }
+      ]
+    },
+    {
+      "id": "xmas-20",
+      "name": "Northern Lights Mirror",
+      "startTime": 114.0,
+      "endTime": 119.5,
+      "sceneId": "holiday-aurora-pines",
+      "transition": {
+        "type": "water-morph",
+        "duration": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "aurora-pine",
+        "audioFocus": "full",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0,
+        "custom": {
+          "curtains": 5,
+          "starDensity": 0.95,
+          "lakeReflect": 0.95,
+          "pineLayers": 4
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.lakeReflect",
+          "from": 0.65,
+          "to": 0.98,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.88,
+          "to": 1.18,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-21",
+      "name": "Brass Music Box Noel",
+      "startTime": 119.5,
+      "endTime": 125.0,
+      "sceneId": "pbr-brass-music-box",
+      "transition": {
+        "type": "curtain-iris",
+        "duration": 0.9,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "treble",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.72,
+          "to": 1.08,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.95,
+          "to": 1.08,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-22",
+      "name": "Einstein Winter Tiles",
+      "startTime": 125.0,
+      "endTime": 130.0,
+      "sceneId": "math-einstein-monotile",
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "mid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.9,
+          "to": 1.12,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "rotation",
+          "from": -0.25,
+          "to": 0.25,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-23",
+      "name": "Harmonic Permutations",
+      "startTime": 130.0,
+      "endTime": 136.0,
+      "sceneId": "whitney-permutations",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "aurora-pine",
+        "audioFocus": "mid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "complexity",
+          "from": 0.45,
+          "to": 0.88,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "speed",
+          "from": 0.8,
+          "to": 1.25,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-24",
+      "name": "Penrose Cathedral Build",
+      "startTime": 136.0,
+      "endTime": 142.0,
+      "sceneId": "escher-penrose-tiling",
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.88,
+          "to": 1.16,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.9,
+          "to": 1.22,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-25",
+      "name": "Origami Star Folding",
+      "startTime": 142.0,
+      "endTime": 148.0,
+      "sceneId": "math-origami-miura-ori",
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "highMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "complexity",
+          "from": 0.42,
+          "to": 0.86,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "rotation",
+          "from": -0.35,
+          "to": 0.45,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-26",
+      "name": "Allegretto Rising Swell",
+      "startTime": 148.0,
+      "endTime": 154.0,
+      "sceneId": "fischinger-allegretto",
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.8,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.9,
+          "to": 1.38,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeOutQuad"
+        }
+      ]
+    },
+    {
+      "id": "xmas-27",
+      "name": "Gloria Rose Window",
+      "startTime": 154.0,
+      "endTime": 159.5,
+      "sceneId": "holiday-stained-glass-rose",
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "full",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "petals": 20,
+          "leadWeight": 1.15,
+          "cathedralRays": true,
+          "glassMode": "winter-sapphire"
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.16,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "intensity",
+          "from": 1.0,
+          "to": 1.35,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-28",
+      "name": "Golden Chandelier Gloria",
+      "startTime": 159.5,
+      "endTime": 165.0,
+      "sceneId": "holiday-ornament-orrery",
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "mid",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0,
+        "custom": {
+          "orbitSpeed": 0.95,
+          "ornamentTiers": 6,
+          "candleWarmth": 0.95,
+          "treeForm": "chandelier"
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.orbitSpeed",
+          "from": 0.75,
+          "to": 1.35,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "bloom",
+          "from": 0.28,
+          "to": 0.52,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-29",
+      "name": "Mandelbulb Ice Star",
+      "startTime": 165.0,
+      "endTime": 170.5,
+      "sceneId": "frac3d-mandelbulb",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "aurora-pine",
+        "audioFocus": "bass",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.9,
+          "to": 1.14,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "rotation",
+          "from": -0.35,
+          "to": 0.45,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-30",
+      "name": "Chrysler Holiday Crown",
+      "startTime": 170.5,
+      "endTime": 176.0,
+      "sceneId": "deco-chrysler-spire",
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "intensity",
+          "from": 0.98,
+          "to": 1.38,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "complexity",
+          "from": 0.55,
+          "to": 0.92,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-31",
+      "name": "Matrix III Brass Stream",
+      "startTime": 176.0,
+      "endTime": 182.0,
+      "sceneId": "whitney-matrix-iii",
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.8,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.95,
+          "to": 1.45,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.0,
+          "to": 1.32,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-32",
+      "name": "Chladni Gold Resonance",
+      "startTime": 182.0,
+      "endTime": 188.0,
+      "sceneId": "pbr-chladni-brass-plate",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "bass",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "complexity",
+          "from": 0.5,
+          "to": 0.95,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "bloom",
+          "from": 0.25,
+          "to": 0.52,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-33",
+      "name": "Chevron Cathedral Peak",
+      "startTime": 188.0,
+      "endTime": 194.0,
+      "sceneId": "deco-stained-chevron-cathedral",
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.18,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "intensity",
+          "from": 1.0,
+          "to": 1.35,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-34",
+      "name": "Aqueduct Crescendo",
+      "startTime": 194.0,
+      "endTime": 199.5,
+      "sceneId": "escher-impossible-waterfall",
+      "transition": {
+        "type": "water-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "full",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "speed",
+          "from": 0.95,
+          "to": 1.4,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "complexity",
+          "from": 0.55,
+          "to": 0.92,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-35",
+      "name": "Royal Orrery Spire",
+      "startTime": 199.5,
+      "endTime": 205.5,
+      "sceneId": "holiday-ornament-orrery",
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "full",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "orbitSpeed": 1.15,
+          "ornamentTiers": 6,
+          "candleWarmth": 1.0,
+          "treeForm": "orrery"
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.orbitSpeed",
+          "from": 0.95,
+          "to": 1.5,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.0,
+          "to": 1.38,
+          "curve": "easeOutQuad"
+        }
+      ]
+    },
+    {
+      "id": "xmas-36",
+      "name": "Holly Ruby Rose Peak",
+      "startTime": 205.5,
+      "endTime": 211.0,
+      "sceneId": "holiday-stained-glass-rose",
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "holly-hearth",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0,
+        "custom": {
+          "petals": 24,
+          "leadWeight": 1.1,
+          "cathedralRays": true,
+          "glassMode": "holly-ruby"
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.95,
+          "to": 1.16,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "intensity",
+          "from": 1.02,
+          "to": 1.4,
+          "curve": "easeOutQuad"
+        }
+      ]
+    },
+    {
+      "id": "xmas-37",
+      "name": "Golden Carillon Tolling",
+      "startTime": 211.0,
+      "endTime": 218.0,
+      "sceneId": "holiday-cathedral-bells",
+      "transition": {
+        "type": "curtain-iris",
+        "duration": 0.95,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "bass",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "bellCount": "5",
+          "swingDepth": 0.95,
+          "ringDecay": 0.82,
+          "snowDensity": 0.65
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.swingDepth",
+          "from": 0.72,
+          "to": 1.15,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.96,
+          "to": 1.06,
+          "curve": "sinePulse"
+        }
+      ]
+    },
+    {
+      "id": "xmas-38",
+      "name": "Frost Cathedral Nave",
+      "startTime": 218.0,
+      "endTime": 224.0,
+      "sceneId": "pbr-brutalist-concert-hall",
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.95,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "lowMid",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0
+      },
+      "automation": [
+        {
+          "param": "bloom",
+          "from": 0.24,
+          "to": 0.48,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.9,
+          "to": 1.22,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-39",
+      "name": "Seven-Bell Midnight Peal",
+      "startTime": 224.0,
+      "endTime": 231.0,
+      "sceneId": "holiday-cathedral-bells",
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.9,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "full",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "bellCount": "7",
+          "swingDepth": 1.05,
+          "ringDecay": 0.88,
+          "snowDensity": 0.85
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.swingDepth",
+          "from": 0.85,
+          "to": 1.25,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.94,
+          "to": 1.08,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-40",
+      "name": "Grand Noel Snowglobe",
+      "startTime": 231.0,
+      "endTime": 237.5,
+      "sceneId": "holiday-snowglobe-village",
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.85,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "gilded-noel",
+        "audioFocus": "full",
+        "surfaceFinish": "holiday-garland",
+        "autoDice": true,
+        "intensity": 1.08,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": 0.18,
+        "hueShift": 0,
+        "custom": {
+          "snowSwirl": 1.1,
+          "villageDensity": 9,
+          "trainSpeed": 1.35,
+          "showPedestal": true
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.94,
+          "to": 1.1,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "custom.snowSwirl",
+          "from": 1.15,
+          "to": 0.55,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "xmas-41",
+      "name": "Final Winter Starlight",
+      "startTime": 237.5,
+      "endTime": 244.0,
+      "sceneId": "holiday-snowflake-crystal",
+      "transition": {
+        "type": "crossfade",
+        "duration": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "params": {
+        "palette": "winter-frost",
+        "audioFocus": "treble",
+        "surfaceFinish": "winter-snowfall",
+        "autoDice": false,
+        "intensity": 0.98,
+        "speed": 1.0,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "symmetry": 0.55,
+        "reactivity": 1.05,
+        "bloom": 0.34,
+        "trail": 0.14,
+        "rotation": -0.18,
+        "hueShift": 0,
+        "custom": {
+          "branches": 5,
+          "symmetryFold": "6",
+          "frostDrift": 0.9,
+          "crystalStyle": "fern"
+        }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 1.1,
+          "to": 0.9,
+          "curve": "easeOutQuad"
+        },
+        {
+          "param": "intensity",
+          "from": 1.18,
+          "to": 0.85,
+          "curve": "easeOutQuad"
+        }
+      ]
+    }
+  ],
+  "keyframes": []
+}

@@ -3,6 +3,7 @@ import {
   PALETTE_LIST,
   PARAM_RANGES,
   type AudioFocus,
+  type CameraMotionMode,
   type CustomParamDef,
   type CustomParamValues,
   type DecoFrameStyle,
@@ -18,6 +19,15 @@ const SURFACE_FINISHES: Array<{ id: SurfaceFinish; label: string }> = [
   { id: 'archival-crisp', label: 'Crisp' },
   { id: 'plotter-paper', label: 'Plotter' },
   { id: 'film-celluloid', label: '35mm' },
+  { id: 'winter-snowfall', label: 'Snow' },
+  { id: 'holiday-garland', label: 'Garland' },
+];
+
+const CAMERA_MODES: Array<{ id: CameraMotionMode; label: string }> = [
+  { id: 'off', label: 'Static' },
+  { id: 'orbit', label: '3D Orbit' },
+  { id: 'pan', label: '3D Pan' },
+  { id: 'cinema', label: 'Cinema 3D' },
 ];
 
 const DECO_FRAMES: Array<{ id: DecoFrameStyle; label: string }> = [
@@ -54,12 +64,17 @@ export class ParamPanel {
   private onCustomChange: (key: string, value: number | string | boolean) => void;
   private onResetAll: () => void;
   private onStampParamKey?: (target: string, value: number) => void;
+  private onRollDice?: () => void;
   private sliders = new Map<keyof NumericSceneParams, { input: HTMLInputElement; val: HTMLElement }>();
   private paletteBtns = new Map<string, HTMLElement>();
   private focusBtns = new Map<AudioFocus, HTMLElement>();
   private decoFrameBtns = new Map<DecoFrameStyle, HTMLButtonElement>();
   private decoMotifBtns = new Map<DecoMotifStyle, HTMLButtonElement>();
   private finishBtns = new Map<SurfaceFinish, HTMLButtonElement>();
+  private cameraBtns = new Map<CameraMotionMode, HTMLButtonElement>();
+  private autoDiceBtn!: HTMLButtonElement;
+  private diceBtn!: HTMLButtonElement;
+  private dicePulseTimer: number | null = null;
   private decoAccentSlider!: { input: HTMLInputElement; val: HTMLElement };
   private decoLineSlider!: { input: HTMLInputElement; val: HTMLElement };
   private colorPickers: HTMLInputElement[] = [];
@@ -80,11 +95,13 @@ export class ParamPanel {
     onResetAll: () => void,
     onStampParamKey?: (target: string, value: number) => void,
     onLoadGlb?: (file: File) => void,
+    onRollDice?: () => void,
   ) {
     this.onChange = onChange;
     this.onCustomChange = onCustomChange;
     this.onResetAll = onResetAll;
     this.onStampParamKey = onStampParamKey;
+    this.onRollDice = onRollDice;
     this.latestParams = initial;
 
     this.el = document.createElement('aside');
@@ -93,6 +110,7 @@ export class ParamPanel {
       <div class="drawer-header">
         <span class="drawer-title">Parameters</span>
         <div style="display:flex;gap:4px">
+          <button class="btn outline" style="padding:4px 7px;font-size:10px" data-role="auto-dice" title="Auto-Dice: smoothly morph scene parameters on abrupt musical hits">Auto-Dice ♪</button>
           <button class="btn outline" style="padding:4px 7px;font-size:10px" data-role="rand">Dice</button>
           <button class="btn outline" style="padding:4px 7px;font-size:10px" data-role="reset">Reset</button>
         </div>
@@ -105,6 +123,10 @@ export class ParamPanel {
           </div>
           <div class="interaction-hint" data-role="hint" style="display:none"></div>
           <div data-role="custom-body"></div>
+        </div>
+        <div class="param-section">
+          <div class="param-label"><span>3D Camera Motion</span></div>
+          <div class="seg-pills" data-role="camera-modes" style="margin-bottom:4px"></div>
         </div>
         <div class="param-section">
           <div class="param-label"><span>Surface Finish & 3D Models</span></div>
@@ -132,7 +154,7 @@ export class ParamPanel {
           </div>
         </div>
         <div class="param-section">
-          <div class="param-label"><span>Color Palette (20) & Live Chord</span></div>
+          <div class="param-label"><span>Color Palette (24) & Live Chord</span></div>
           <div class="palette-grid" data-role="palettes"></div>
           <div class="custom-color-row">
             <label class="custom-color-chip"><input type="color" data-col="0" value="#0e0a05" /><span>BG</span></label>
@@ -157,6 +179,19 @@ export class ParamPanel {
     this.customTitleEl = this.el.querySelector('[data-role="custom-title"]')!;
     this.hintEl = this.el.querySelector('[data-role="hint"]')!;
     this.customBody = this.el.querySelector('[data-role="custom-body"]')!;
+
+    const camRow = this.el.querySelector('[data-role="camera-modes"]')!;
+    for (const cm of CAMERA_MODES) {
+      const b = document.createElement('button');
+      b.className = 'seg-pill';
+      b.textContent = cm.label;
+      b.addEventListener('click', () => {
+        this.onChange({ cameraMotion: cm.id });
+        this.cameraBtns.forEach((el, id) => el.classList.toggle('active', id === cm.id));
+      });
+      this.cameraBtns.set(cm.id, b);
+      camRow.appendChild(b);
+    }
 
     const finishRow = this.el.querySelector('[data-role="finishes"]')!;
     for (const sf of SURFACE_FINISHES) {
@@ -284,7 +319,16 @@ export class ParamPanel {
     this.el.querySelector('[data-role="reset"]')!.addEventListener('click', () => {
       this.onResetAll();
     });
-    this.el.querySelector('[data-role="rand"]')!.addEventListener('click', () => {
+    this.autoDiceBtn = this.el.querySelector<HTMLButtonElement>('[data-role="auto-dice"]')!;
+    this.autoDiceBtn.addEventListener('click', () => {
+      this.onChange({ autoDice: !this.latestParams.autoDice });
+    });
+    this.diceBtn = this.el.querySelector<HTMLButtonElement>('[data-role="rand"]')!;
+    this.diceBtn.addEventListener('click', () => {
+      if (this.onRollDice) {
+        this.onRollDice();
+        return;
+      }
       const p = PALETTE_LIST[Math.floor(Math.random() * PALETTE_LIST.length)].id;
       const customPatch: CustomParamValues = {};
       if (this.currentScene?.meta.customParams) {
@@ -427,6 +471,18 @@ export class ParamPanel {
     this.el.classList.toggle('is-recording', on);
   }
 
+  public pulseDiceIndicator(): void {
+    if (!this.diceBtn) return;
+    this.diceBtn.classList.add('active', 'primary');
+    this.diceBtn.classList.remove('outline');
+    if (this.dicePulseTimer !== null) window.clearTimeout(this.dicePulseTimer);
+    this.dicePulseTimer = window.setTimeout(() => {
+      this.diceBtn.classList.remove('active', 'primary');
+      this.diceBtn.classList.add('outline');
+      this.dicePulseTimer = null;
+    }, 350);
+  }
+
   public sync(params: SceneParams): void {
     this.latestParams = params;
     this.paletteBtns.forEach((btn, id) => btn.classList.toggle('active', id === params.palette && !params.customColors));
@@ -440,6 +496,12 @@ export class ParamPanel {
     const dm = params.decoMotif ?? 'none';
     const sf = params.surfaceFinish ?? 'studio';
     this.finishBtns.forEach((btn, id) => btn.classList.toggle('active', id === sf));
+    const cm = params.cameraMotion ?? 'orbit';
+    this.cameraBtns.forEach((btn, id) => btn.classList.toggle('active', id === cm));
+    const ad = Boolean(params.autoDice);
+    this.autoDiceBtn.classList.toggle('active', ad);
+    this.autoDiceBtn.classList.toggle('primary', ad);
+    this.autoDiceBtn.classList.toggle('outline', !ad);
     this.decoFrameBtns.forEach((btn, id) => btn.classList.toggle('active', id === df));
     this.decoMotifBtns.forEach((btn, id) => btn.classList.toggle('active', id === dm));
     const da = params.decoAccent ?? 0.6;

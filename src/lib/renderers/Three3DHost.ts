@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { AudioFeatures, CustomParamValues, PaletteColors, PointerState, SceneParams, Three3DSceneInstance } from '../types';
+import type { CameraRigPose } from './Stage3DCamera';
 
 export class Three3DHost {
   public readonly canvas: HTMLCanvasElement;
@@ -14,6 +15,11 @@ export class Three3DHost {
   private unavailableReason: string | null = null;
   private envRT: THREE.WebGLRenderTarget | null = null;
   private envMap: THREE.Texture | null = null;
+  private savedPos = new THREE.Vector3();
+  private savedQuat = new THREE.Quaternion();
+  private lookTarget = new THREE.Vector3();
+  private relOffset = new THREE.Vector3();
+  private spherical = new THREE.Spherical();
 
   constructor(width = 1280, height = 720) {
     this.canvas = document.createElement('canvas');
@@ -90,6 +96,7 @@ export class Three3DHost {
     beatTriggered: boolean,
     pointer: PointerState,
     custom: CustomParamValues,
+    cameraPose?: CameraRigPose,
   ): void {
     if (!this.renderer || !this.instance || !this.scene || !this.camera) return;
 
@@ -119,7 +126,55 @@ export class Three3DHost {
 
     this.scene.background = new THREE.Color(palette.bg);
     this.instance.update(ctxObj);
-    this.renderer.render(this.scene, this.camera);
+
+    const hasRig = Boolean(
+      cameraPose && (
+        Math.abs(cameraPose.yaw) > 0.001 ||
+        Math.abs(cameraPose.pitch) > 0.001 ||
+        Math.abs(cameraPose.roll) > 0.001 ||
+        Math.abs(cameraPose.panX) > 0.001 ||
+        Math.abs(cameraPose.panY) > 0.001 ||
+        Math.abs(cameraPose.zoom - 1) > 0.001
+      ),
+    );
+
+    if (hasRig && cameraPose) {
+      this.savedPos.copy(this.camera.position);
+      this.savedQuat.copy(this.camera.quaternion);
+
+      const ty = Math.min(2.6, Math.max(0, this.camera.position.y * 0.45));
+      this.lookTarget.set(0, ty, 0);
+      this.relOffset.copy(this.camera.position).sub(this.lookTarget);
+      if (this.relOffset.lengthSq() < 0.01) {
+        this.relOffset.set(0, 1.5, 10);
+      }
+
+      this.spherical.setFromVector3(this.relOffset);
+      this.spherical.theta += cameraPose.yaw * 2.8;
+      this.spherical.phi = Math.max(0.22, Math.min(Math.PI * 0.49, this.spherical.phi + cameraPose.pitch * 1.15));
+      this.spherical.radius /= Math.max(0.65, Math.min(1.55, cameraPose.zoom));
+      this.relOffset.setFromSpherical(this.spherical);
+
+      const panWorldX = cameraPose.panX * this.spherical.radius * 0.28;
+      const panWorldY = cameraPose.panY * this.spherical.radius * 0.2;
+      this.camera.position.copy(this.lookTarget).add(this.relOffset);
+      this.camera.position.x += panWorldX;
+      this.camera.position.y += panWorldY;
+      this.camera.lookAt(
+        this.lookTarget.x + cameraPose.panX * 1.2,
+        this.lookTarget.y + cameraPose.panY * 0.8,
+        this.lookTarget.z,
+      );
+      this.camera.rotateZ(cameraPose.roll * 0.7);
+
+      this.renderer.render(this.scene, this.camera);
+
+      // Restore scene's own camera pose so next frame's update() never accumulates drift
+      this.camera.position.copy(this.savedPos);
+      this.camera.quaternion.copy(this.savedQuat);
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 
   public disposeScene(): void {
