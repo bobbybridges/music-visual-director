@@ -27,7 +27,7 @@
         "decoLineWeight": 1.25,
         "intensity": 0.85,
         "speed": 1.0,
-        "reactivity": 1.4,
+        "reactivity": 1.15,
         "bloom": 0,
         "custom": {
           "flowRate": 1.15,
@@ -42,6 +42,12 @@
           "from": 0.8,
           "to": 1.8,
           "curve": "easeInQuad"
+        },
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -61,7 +67,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.0,
         "speed": 1.1,
-        "reactivity": 1.45,
+        "reactivity": 1.15,
         "bloom": 0,
         "custom": {
           "lobes": 12,
@@ -81,6 +87,12 @@
           "from": 0.35,
           "to": 0.9,
           "curve": "easeInQuad"
+        },
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -100,14 +112,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.1,
         "speed": 1.15,
-        "reactivity": 1.5,
+        "reactivity": 1.17,
         "bloom": 0
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.85,
+          "to": 1.32,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-04",
@@ -125,14 +151,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.15,
         "speed": 1.2,
-        "reactivity": 1.5,
+        "reactivity": 1.17,
         "bloom": 0
       },
       "transition": {
         "type": "chevron-louver-wipe",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.9,
+          "to": 1.37,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-05",
@@ -150,14 +190,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.22,
         "speed": 1.25,
-        "reactivity": 1.55,
+        "reactivity": 1.21,
         "bloom": 0
       },
       "transition": {
         "type": "ziggurat-iris",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 0.97,
+          "to": 1.44,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-06",
@@ -175,7 +229,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.38,
         "speed": 1.4,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0.45
       },
       "transition": {
@@ -189,6 +243,12 @@
           "from": 1.15,
           "to": 1.65,
           "curve": "easeInQuad"
+        },
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -208,7 +268,7 @@
         "decoLineWeight": 1.6,
         "intensity": 1.65,
         "speed": 1.45,
-        "reactivity": 1.8,
+        "reactivity": 1.4,
         "bloom": 0.62,
         "custom": {
           "rayCount": 38,
@@ -229,6 +289,12 @@
           "from": 1.0,
           "to": 1.22,
           "curve": "easeOutQuad"
+        },
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -248,14 +314,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.58,
         "speed": 1.45,
-        "reactivity": 1.75,
+        "reactivity": 1.36,
         "bloom": 0.55
       },
       "transition": {
         "type": "deco-fan-unfold",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.33,
+          "to": 1.8,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-09",
@@ -273,14 +353,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.62,
         "speed": 1.5,
-        "reactivity": 1.8,
+        "reactivity": 1.4,
         "bloom": 0.58
       },
       "transition": {
         "type": "chevron-louver-wipe",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.37,
+          "to": 1.84,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-10",
@@ -298,7 +392,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.42,
         "speed": 1.45,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0.25,
         "custom": {
           "fpsCadence": 12,
@@ -312,7 +406,21 @@
         "type": "deco-fan-unfold",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.17,
+          "to": 1.64,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-11",
@@ -330,14 +438,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.42,
         "speed": 1.45,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0.25
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.17,
+          "to": 1.64,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-12",
@@ -355,7 +477,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.45,
         "speed": 1.4,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0.35,
         "custom": {
           "discCount": 66,
@@ -368,7 +490,21 @@
         "type": "diamond-tile-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.2,
+          "to": 1.67,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-13",
@@ -386,14 +522,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.38,
         "speed": 1.35,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0
       },
       "transition": {
         "type": "ribbon-weave-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.13,
+          "to": 1.6,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-14",
@@ -411,14 +561,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.36,
         "speed": 1.35,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0
       },
       "transition": {
         "type": "chevron-louver-wipe",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.11,
+          "to": 1.58,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-15",
@@ -436,7 +600,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.52,
         "speed": 1.45,
-        "reactivity": 1.78,
+        "reactivity": 1.39,
         "bloom": 0,
         "custom": {
           "sliceShift": 1.05,
@@ -447,7 +611,21 @@
         "type": "flash-cut",
         "duration": 0.22,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.27,
+          "to": 1.74,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-16",
@@ -465,14 +643,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.48,
         "speed": 1.4,
-        "reactivity": 1.75,
+        "reactivity": 1.36,
         "bloom": 0.52
       },
       "transition": {
         "type": "deco-fan-unfold",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.23,
+          "to": 1.7,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-17",
@@ -490,7 +682,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.32,
         "speed": 1.3,
-        "reactivity": 1.6,
+        "reactivity": 1.25,
         "bloom": 0,
         "custom": {
           "walkerCount": 16,
@@ -504,7 +696,21 @@
         "type": "ziggurat-iris",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.07,
+          "to": 1.54,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-18",
@@ -522,14 +728,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.3,
         "speed": 1.3,
-        "reactivity": 1.6,
+        "reactivity": 1.25,
         "bloom": 0
       },
       "transition": {
         "type": "diamond-tile-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.05,
+          "to": 1.52,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-19",
@@ -547,14 +767,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.35,
         "speed": 1.35,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.1,
+          "to": 1.57,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-20",
@@ -572,14 +806,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.38,
         "speed": 1.35,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0
       },
       "transition": {
         "type": "chevron-louver-wipe",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.13,
+          "to": 1.6,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-21",
@@ -597,7 +845,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.52,
         "speed": 1.4,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0.55,
         "custom": {
           "iridescence": 0.95,
@@ -608,7 +856,21 @@
         "type": "kaleido-shard-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.27,
+          "to": 1.74,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-22",
@@ -626,14 +888,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.48,
         "speed": 1.35,
-        "reactivity": 1.68,
+        "reactivity": 1.31,
         "bloom": 0.5
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.23,
+          "to": 1.7,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-23",
@@ -651,14 +927,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.52,
         "speed": 1.4,
-        "reactivity": 1.72,
+        "reactivity": 1.34,
         "bloom": 0.52
       },
       "transition": {
         "type": "diamond-tile-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.27,
+          "to": 1.74,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-24",
@@ -676,7 +966,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.6,
         "speed": 1.35,
-        "reactivity": 1.75,
+        "reactivity": 1.36,
         "bloom": 0.54,
         "custom": {
           "sunAngle": -0.5,
@@ -694,6 +984,12 @@
           "param": "custom.sunAngle",
           "from": -0.8,
           "to": 0.8,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
           "curve": "easeInOutCubic"
         }
       ]
@@ -714,14 +1010,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.28,
         "speed": 1.25,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0
       },
       "transition": {
         "type": "curtain-iris",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.03,
+          "to": 1.5,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-26",
@@ -739,7 +1049,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.38,
         "speed": 1.35,
-        "reactivity": 1.68,
+        "reactivity": 1.31,
         "bloom": 0,
         "custom": {
           "curvePoints": 220,
@@ -751,7 +1061,21 @@
         "type": "ribbon-weave-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.13,
+          "to": 1.6,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-27",
@@ -769,14 +1093,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.4,
         "speed": 1.38,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.15,
+          "to": 1.62,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-28",
@@ -794,7 +1132,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.45,
         "speed": 1.42,
-        "reactivity": 1.72,
+        "reactivity": 1.34,
         "bloom": 0.42,
         "custom": {
           "pOrder": 7,
@@ -808,7 +1146,21 @@
         "type": "diamond-tile-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.2,
+          "to": 1.67,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-29",
@@ -826,14 +1178,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.36,
         "speed": 1.35,
-        "reactivity": 1.68,
+        "reactivity": 1.31,
         "bloom": 0
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.11,
+          "to": 1.58,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-30",
@@ -851,14 +1217,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.38,
         "speed": 1.38,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0
       },
       "transition": {
         "type": "ribbon-weave-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.13,
+          "to": 1.6,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-31",
@@ -876,14 +1256,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.42,
         "speed": 1.4,
-        "reactivity": 1.7,
+        "reactivity": 1.33,
         "bloom": 0.32
       },
       "transition": {
         "type": "deco-fan-unfold",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.17,
+          "to": 1.64,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-32",
@@ -901,7 +1295,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.56,
         "speed": 1.65,
-        "reactivity": 1.82,
+        "reactivity": 1.42,
         "bloom": 0,
         "trail": 0.42,
         "custom": {
@@ -916,7 +1310,21 @@
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.31,
+          "to": 1.78,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-33",
@@ -934,7 +1342,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.62,
         "speed": 1.6,
-        "reactivity": 1.82,
+        "reactivity": 1.42,
         "bloom": 0.48,
         "custom": {
           "sliceSpeed": 1.4,
@@ -946,7 +1354,21 @@
         "type": "kaleido-shard-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.37,
+          "to": 1.84,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-34",
@@ -964,14 +1386,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.55,
         "speed": 1.55,
-        "reactivity": 1.8,
+        "reactivity": 1.4,
         "bloom": 0
       },
       "transition": {
         "type": "diamond-tile-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.3,
+          "to": 1.77,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-35",
@@ -989,14 +1425,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.58,
         "speed": 1.55,
-        "reactivity": 1.8,
+        "reactivity": 1.4,
         "bloom": 0.45
       },
       "transition": {
         "type": "ziggurat-iris",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.33,
+          "to": 1.8,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-36",
@@ -1014,14 +1464,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.6,
         "speed": 1.58,
-        "reactivity": 1.82,
+        "reactivity": 1.42,
         "bloom": 0.55
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.35,
+          "to": 1.82,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-37",
@@ -1039,14 +1503,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.68,
         "speed": 1.62,
-        "reactivity": 1.85,
+        "reactivity": 1.44,
         "bloom": 0.58
       },
       "transition": {
         "type": "flash-cut",
         "duration": 0.22,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.43,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-38",
@@ -1064,7 +1542,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.38,
         "speed": 1.38,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0,
         "custom": {
           "columns": 7,
@@ -1078,7 +1556,21 @@
         "type": "chevron-louver-wipe",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.13,
+          "to": 1.6,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-39",
@@ -1096,14 +1588,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.35,
         "speed": 1.4,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.1,
+          "to": 1.57,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-40",
@@ -1121,7 +1627,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.36,
         "speed": 1.32,
-        "reactivity": 1.65,
+        "reactivity": 1.29,
         "bloom": 0,
         "custom": {
           "tileScale": 1.15,
@@ -1133,7 +1639,21 @@
         "type": "diamond-tile-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.11,
+          "to": 1.58,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-41",
@@ -1151,14 +1671,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.34,
         "speed": 1.32,
-        "reactivity": 1.62,
+        "reactivity": 1.26,
         "bloom": 0
       },
       "transition": {
         "type": "ribbon-weave-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.09,
+          "to": 1.56,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-42",
@@ -1176,14 +1710,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.4,
         "speed": 1.38,
-        "reactivity": 1.68,
+        "reactivity": 1.31,
         "bloom": 0
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.15,
+          "to": 1.62,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-43",
@@ -1201,14 +1749,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.45,
         "speed": 1.42,
-        "reactivity": 1.72,
+        "reactivity": 1.34,
         "bloom": 0
       },
       "transition": {
         "type": "chevron-louver-wipe",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.2,
+          "to": 1.67,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-44",
@@ -1226,7 +1788,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.52,
         "speed": 1.48,
-        "reactivity": 1.78,
+        "reactivity": 1.39,
         "bloom": 0.44,
         "custom": {
           "illusionType": "vasarely-sphere",
@@ -1240,7 +1802,21 @@
         "type": "shape-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.27,
+          "to": 1.74,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-45",
@@ -1258,14 +1834,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.48,
         "speed": 1.48,
-        "reactivity": 1.75,
+        "reactivity": 1.36,
         "bloom": 0
       },
       "transition": {
         "type": "ribbon-weave-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.23,
+          "to": 1.7,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-46",
@@ -1283,14 +1873,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.52,
         "speed": 1.45,
-        "reactivity": 1.78,
+        "reactivity": 1.39,
         "bloom": 0
       },
       "transition": {
         "type": "diamond-tile-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.27,
+          "to": 1.74,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-47",
@@ -1308,14 +1912,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.55,
         "speed": 1.52,
-        "reactivity": 1.8,
+        "reactivity": 1.4,
         "bloom": 0
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.3,
+          "to": 1.77,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-48",
@@ -1333,7 +1951,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.65,
         "speed": 1.58,
-        "reactivity": 1.85,
+        "reactivity": 1.44,
         "bloom": 0,
         "custom": {
           "foldRadius": 1.04,
@@ -1351,6 +1969,12 @@
           "from": 0.88,
           "to": 1.24,
           "curve": "easeInQuad"
+        },
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -1370,7 +1994,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.75,
         "speed": 1.58,
-        "reactivity": 1.88,
+        "reactivity": 1.45,
         "bloom": 0.62,
         "custom": {
           "subdivisions": 4,
@@ -1384,7 +2008,21 @@
         "type": "flash-cut",
         "duration": 0.22,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.5,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-50",
@@ -1402,14 +2040,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.72,
         "speed": 1.55,
-        "reactivity": 1.85,
+        "reactivity": 1.44,
         "bloom": 0.58
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.47,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-51",
@@ -1427,7 +2079,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.82,
         "speed": 1.62,
-        "reactivity": 1.9,
+        "reactivity": 1.45,
         "bloom": 0.72,
         "complexity": 0.92,
         "scale": 1.2
@@ -1436,7 +2088,21 @@
         "type": "zoom-blend",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.57,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-52",
@@ -1454,14 +2120,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.8,
         "speed": 1.65,
-        "reactivity": 1.9,
+        "reactivity": 1.45,
         "bloom": 0.68
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.55,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-53",
@@ -1479,7 +2159,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.85,
         "speed": 1.95,
-        "reactivity": 1.98,
+        "reactivity": 1.45,
         "bloom": 0.38,
         "custom": {
           "burstRate": 1.4,
@@ -1491,7 +2171,21 @@
         "type": "flash-cut",
         "duration": 0.2,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.6,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-54",
@@ -1509,7 +2203,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.78,
         "speed": 1.9,
-        "reactivity": 1.95,
+        "reactivity": 1.45,
         "bloom": 0.55,
         "custom": {
           "cymbalShimmer": 1.65,
@@ -1523,7 +2217,21 @@
         "type": "shape-morph",
         "duration": 0.4,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.53,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-55",
@@ -1541,14 +2249,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.82,
         "speed": 1.95,
-        "reactivity": 1.98,
+        "reactivity": 1.45,
         "bloom": 0.45
       },
       "transition": {
         "type": "flash-cut",
         "duration": 0.2,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.57,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-56",
@@ -1566,7 +2288,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.8,
         "speed": 1.68,
-        "reactivity": 1.9,
+        "reactivity": 1.45,
         "bloom": 0.58,
         "complexity": 0.92,
         "scale": 1.18,
@@ -1581,7 +2303,21 @@
         "type": "deco-fan-unfold",
         "duration": 0.55,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.55,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-57",
@@ -1599,14 +2335,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.75,
         "speed": 1.65,
-        "reactivity": 1.88,
+        "reactivity": 1.45,
         "bloom": 0
       },
       "transition": {
         "type": "ribbon-weave-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.5,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-58",
@@ -1624,14 +2374,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.8,
         "speed": 1.65,
-        "reactivity": 1.9,
+        "reactivity": 1.45,
         "bloom": 0.65
       },
       "transition": {
         "type": "ziggurat-iris",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.55,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-59",
@@ -1649,14 +2413,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.85,
         "speed": 1.75,
-        "reactivity": 1.92,
+        "reactivity": 1.45,
         "bloom": 0.68
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "rotation",
+          "from": 0.55,
+          "to": -0.65,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.6,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-60",
@@ -1674,14 +2452,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.6,
         "speed": 1.68,
-        "reactivity": 1.85,
+        "reactivity": 1.44,
         "bloom": 0
       },
       "transition": {
         "type": "shape-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.35,
+          "to": 1.82,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-61",
@@ -1699,14 +2491,28 @@
         "decoLineWeight": 1.25,
         "intensity": 1.85,
         "speed": 1.72,
-        "reactivity": 1.92,
+        "reactivity": 1.45,
         "bloom": 0.7
       },
       "transition": {
         "type": "kaleido-shard-morph",
         "duration": 0.5,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "hueShift",
+          "from": 28,
+          "to": -28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.6,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-62",
@@ -1724,7 +2530,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.9,
         "speed": 1.78,
-        "reactivity": 1.95,
+        "reactivity": 1.45,
         "bloom": 0,
         "scale": 1.25,
         "custom": {
@@ -1745,6 +2551,12 @@
           "from": 40,
           "to": 72,
           "curve": "easeInQuad"
+        },
+        {
+          "param": "rotation",
+          "from": -0.55,
+          "to": 0.65,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -1764,7 +2576,7 @@
         "decoLineWeight": 1.25,
         "intensity": 1.95,
         "speed": 1.8,
-        "reactivity": 1.98,
+        "reactivity": 1.45,
         "bloom": 0.78,
         "scale": 1.22
       },
@@ -1772,7 +2584,21 @@
         "type": "zoom-blend",
         "duration": 0.45,
         "easing": "easeInOutCubic"
-      }
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 0.92,
+          "to": 1.28,
+          "curve": "easeInOutCubic"
+        },
+        {
+          "param": "intensity",
+          "from": 1.7,
+          "to": 1.9,
+          "curve": "easeInQuad"
+        }
+      ]
     },
     {
       "id": "cue-64",
@@ -1808,6 +2634,12 @@
           "from": 1.25,
           "to": 0.75,
           "curve": "easeOutQuad"
+        },
+        {
+          "param": "hueShift",
+          "from": -28,
+          "to": 28,
+          "curve": "easeInOutCubic"
         }
       ]
     },
@@ -1827,7 +2659,7 @@
         "decoLineWeight": 1.25,
         "intensity": 0.85,
         "speed": 0.55,
-        "reactivity": 0.95,
+        "reactivity": 1.15,
         "bloom": 0.48
       },
       "transition": {

@@ -69,15 +69,16 @@ export const CAT16_FLAT_MATH: SceneDefinition[] = [
         getFocalPoint: () => focal,
         render({ ctx, width, height, audio, params, palette, sceneTime, dt, pointer, custom }) {
           const shape = String(custom.arenaShape ?? 'superformula');
-          const sides = Math.max(3, Math.round(Number(custom.sides ?? 6)));
+          const baseSides = Math.max(3, Math.round(Number(custom.sides ?? 6)));
+          const sides = 3 + ((baseSides - 3 + audio.cues.phraseCount) % 8);
           const activeCount = Math.min(40, Math.round(Number(custom.bouncers ?? 18)));
           const grav = Number(custom.gravity ?? 0.18) * 320;
           const caustics = custom.causticLines !== false;
 
           const cx = width * 0.5;
           const cy = height * 0.5;
-          const baseR = Math.min(width, height) * 0.4 * params.scale;
-          const rot = sceneTime * 0.12 * audio.cues.orientationSign;
+          const baseR = Math.min(width, height) * 0.41 * params.scale * (1 + audio.cues.bassPulse * 0.14);
+          const rot = sceneTime * 0.24 * audio.cues.orientationSign;
           focal = { x: 0.5, y: 0.5, color: palette.accent };
 
           ctx.fillStyle = palette.bg;
@@ -115,14 +116,18 @@ export const CAT16_FLAT_MATH: SceneDefinition[] = [
           ctx.closePath();
           ctx.stroke();
 
-          // Click spawns impulse on ball 0
-          if (pointer.justClicked || audio.cues.bassHit) {
-            const b = balls[audio.cues.beatCount % activeCount];
-            b.x = pointer.justClicked ? (pointer.x - 0.5) * width * 0.5 : 0;
-            b.y = pointer.justClicked ? (pointer.y - 0.5) * height * 0.5 : 0;
-            const a = rand() * Math.PI * 2;
-            b.vx = Math.cos(a) * 280;
-            b.vy = Math.sin(a) * 280;
+          // Click or bassHit launches an explosive volley of rays
+          if (pointer.justClicked || audio.cues.bassHit || audio.cues.midHit) {
+            const volley = audio.cues.bassHit ? 4 : 2;
+            for (let v = 0; v < volley; v++) {
+              const b = balls[(audio.cues.beatCount + v * 3) % activeCount];
+              b.x = pointer.justClicked ? (pointer.x - 0.5) * width * 0.4 : 0;
+              b.y = pointer.justClicked ? (pointer.y - 0.5) * height * 0.4 : 0;
+              const a = rand() * Math.PI * 2;
+              const boost = 320 + audio.energy * 140;
+              b.vx = Math.cos(a) * boost;
+              b.vy = Math.sin(a) * boost;
+            }
           }
 
           const gBiasX = (pointer.x - 0.5) * grav * 0.8;
@@ -171,8 +176,8 @@ export const CAT16_FLAT_MATH: SceneDefinition[] = [
 
             const col = b.colIdx === 0 ? palette.primary : b.colIdx === 1 ? palette.secondary : palette.accent;
             if (caustics && b.pts.length >= 2) {
-              ctx.strokeStyle = palette.css(col, 0.42);
-              ctx.lineWidth = 0.9;
+              ctx.strokeStyle = palette.css(col, 0.35 + audio.cues.midPulse * 0.45);
+              ctx.lineWidth = 0.9 + audio.cues.bassPulse * 0.9;
               ctx.beginPath();
               for (let k = 0; k < b.pts.length; k++) {
                 if (k === 0) ctx.moveTo(b.pts[k][0], b.pts[k][1]);
@@ -182,9 +187,9 @@ export const CAT16_FLAT_MATH: SceneDefinition[] = [
               ctx.stroke();
             }
 
-            ctx.fillStyle = col;
+            ctx.fillStyle = audio.cues.treblePulse > 0.55 ? '#ffffff' : col;
             ctx.beginPath();
-            ctx.arc(b.x, b.y, 4.2 + audio.beatPulse * 1.4, 0, Math.PI * 2);
+            ctx.arc(b.x, b.y, 4.2 + audio.beatPulse * 4.2, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
@@ -300,13 +305,16 @@ void main() {
               const rotStep = Math.floor(hash * 6 + audio.cues.phraseCount) % 6;
               const rot = (rotStep * Math.PI) / 3;
               const flip = hash > 0.78 ? -1 : 1;
-              const wave = Math.sin(Math.hypot(cx - pointer.x * width, cy - pointer.y * height) * 0.008 - sceneTime * 2.0);
+              const distP = Math.hypot(cx - pointer.x * width, cy - pointer.y * height);
+              const wave = Math.sin(distP * 0.011 - sceneTime * 3.4);
+              const hitRing = Math.abs(distP - ((sceneTime * 280) % Math.max(width, height))) < (48 + audio.cues.bassPulse * 70);
               const sp = audio.spectrum[(Math.abs(c * 7 + r * 11)) % 100] ?? 0.2;
 
               ctx.save();
               ctx.translate(cx, cy);
               ctx.rotate(rot);
-              ctx.scale(flip * ts, ts);
+              const beatScale = 1 + (hitRing ? audio.cues.bassPulse * 0.16 : 0);
+              ctx.scale(flip * ts * beatScale, ts * beatScale);
 
               ctx.beginPath();
               HAT_PTS.forEach(([x, y], idx) => {
@@ -315,9 +323,9 @@ void main() {
               });
               ctx.closePath();
 
-              const col = flip < 0
+              const col = (flip < 0 || (hitRing && audio.cues.midPulse > 0.25))
                 ? palette.accent
-                : (wave + sp > 0.48 ? palette.primary : mixRgb(palette.bgRgb, palette.secondaryRgb, 0.35 + (rotStep / 6) * 0.45, 1));
+                : (wave + sp > 0.35 ? palette.primary : mixRgb(palette.bgRgb, palette.secondaryRgb, 0.3 + (rotStep / 6) * 0.55, 1));
               ctx.fillStyle = col;
               ctx.fill();
 
@@ -408,17 +416,19 @@ void main() {
 
           for (let l = 0; l < layers; l++) {
             const u = l / Math.max(1, layers - 1);
-            const rMid = baseR * (0.58 + u * 0.56);
-            const phase = u * Math.PI * 1.4 + sceneTime * 0.25 * (l % 2 === 0 ? 1 : -1) * audio.cues.orientationSign;
-            const modAmp = baseR * (0.09 + amp * 0.16) * (0.7 + audio.energy * 0.55);
+            const rMid = baseR * (0.54 + u * 0.62) * (1 + audio.cues.bassPulse * 0.14);
+            const phase = u * Math.PI * 1.5 + sceneTime * 0.42 * (l % 2 === 0 ? 1 : -1) * audio.cues.orientationSign + audio.cues.phraseCount * 0.35;
+            const modAmp = baseR * (0.08 + amp * 0.22) * (0.58 + audio.energy * 0.95 + audio.cues.midPulse * 0.35);
 
             ctx.strokeStyle = l % 2 === 0 ? inkA : inkB;
-            ctx.globalAlpha = 0.55 + Math.sin(u * Math.PI) * 0.35;
+            ctx.globalAlpha = 0.48 + Math.sin(u * Math.PI) * 0.42 + audio.cues.treblePulse * 0.12;
+            ctx.lineWidth = 0.72 + audio.cues.bassPulse * 0.65;
             ctx.beginPath();
             const steps = 220;
             for (let i = 0; i <= steps; i++) {
               const a = (i / steps) * Math.PI * 2;
-              const r = rMid + Math.cos(a * lobes + phase) * modAmp + Math.sin(a * (lobes * 2) - phase * 0.5) * (modAmp * 0.25);
+              const dynLobes = lobes + (audio.cues.phraseCount % 4) * 2;
+              const r = rMid + Math.cos(a * dynLobes + phase) * modAmp + Math.sin(a * (dynLobes * 2) - phase * 0.6) * (modAmp * 0.28);
               const x = Math.cos(a) * r;
               const y = Math.sin(a) * r;
               if (i === 0) ctx.moveTo(x, y);

@@ -104,6 +104,19 @@ export class VisualizerEngine {
   private onStageClick?: (x: number, y: number) => void;
   private onStats?: (stats: { fps: number; audio: AudioFeatures; sceneId: string }) => void;
   private directorRipples: Array<{ x: number; y: number; life: number; color: string }> = [];
+  private hideDirectorRipples = false;
+  private sceneElapsed = 0;
+  private totalElapsed = 0;
+  private lastUserPointerTime = -10;
+  private autoClickCooldown = 0;
+  private camZoom = 1.03;
+  private camZoomVel = 0;
+  private camRoll = 0;
+  private camRollVel = 0;
+  private camPanX = 0;
+  private camPanY = 0;
+  private hitFlash = 0;
+  private invertFlash = 0;
 
   constructor(container: HTMLElement, options: VisualizerEngineOptions) {
     this.container = container;
@@ -172,10 +185,12 @@ export class VisualizerEngine {
   }
 
   private handlePointerMove = (e: PointerEvent): void => {
+    this.lastUserPointerTime = this.totalElapsed;
     this.updatePointerCoords(e);
   };
 
   private handlePointerDown = (e: PointerEvent): void => {
+    this.lastUserPointerTime = this.totalElapsed;
     const { x, y } = this.updatePointerCoords(e);
     this.pointer.isDown = true;
     this.pointer.justClicked = true;
@@ -189,6 +204,11 @@ export class VisualizerEngine {
     this.onStageClick?.(x, y);
   };
 
+  public setHideDirectorRipples(hide: boolean): void {
+    this.hideDirectorRipples = hide;
+    if (hide) this.directorRipples.length = 0;
+  }
+
   public injectClick(x: number, y: number, showRipple = true): void {
     const cx = Math.max(0, Math.min(1, x));
     const cy = Math.max(0, Math.min(1, y));
@@ -201,7 +221,7 @@ export class VisualizerEngine {
     this.pointer.clickX = cx;
     this.pointer.clickY = cy;
     this.pointer.clickCount++;
-    if (showRipple) {
+    if (showRipple && !this.hideDirectorRipples) {
       this.directorRipples.push({ x: cx, y: cy, life: 1.0, color: '#22d3ee' });
     }
   }
@@ -386,6 +406,9 @@ export class VisualizerEngine {
 
     this.activeScene = def;
     this.sceneTime = 0;
+    this.sceneElapsed = 0;
+    this.camZoom = 1.045;
+    this.camZoomVel = 0.25;
 
     // Seed fresh scene-specific custom defaults when entering a new scene.
     // Keep modular Art Deco frame/motif sticky across manual browsing unless explicitly overridden.
@@ -501,14 +524,77 @@ export class VisualizerEngine {
     this.prevPointerY = this.pointer.y;
     this.pointer.clickPulse = Math.max(0, this.pointer.clickPulse - dt * 2.1);
 
+    this.totalElapsed += dt;
+    this.sceneElapsed += dt;
+    this.autoClickCooldown = Math.max(0, this.autoClickCooldown - dt);
+
     const audio = this.audio.sample(dt, this.params.audioFocus, this.params.reactivity);
     const beatTriggered = audio.beatPulse > 0.78 && this.prevBeatPulse <= 0.78;
     this.prevBeatPulse = audio.beatPulse;
 
-    // Subtle harmonic color breathing driven by live pitch & spectral centroid
-    const liveHueShift = this.params.hueShift + audio.cues.harmonicHue * 0.42 * Math.min(1.4, this.params.reactivity);
+    // Autonomous musical pointer steers parallax, lenses & gravity when user isn't hovering
+    if (this.audio.getMode() !== 'idle' && (this.hideDirectorRipples || this.totalElapsed - this.lastUserPointerTime > 1.5)) {
+      const tx = Math.max(0.16, Math.min(0.84, 0.5 + audio.cues.orientationAngle * 0.26 + Math.sin(audio.cues.barPhase * Math.PI * 2) * 0.14));
+      const ty = Math.max(0.16, Math.min(0.84, 0.5 - (audio.dominantPitch - 0.5) * 0.34 + Math.cos(this.totalElapsed * 0.85) * 0.1));
+      const lerpK = Math.min(1, dt * 3.8);
+      this.pointer.x += (tx - this.pointer.x) * lerpK;
+      this.pointer.y += (ty - this.pointer.y) * lerpK;
+      this.pointer.ndcX = this.pointer.x * 2 - 1;
+      this.pointer.ndcY = 1 - this.pointer.y * 2;
+      if (this.autoClickCooldown <= 0 && (audio.cues.phraseHit || (audio.cues.bassHit && audio.cues.midHit))) {
+        this.pointer.justClicked = true;
+        this.pointer.clickPulse = 1.0;
+        this.pointer.clickX = this.pointer.x;
+        this.pointer.clickY = this.pointer.y;
+        this.pointer.clickCount++;
+        this.autoClickCooldown = 0.85;
+      }
+    }
+
+    // Evolving live harmonic color breathing steered by pitch & phrase drift
+    const liveHueShift =
+      this.params.hueShift +
+      audio.cues.harmonicHue * 0.75 * Math.min(1.4, this.params.reactivity) +
+      Math.sin(this.sceneElapsed * 0.65) * 18 * Math.min(1, this.params.reactivity);
     const palette = getPaletteColors(this.params.palette, liveHueShift, this.params.customColors);
-    this.sceneTime += dt * Math.max(0, this.params.speed);
+
+    // Elastic musical time-warp: scenes physically surge forward on kick/horn hits & breathe in quiet gaps
+    const grooveSurge = 0.55 + audio.energy * 0.8 + audio.beatPulse * 1.55 + audio.cues.midPulse * 0.95 + audio.cues.treblePulse * 0.65;
+    const timeScale = 1 + (grooveSurge - 1) * Math.min(1.25, this.params.reactivity * 0.78);
+    this.sceneTime += dt * Math.max(0.05, this.params.speed) * timeScale;
+
+    // Physics-sprung kinetic stage camera
+    const reactK = Math.min(1.25, this.params.reactivity);
+    if (audio.cues.bassHit || beatTriggered) {
+      this.camZoomVel += (0.55 + audio.energy * 0.65) * reactK;
+    }
+    if (audio.cues.midHit) {
+      this.camRollVel += audio.cues.orientationSign * (0.22 + audio.mid * 0.28) * reactK;
+    }
+    const targetZoom = 1.035 + audio.energy * 0.035;
+    this.camZoomVel += (targetZoom - this.camZoom) * 42 * dt;
+    this.camZoomVel *= Math.exp(-8.5 * dt);
+    this.camZoom = Math.max(1.02, Math.min(1.18, this.camZoom + this.camZoomVel * dt));
+
+    const targetRoll = audio.cues.orientationAngle * 0.032;
+    this.camRollVel += (targetRoll - this.camRoll) * 32 * dt;
+    this.camRollVel *= Math.exp(-7.5 * dt);
+    this.camRoll = Math.max(-0.085, Math.min(0.085, this.camRoll + this.camRollVel * dt));
+
+    const panTargX = Math.sin(this.totalElapsed * 0.55) * 0.014 * reactK;
+    const panTargY = Math.cos(this.totalElapsed * 0.42) * 0.012 * reactK;
+    this.camPanX += (panTargX - this.camPanX) * Math.min(1, dt * 3.0);
+    this.camPanY += (panTargY - this.camPanY) * Math.min(1, dt * 3.0);
+
+    // Beat-locked phrase accent flash & brief climax invert punch
+    if (audio.cues.phraseHit) {
+      this.hitFlash = Math.max(this.hitFlash, 0.55);
+    }
+    if (audio.cues.energyState === 'climax' && audio.cues.trebleHit && this.invertFlash <= 0) {
+      this.invertFlash = 0.075;
+    }
+    this.hitFlash = Math.max(0, this.hitFlash - dt * 2.8);
+    this.invertFlash = Math.max(0, this.invertFlash - dt);
 
     const finish = this.params.surfaceFinish ?? 'studio';
     const effectiveParams: SceneParams = (finish === 'archival-crisp' || finish === 'plotter-paper')
@@ -767,8 +853,32 @@ export class VisualizerEngine {
       if (rawT >= 1) {
         this.transition.active = false;
       }
+    } else if (this.params.reactivity > 0.05) {
+      dctx.save();
+      dctx.translate(this.width * (0.5 + this.camPanX), this.height * (0.5 + this.camPanY));
+      dctx.rotate(this.camRoll);
+      dctx.scale(this.camZoom, this.camZoom);
+      dctx.drawImage(activeSrc, -this.width * 0.5, -this.height * 0.5, this.width, this.height);
+      dctx.restore();
     } else {
       dctx.drawImage(activeSrc, 0, 0, this.width, this.height);
+    }
+
+    // Crisp musical accent wash & brief McLaren optical invert on climax hits
+    if (this.hitFlash > 0.01) {
+      dctx.save();
+      dctx.globalAlpha = this.hitFlash * 0.16;
+      dctx.fillStyle = palette.accent;
+      dctx.fillRect(0, 0, this.width, this.height);
+      dctx.restore();
+    }
+    if (this.invertFlash > 0.005) {
+      dctx.save();
+      dctx.globalCompositeOperation = 'difference';
+      dctx.globalAlpha = 0.72;
+      dctx.fillStyle = '#ffffff';
+      dctx.fillRect(0, 0, this.width, this.height);
+      dctx.restore();
     }
 
     // Modular Art Deco architectural frame & geometric linework stage layer

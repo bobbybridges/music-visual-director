@@ -64,7 +64,8 @@ def build_audio_features_bin(ffmpeg_exe: str, audio_path: str, fps: int, duratio
             chunk = tmp
 
         spec = np.abs(np.fft.rfft(chunk * window))[:half_bins]
-        db = 20.0 * np.log10(spec / 1024.0 + 1e-6)
+        # Compensate Hann window coherent gain (~0.5) so offline dBFS matches live Web Audio
+        db = 20.0 * np.log10(spec * 2.0 / 1024.0 + 1e-6)
         # Map [-100, 0] -> [0, 255]
         db_u8 = np.clip((db + 100.0) * (255.0 / 100.0), 0, 255).astype(np.uint8)
         out[i, :half_bins] = db_u8

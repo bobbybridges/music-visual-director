@@ -44,20 +44,27 @@ export const CAT19_FISCHINGER: SceneDefinition[] = [
         colorIdx: i % 5,
       }));
       let bloomBurst = 0;
+      let snapRot = 0;
+      let ringLife = 0;
       let focal: FocalPoint = { x: 0.5, y: 0.5, color: '#facc15' };
+      const choreos = ['rhapsody-march', 'concentric-bloom', 'orbital-waltz'];
       return {
         getFocalPoint: () => focal,
         render({ ctx, width, height, audio, params, palette, sceneTime, dt, pointer, custom }) {
           const count = Math.min(84, Math.round(Number(custom.discCount ?? 48)));
           const layers = Math.max(3, Math.round(Number(custom.depthLayers ?? 5)));
-          const choreo = String(custom.choreography ?? 'rhapsody-march');
+          const baseChoreo = String(custom.choreography ?? 'rhapsody-march');
+          const choreo = choreos[(choreos.indexOf(baseChoreo) + audio.cues.phraseCount + 3) % choreos.length];
           const shadows = custom.paperShadows !== false;
 
           if (pointer.justClicked || audio.cues.phraseHit) bloomBurst = 1.0;
-          bloomBurst = Math.max(0, bloomBurst - dt * 1.15);
+          if (audio.cues.bassHit) ringLife = 1.0;
+          if (audio.cues.midHit) snapRot += (Math.PI / 4) * audio.cues.orientationSign;
+          bloomBurst = Math.max(0, bloomBurst - dt * 1.35);
+          ringLife = Math.max(0, ringLife - dt * 1.6);
 
-          // Classic Fischinger warm deep velvet theater backdrop
-          ctx.fillStyle = mixRgb(palette.bgRgb, [0.06, 0.04, 0.08], 0.5, 1);
+          // Classic Fischinger warm deep velvet theater backdrop shifting gently with energy
+          ctx.fillStyle = mixRgb(palette.bgRgb, palette.secondaryRgb, audio.cues.phrasePulse * 0.14, 1);
           ctx.fillRect(0, 0, width, height);
 
           const cx = width * 0.5;
@@ -66,11 +73,24 @@ export const CAT19_FISCHINGER: SceneDefinition[] = [
           const colors = [palette.primary, palette.secondary, palette.accent, '#f87171', '#f5f0e1'];
           focal = { x: 0.5, y: 0.5, color: palette.accent };
 
+          // Expanding crisp concentric shockwave rings on bass hits
+          if (ringLife > 0.02) {
+            ctx.save();
+            const rr = (1 - ringLife) * minD * 0.62 + 24;
+            ctx.strokeStyle = palette.accent;
+            ctx.globalAlpha = ringLife * 0.72;
+            ctx.lineWidth = 4 + ringLife * 10;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
           // Sort back-to-front by plane depth
           for (let layer = 0; layer < layers; layer++) {
             const depth = (layer + 1) / layers;
-            const px = (pointer.x - 0.5) * depth * 72;
-            const py = (pointer.y - 0.5) * depth * 52;
+            const px = (pointer.x - 0.5) * depth * 115;
+            const py = (pointer.y - 0.5) * depth * 85;
 
             for (let i = 0; i < count; i++) {
               const it = items[i];
@@ -78,30 +98,29 @@ export const CAT19_FISCHINGER: SceneDefinition[] = [
 
               const sp = audio.spectrum[(i * 3) % 100] ?? 0.2;
               let x = cx, y = cy;
-              const baseR = minD * 0.44 * depth;
+              const baseR = minD * 0.44 * depth * (1 + audio.cues.midPulse * 0.12);
 
               if (choreo === 'concentric-bloom') {
-                const wave = ((sceneTime * 0.25 + it.phase / 6.28 + bloomBurst * 0.2) % 1);
-                const r = wave * minD * 0.58;
-                const a = it.angle + sceneTime * 0.18 * (layer % 2 === 0 ? 1 : -1);
+                const wave = ((sceneTime * 0.34 + it.phase / 6.28 + bloomBurst * 0.26) % 1);
+                const r = wave * minD * 0.6;
+                const a = it.angle + sceneTime * 0.24 * (layer % 2 === 0 ? 1 : -1) + snapRot * 0.15;
                 x = cx + Math.cos(a) * r + px;
                 y = cy + Math.sin(a) * r + py;
               } else if (choreo === 'orbital-waltz') {
-                const a = it.angle + sceneTime * (0.28 + depth * 0.35) * audio.cues.orientationSign;
-                const r = baseR * it.radFrac * (0.9 + audio.cues.bassPulse * 0.14);
-                x = cx + Math.cos(a) * r * 1.18 + px;
-                y = cy + Math.sin(a) * r * 0.85 + py;
+                const a = it.angle + sceneTime * (0.34 + depth * 0.42) * audio.cues.orientationSign;
+                const r = baseR * it.radFrac * (0.85 + audio.cues.bassPulse * 0.28);
+                x = cx + Math.cos(a) * r * 1.2 + px;
+                y = cy + Math.sin(a) * r * 0.88 + py;
               } else {
-                // Rhapsody March: crisp rhythmic curving arc procession
-                const march = Math.sin(sceneTime * (0.9 + depth * 0.3) + it.phase);
-                const a = it.angle + sceneTime * 0.22 * (layer % 2 === 0 ? 1 : -1);
-                const r = baseR * (it.radFrac + march * 0.1 + bloomBurst * 0.14);
-                x = cx + Math.cos(a) * r * 1.12 + px;
-                y = cy + Math.sin(a) * r * 0.92 + py;
+                const march = Math.sin(sceneTime * (1.2 + depth * 0.38) + it.phase);
+                const a = it.angle + sceneTime * 0.28 * (layer % 2 === 0 ? 1 : -1);
+                const r = baseR * (it.radFrac + march * 0.16 + bloomBurst * 0.22);
+                x = cx + Math.cos(a) * r * 1.16 + px;
+                y = cy + Math.sin(a) * r * 0.94 + py;
               }
 
-              const rSize = Math.max(4, it.size * (0.55 + depth * 0.65) * params.scale * (0.85 + sp * 0.5 + audio.beatPulse * 0.18));
-              const col = colors[it.colorIdx % colors.length];
+              const rSize = Math.max(4, it.size * (0.55 + depth * 0.65) * params.scale * (0.65 + sp * 0.95 + audio.cues.bassPulse * 0.45));
+              const col = colors[(it.colorIdx + audio.cues.phraseCount) % colors.length];
 
               if (shadows) {
                 ctx.fillStyle = 'rgba(0,0,0,0.42)';
@@ -113,7 +132,7 @@ export const CAT19_FISCHINGER: SceneDefinition[] = [
 
               ctx.save();
               ctx.translate(x, y);
-              ctx.rotate(sceneTime * 0.25 * (i % 2 === 0 ? 1 : -1) + it.phase);
+              ctx.rotate(sceneTime * 0.42 * (i % 2 === 0 ? 1 : -1) + it.phase + snapRot * (it.shape === 'square' ? 1 : 0.4));
               if (it.shape === 'disc') {
                 ctx.fillStyle = col;
                 ctx.beginPath(); ctx.arc(0, 0, rSize, 0, Math.PI * 2); ctx.fill();
@@ -162,75 +181,81 @@ export const CAT19_FISCHINGER: SceneDefinition[] = [
     },
     create2D: () => {
       let pop = 0;
+      let laneFlip = 0;
+      let barShift = 0;
       let focal: FocalPoint = { x: 0.5, y: 0.5, color: '#facc15' };
       return {
         getFocalPoint: () => focal,
-        render({ ctx, width, height, audio, palette, sceneTime, dt, pointer, custom }) {
+        render({ ctx, width, height, audio, palette, sceneTime, dt, beatTriggered, pointer, custom }) {
           const rows = Math.max(4, Math.round(Number(custom.diamondRows ?? 8)));
           const stars = Math.max(3, Math.round(Number(custom.starBurstCount ?? 6)));
           const sync = Number(custom.syncopation ?? 1.0);
           const tech = custom.technicolor !== false;
 
-          if (pointer.justClicked || audio.cues.midHit) pop = 1.0;
-          pop = Math.max(0, pop - dt * 2.2);
+          if (pointer.justClicked || audio.cues.midHit || audio.cues.trebleHit) pop = 1.0;
+          if (beatTriggered) laneFlip++;
+          if (audio.cues.midHit) barShift++;
+          pop = Math.max(0, pop - dt * 2.8);
 
-          ctx.fillStyle = tech ? '#1b1d36' : palette.bg;
+          ctx.fillStyle = tech ? (audio.cues.phrasePulse > 0.4 ? '#2b1838' : '#1b1d36') : palette.bg;
           ctx.fillRect(0, 0, width, height);
 
-          // Stacked horizontal Technicolor racing bands
+          // Stacked horizontal Technicolor racing bands jumping lanes on beats
           const bandCols = tech ? ['#ef4444', '#f59e0b', '#10b981', '#38bdf8', '#f472b6'] : [palette.primary, palette.secondary, palette.accent];
           const bandH = height / rows;
           focal = { x: 0.5, y: 0.5, color: '#fef08a' };
 
           for (let r = 0; r < rows; r++) {
-            const y = r * bandH + bandH * 0.5;
-            const dir = r % 2 === 0 ? 1 : -1;
-            const scroll = ((sceneTime * (85 + (r % 3) * 28) * sync * dir) % 120 + 120) % 120;
+            const y = ((r + (laneFlip % 2 === 0 ? 0 : 0.25 * (r % 2 === 0 ? 1 : -1))) * bandH + bandH * 0.5);
+            const dir = ((r + laneFlip) % 2 === 0) ? 1 : -1;
+            const scroll = ((sceneTime * (95 + (r % 3) * 34) * sync * dir) % 120 + 120) % 120;
             const sp = audio.spectrum[(r * 11) % 90] ?? 0.2;
-            const col = bandCols[r % bandCols.length];
+            const col = bandCols[(r + barShift) % bandCols.length];
 
             // Crisp background chevron ribbon
-            ctx.fillStyle = palette.css(col, 0.22 + sp * 0.28);
-            ctx.fillRect(0, y - bandH * 0.2, width, bandH * 0.4);
+            ctx.fillStyle = palette.css(col, 0.2 + sp * 0.46 + audio.cues.midPulse * 0.16);
+            ctx.fillRect(0, y - bandH * (0.18 + sp * 0.16), width, bandH * (0.36 + sp * 0.32));
 
             // Marching diamond chorus line
-            const dSize = bandH * (0.28 + sp * 0.2 + pop * 0.08);
+            const dSize = bandH * (0.24 + sp * 0.3 + pop * 0.15 + audio.cues.bassPulse * 0.12);
             ctx.fillStyle = col;
             for (let x = -120 + scroll; x < width + 120; x += 120) {
               ctx.beginPath();
               ctx.moveTo(x, y - dSize);
-              ctx.lineTo(x + dSize * 0.9, y);
+              ctx.lineTo(x + dSize * 0.95, y);
               ctx.lineTo(x, y + dSize);
-              ctx.lineTo(x - dSize * 0.9, y);
+              ctx.lineTo(x - dSize * 0.95, y);
               ctx.closePath();
               ctx.fill();
             }
           }
 
-          // Central joyous sunburst expanding rings
+          // Central joyous sunburst expanding rings pulsing on bass hits
           const cx = width * 0.5;
           const cy = height * 0.5;
-          const maxR = Math.min(width, height) * 0.36;
-          for (let i = 0; i < 4; i++) {
-            const r = maxR * (0.3 + i * 0.22) * (1 + audio.beatPulse * 0.08 + pop * 0.12);
-            ctx.strokeStyle = bandCols[(i + audio.cues.barBeat) % bandCols.length];
-            ctx.lineWidth = 6 - i;
+          const maxR = Math.min(width, height) * 0.44;
+          for (let i = 0; i < 5; i++) {
+            const phase = ((sceneTime * 0.55 + i * 0.2 + audio.cues.bassPulse * 0.15) % 1);
+            const r = Math.max(8, maxR * phase);
+            ctx.strokeStyle = bandCols[(i + audio.cues.barBeat + barShift) % bandCols.length];
+            ctx.lineWidth = (2 + (1 - phase) * 8) * (0.8 + audio.beatPulse * 0.55);
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.stroke();
           }
 
-          // Syncopated star-burst flourishes
+          // Syncopated star-burst flourishes spiking on treble hits
           for (let s = 0; s < stars; s++) {
-            const a = (s / stars) * Math.PI * 2 + sceneTime * 0.45 * audio.cues.orientationSign;
-            const sx = cx + Math.cos(a) * maxR * (0.95 + Math.sin(sceneTime * 2 + s) * 0.2);
-            const sy = cy + Math.sin(a) * maxR * (0.72 + Math.cos(sceneTime * 1.7 + s) * 0.18);
-            const sr = 18 + audio.beatPulse * 14 + pop * 16;
-            ctx.fillStyle = bandCols[s % bandCols.length];
+            const a = (s / stars) * Math.PI * 2 + sceneTime * 0.62 * audio.cues.orientationSign;
+            const sx = cx + Math.cos(a) * maxR * (0.8 + Math.sin(sceneTime * 2.4 + s) * 0.24 + audio.cues.bassPulse * 0.12);
+            const sy = cy + Math.sin(a) * maxR * (0.64 + Math.cos(sceneTime * 2.0 + s) * 0.22);
+            const sr = 20 + audio.beatPulse * 22 + audio.cues.treblePulse * 26 + pop * 18;
+            ctx.fillStyle = bandCols[(s + barShift) % bandCols.length];
             ctx.beginPath();
-            for (let k = 0; k < 12; k++) {
-              const kr = k % 2 === 0 ? sr : sr * 0.42;
-              const ka = a + (k / 12) * Math.PI * 2;
+            const spikes = audio.cues.treblePulse > 0.35 ? 16 : 12;
+            for (let k = 0; k < spikes; k++) {
+              const kr = k % 2 === 0 ? sr : sr * (audio.cues.treblePulse > 0.35 ? 0.28 : 0.42);
+              const ka = a + (k / spikes) * Math.PI * 2;
               if (k === 0) ctx.moveTo(sx + Math.cos(ka) * kr, sy + Math.sin(ka) * kr);
               else ctx.lineTo(sx + Math.cos(ka) * kr, sy + Math.sin(ka) * kr);
             }

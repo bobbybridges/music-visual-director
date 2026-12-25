@@ -330,6 +330,7 @@ topBar = new TopBar({
   onToggleConcert: () => {
     hudHidden = !hudHidden;
     hudEl.classList.toggle('hidden', hudHidden);
+    engine.setHideDirectorRipples(isOfflineRender || hudHidden);
     if (hudHidden) showHint();
   },
   onToggleFullscreen: () => {
@@ -485,6 +486,9 @@ const aiModal = new AIDirectorModal(loadShowFromText);
 hudEl.append(topBar.el, browser.el, paramPanel.el, timeline.el);
 appEl.appendChild(aiModal.el);
 
+if (isOfflineRender || hudHidden) {
+  engine.setHideDirectorRipples(true);
+}
 if (hudHidden) {
   hudEl.classList.add('hidden');
   showHint();
@@ -527,6 +531,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'h' || e.key === 'H') {
     hudHidden = !hudHidden;
     hudEl.classList.toggle('hidden', hudHidden);
+    engine.setHideDirectorRipples(isOfflineRender || hudHidden);
     if (hudHidden) showHint();
   } else if (e.key === 'f' || e.key === 'F') {
     if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();

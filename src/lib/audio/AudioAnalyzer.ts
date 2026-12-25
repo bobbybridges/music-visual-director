@@ -35,6 +35,12 @@ export class AudioAnalyzer {
 
   private autoGainMax = 0.25;
   private fluxAvg = 0.05;
+  private bassFluxAvg = 0.04;
+  private midFluxAvg = 0.04;
+  private trebleFluxAvg = 0.03;
+  private prevRawSpec = new Float32Array(128);
+  private bandFloor = { sub: 0.05, bass: 0.08, lowMid: 0.04, mid: 0.04, highMid: 0.02, treble: 0.01, energy: 0.05 };
+  private bandPeak = { sub: 0.35, bass: 0.45, lowMid: 0.35, mid: 0.35, highMid: 0.25, treble: 0.15, energy: 0.35 };
   private beatPulse = 0;
   private beatPhase = 0;
   private lastBeatTime = 0;
@@ -42,9 +48,6 @@ export class AudioAnalyzer {
   private beatIntervals: number[] = [];
 
   // Musical Audio Cue trackers
-  private bassAvg = 0.15;
-  private midAvg = 0.15;
-  private trebleAvg = 0.1;
   private lastBassHit = -10;
   private lastMidHit = -10;
   private lastTrebleHit = -10;
@@ -223,6 +226,10 @@ export class AudioAnalyzer {
     const live = this.offlineMode || (this.analyser && this.ctx && this.ctx.state === 'running' && this.mode !== 'idle' && (this.mode === 'mic' || this.isPlaying));
     let rawEnergy = 0;
     let beatTriggered = false;
+    let bassFlux = 0;
+    let midFlux = 0;
+    let trebleFlux = 0;
+    let fluxNorm = 0;
 
     if (live) {
       if (!this.offlineMode && this.analyser) {
@@ -235,7 +242,7 @@ export class AudioAnalyzer {
       let sumSq = 0;
       for (let i = 0; i < 256; i++) {
         const s = this.timeData[Math.floor(i * stepW)] || 0;
-        this.waveform[i] = Math.max(-1, Math.min(1, s * 1.4));
+        this.waveform[i] = Math.max(-1, Math.min(1, s * 1.6));
         sumSq += s * s;
       }
       rawEnergy = Math.sqrt(sumSq / 256);
@@ -253,7 +260,7 @@ export class AudioAnalyzer {
       let totalMag = 0.0001;
       let logSum = 0;
       let flux = 0;
-      let peakBin = 0;
+      let peakBin = 48;
       let peakVal = 0;
 
       for (let i = 0; i < 128; i++) {
@@ -265,18 +272,25 @@ export class AudioAnalyzer {
         for (let b = b0; b <= b1; b++) {
           if (this.freqData[b] > acc) acc = this.freqData[b];
         }
-        // Map dB [-90, -14] -> [0, 1]
-        const norm = Math.max(0, Math.min(1, (acc + 90) / 76));
+        // Map dB [-86, -12] -> [0, 1]
+        const norm = Math.max(0, Math.min(1, (acc + 86) / 74));
         const val = norm * norm;
-        const diff = val - this.prevSpec[i];
-        if (diff > 0) flux += diff;
+        const diff = val - this.prevRawSpec[i];
+        if (diff > 0) {
+          flux += diff;
+          if (i >= 2 && i <= 26) bassFlux += diff;
+          else if (i >= 34 && i <= 78) midFlux += diff;
+          else if (i >= 82 && i <= 124) trebleFlux += diff;
+        }
+        this.prevRawSpec[i] = val;
         this.prevSpec[i] = val;
         this.spectrum[i] = val;
 
         weightedFreq += val * (i / 127);
         totalMag += val;
         logSum += Math.log(val + 1e-4);
-        if (val > peakVal) {
+        // Track melodic bins (~250 Hz .. 4.8 kHz) so horns/sax drive pitch color & angle
+        if (i >= 32 && i <= 106 && val > peakVal) {
           peakVal = val;
           peakBin = i;
         }
@@ -288,42 +302,43 @@ export class AudioAnalyzer {
         let s = 0;
         let c = 0;
         for (let b = b0; b <= b1; b++) {
-          const norm = Math.max(0, Math.min(1, (this.freqData[b] + 90) / 74));
+          const norm = Math.max(0, Math.min(1, (this.freqData[b] + 86) / 74));
           s += norm * norm;
           c++;
         }
         return c > 0 ? s / c : 0;
       };
 
-      const sub = avgBand(20, 60);
-      const bass = avgBand(60, 250);
-      const lowMid = avgBand(250, 600);
-      const mid = avgBand(600, 2000);
-      const highMid = avgBand(2000, 6000);
-      const treble = avgBand(6000, 18000);
+      const adaptBand = (key: keyof typeof this.bandFloor, raw: number): number => {
+        const fl = this.bandFloor[key];
+        const pk = this.bandPeak[key];
+        // Floor creeps up gently to cut sustained rumble, drops immediately on silence
+        this.bandFloor[key] = raw < fl ? raw : fl + (raw - fl) * Math.min(1, dt * 0.18);
+        // Peak rises immediately and decays steadily so quiet & loud sections both span [0..1]
+        this.bandPeak[key] = raw > pk ? raw : Math.max(this.bandFloor[key] + 0.08, pk - dt * 0.32 * Math.max(0.25, pk));
+        const span = Math.max(0.08, this.bandPeak[key] - this.bandFloor[key]);
+        return Math.max(0, Math.min(1, (raw - this.bandFloor[key]) / span));
+      };
 
-      // Adaptive auto-gain so quiet jazz ballads and loud big-band climaxes both look rich
-      this.autoGainMax = Math.max(0.12, this.autoGainMax * Math.pow(0.92, dt), rawEnergy * 1.12);
-      const normEnergy = Math.min(1, rawEnergy / this.autoGainMax);
+      const subN = adaptBand('sub', avgBand(20, 60));
+      const bassN = adaptBand('bass', avgBand(60, 250));
+      const lowMidN = adaptBand('lowMid', avgBand(250, 600));
+      const midN = adaptBand('mid', avgBand(600, 2000));
+      const highMidN = adaptBand('highMid', avgBand(2000, 6000));
+      const trebleN = adaptBand('treble', avgBand(6000, 18000));
 
-      const fluxNorm = Math.min(1, flux / 9.0);
-      this.fluxAvg = this.fluxAvg * 0.94 + fluxNorm * 0.06;
+      // Adaptive auto-gain so quiet intros and loud shout choruses both swing dramatically
+      this.autoGainMax = Math.max(0.10, this.autoGainMax * Math.pow(0.84, dt), rawEnergy * 1.06);
+      const energyN = adaptBand('energy', Math.min(1, rawEnergy / this.autoGainMax));
 
-      // Transient onset / beat detection
-      if (fluxNorm > this.fluxAvg * 1.65 + 0.085 && this.elapsed - this.lastBeatTime > 0.24) {
-        const interval = this.elapsed - this.lastBeatTime;
-        if (interval > 0.28 && interval < 1.5) {
-          this.beatIntervals.push(interval);
-          if (this.beatIntervals.length > 8) this.beatIntervals.shift();
-          const avgInt = this.beatIntervals.reduce((a, b) => a + b, 0) / this.beatIntervals.length;
-          this.bpm = Math.round(Math.max(52, Math.min(210, 60 / avgInt)));
-        }
-        this.lastBeatTime = this.elapsed;
-        this.beatPulse = 1.0;
-        beatTriggered = true;
-      } else {
-        this.beatPulse = Math.max(0, this.beatPulse - dt * 3.4);
-      }
+      fluxNorm = Math.min(1, flux / 6.5);
+      bassFlux = Math.min(1, bassFlux / 2.2);
+      midFlux = Math.min(1, midFlux / 2.4);
+      trebleFlux = Math.min(1, trebleFlux / 1.8);
+      this.fluxAvg = this.fluxAvg * 0.90 + fluxNorm * 0.10;
+      this.bassFluxAvg = this.bassFluxAvg * 0.90 + bassFlux * 0.10;
+      this.midFluxAvg = this.midFluxAvg * 0.90 + midFlux * 0.10;
+      this.trebleFluxAvg = this.trebleFluxAvg * 0.89 + trebleFlux * 0.11;
 
       const centroid = weightedFreq / totalMag;
       const geoMean = Math.exp(logSum / 128);
@@ -333,17 +348,17 @@ export class AudioAnalyzer {
       const smooth = (cur: number, target: number, attack: number, release: number) =>
         target > cur ? cur + (target - cur) * Math.min(1, dt * attack) : cur + (target - cur) * Math.min(1, dt * release);
 
-      this.smoothed.sub = smooth(this.smoothed.sub, Math.min(1, sub * 1.25), 18, 6);
-      this.smoothed.bass = smooth(this.smoothed.bass, Math.min(1, bass * 1.2), 18, 6);
-      this.smoothed.lowMid = smooth(this.smoothed.lowMid, Math.min(1, lowMid * 1.3), 16, 7);
-      this.smoothed.mid = smooth(this.smoothed.mid, Math.min(1, mid * 1.35), 16, 7);
-      this.smoothed.highMid = smooth(this.smoothed.highMid, Math.min(1, highMid * 1.6), 20, 8);
-      this.smoothed.treble = smooth(this.smoothed.treble, Math.min(1, treble * 2.0), 22, 9);
-      this.smoothed.energy = smooth(this.smoothed.energy, normEnergy, 14, 5);
-      this.smoothed.centroid = smooth(this.smoothed.centroid, centroid, 10, 4);
-      this.smoothed.flux = smooth(this.smoothed.flux, fluxNorm, 24, 9);
-      this.smoothed.flatness = smooth(this.smoothed.flatness, flatness, 8, 4);
-      this.smoothed.dominantPitch = smooth(this.smoothed.dominantPitch, peakBin / 127, 10, 4);
+      this.smoothed.sub = smooth(this.smoothed.sub, subN, 26, 7.5);
+      this.smoothed.bass = smooth(this.smoothed.bass, bassN, 26, 7.5);
+      this.smoothed.lowMid = smooth(this.smoothed.lowMid, lowMidN, 24, 8);
+      this.smoothed.mid = smooth(this.smoothed.mid, midN, 24, 8);
+      this.smoothed.highMid = smooth(this.smoothed.highMid, highMidN, 28, 9.5);
+      this.smoothed.treble = smooth(this.smoothed.treble, trebleN, 30, 11);
+      this.smoothed.energy = smooth(this.smoothed.energy, energyN, 20, 6.5);
+      this.smoothed.centroid = smooth(this.smoothed.centroid, centroid, 12, 5);
+      this.smoothed.flux = smooth(this.smoothed.flux, fluxNorm, 28, 10);
+      this.smoothed.flatness = smooth(this.smoothed.flatness, flatness, 10, 5);
+      this.smoothed.dominantPitch = smooth(this.smoothed.dominantPitch, (peakBin - 32) / 74, 14, 5.5);
       this.beatPhase = (this.beatPhase + dt * (this.bpm / 60)) % 1;
     } else {
       // Gentle musical breathing idle motion so all 110 previews come alive immediately
@@ -388,51 +403,57 @@ export class AudioAnalyzer {
       }
     }
 
-    const r = Math.max(0, reactivity);
-    const scale = (v: number) => Math.max(0, Math.min(1, v * r));
-    const sub = scale(this.smoothed.sub);
-    const bass = scale(this.smoothed.bass);
-    const lowMid = scale(this.smoothed.lowMid);
-    const mid = scale(this.smoothed.mid);
-    const highMid = scale(this.smoothed.highMid);
-    const treble = scale(this.smoothed.treble);
-    const energy = scale(this.smoothed.energy);
-    const bp = Math.max(0, Math.min(1, this.beatPulse * Math.min(1.2, r)));
+    const r = Math.max(0.25, reactivity);
+    // Contrast curve preserves full [0..1] swing without flat-topping at high reactivity
+    const gamma = 1.35 / Math.max(0.4, Math.min(1.8, r));
+    const shape = (v: number) => Math.max(0, Math.min(1, Math.pow(Math.max(0, Math.min(1, v)), gamma)));
+    const sub = shape(this.smoothed.sub);
+    const bass = shape(this.smoothed.bass);
+    const lowMid = shape(this.smoothed.lowMid);
+    const mid = shape(this.smoothed.mid);
+    const highMid = shape(this.smoothed.highMid);
+    const treble = shape(this.smoothed.treble);
+    const energy = shape(this.smoothed.energy);
 
-    // --- Derive independent musical audio cues (colors, orientations, spawns, timings) ---
-    const activeBpm = live ? this.bpm : 82;
-    this.musicalTime += dt * (activeBpm / 60);
-
+    // --- Derive independent musical audio cues from raw multi-band spectral flux ---
     let bassHit = false;
     let midHit = false;
     let trebleHit = false;
     let phraseHit = false;
 
     if (live) {
-      this.bassAvg = this.bassAvg * 0.94 + bass * 0.06;
-      this.midAvg = this.midAvg * 0.93 + mid * 0.07;
-      this.trebleAvg = this.trebleAvg * 0.92 + treble * 0.08;
-
-      if (bass > this.bassAvg * 1.48 + 0.12 && this.elapsed - this.lastBassHit > 0.24) {
+      if (bassFlux > this.bassFluxAvg * 1.42 + 0.045 && this.elapsed - this.lastBassHit > 0.14) {
         bassHit = true;
         this.lastBassHit = this.elapsed;
         this.bassPulse = 1.0;
       }
-      if (mid > this.midAvg * 1.45 + 0.11 && this.elapsed - this.lastMidHit > 0.2) {
+      if (midFlux > this.midFluxAvg * 1.38 + 0.045 && this.elapsed - this.lastMidHit > 0.12) {
         midHit = true;
         this.lastMidHit = this.elapsed;
         this.midPulse = 1.0;
       }
-      if (treble > this.trebleAvg * 1.5 + 0.09 && this.elapsed - this.lastTrebleHit > 0.16) {
+      if (trebleFlux > this.trebleFluxAvg * 1.40 + 0.035 && this.elapsed - this.lastTrebleHit > 0.10) {
         trebleHit = true;
         this.lastTrebleHit = this.elapsed;
         this.treblePulse = 1.0;
       }
-      if (beatTriggered) {
+      if ((fluxNorm > this.fluxAvg * 1.38 + 0.04 || (bassHit && midHit)) && this.elapsed - this.lastBeatTime > 0.19) {
+        const interval = this.elapsed - this.lastBeatTime;
+        if (interval > 0.24 && interval < 1.4) {
+          this.beatIntervals.push(interval);
+          if (this.beatIntervals.length > 8) this.beatIntervals.shift();
+          const avgInt = this.beatIntervals.reduce((a, b) => a + b, 0) / this.beatIntervals.length;
+          this.bpm = Math.round(Math.max(58, Math.min(210, 60 / avgInt)));
+        }
+        this.lastBeatTime = this.elapsed;
+        this.beatPulse = 1.0;
+        beatTriggered = true;
         this.beatCount++;
+      } else {
+        this.beatPulse = Math.max(0, this.beatPulse - dt * 4.8);
       }
-      if ((this.beatCount > 0 && this.beatCount % 8 === 0 && beatTriggered) ||
-          (this.smoothed.flux > 0.65 && this.elapsed - this.lastPhraseHit > 3.2)) {
+      if ((this.beatCount > 0 && this.beatCount % 4 === 0 && beatTriggered) ||
+          (bassHit && midHit && this.elapsed - this.lastPhraseHit > 1.8)) {
         phraseHit = true;
         this.lastPhraseHit = this.elapsed;
         this.phrasePulse = 1.0;
@@ -455,7 +476,7 @@ export class AudioAnalyzer {
           trebleHit = true;
           this.treblePulse = 0.72;
         }
-        if (this.beatCount % 8 === 0) {
+        if (this.beatCount % 4 === 0) {
           phraseHit = true;
           this.phrasePulse = 0.95;
           this.phraseCount++;
@@ -464,16 +485,20 @@ export class AudioAnalyzer {
       }
     }
 
-    this.bassPulse = Math.max(0, this.bassPulse - dt * 3.1);
-    this.midPulse = Math.max(0, this.midPulse - dt * 3.6);
-    this.treblePulse = Math.max(0, this.treblePulse - dt * 4.5);
-    this.phrasePulse = Math.max(0, this.phrasePulse - dt * 1.15);
+    const activeBpm = live ? this.bpm : 82;
+    this.musicalTime += dt * (activeBpm / 60);
+    const bp = Math.max(0, Math.min(1, this.beatPulse));
 
-    const targetAngle = Math.max(-1, Math.min(1, (this.smoothed.dominantPitch - 0.35) * 1.6 + (this.smoothed.centroid - 0.42) * 1.1));
-    this.orientationAngle += (targetAngle - this.orientationAngle) * Math.min(1, dt * 3.2);
+    this.bassPulse = Math.max(0, this.bassPulse - dt * 4.6);
+    this.midPulse = Math.max(0, this.midPulse - dt * 5.2);
+    this.treblePulse = Math.max(0, this.treblePulse - dt * 6.2);
+    this.phrasePulse = Math.max(0, this.phrasePulse - dt * 2.0);
 
-    const targetHue = Math.max(-60, Math.min(60, (this.smoothed.dominantPitch - 0.35) * 75 + (this.smoothed.centroid - 0.4) * 45));
-    this.harmonicHue += (targetHue - this.harmonicHue) * Math.min(1, dt * 2.2);
+    const targetAngle = Math.max(-1, Math.min(1, (this.smoothed.dominantPitch - 0.45) * 1.9 + (this.smoothed.centroid - 0.42) * 1.2));
+    this.orientationAngle += (targetAngle - this.orientationAngle) * Math.min(1, dt * 4.2);
+
+    const targetHue = Math.max(-65, Math.min(65, (this.smoothed.dominantPitch - 0.45) * 95 + (this.smoothed.centroid - 0.4) * 55));
+    this.harmonicHue += (targetHue - this.harmonicHue) * Math.min(1, dt * 3.0);
 
     const energyState: AudioEnergyState =
       energy < 0.25 ? 'quiet' :

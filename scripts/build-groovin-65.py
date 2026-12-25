@@ -328,7 +328,8 @@ for i, row in enumerate(RAW_CUES, 1):
         "decoLineWeight": extra.get("decoLineWeight", 1.25),
         "intensity": extra.get("intensity", 1.35),
         "speed": extra.get("speed", 1.35),
-        "reactivity": extra.get("reactivity", 1.65),
+        # Tune reactivity for the adaptive contrast curve (1.15-1.45 gives maximum dynamic punch)
+        "reactivity": round(min(1.45, max(1.15, extra.get("reactivity", 1.35) * 0.78)), 2),
         "bloom": extra.get("bloom", 0.0 if fin in ("archival-crisp", "plotter-paper") else 0.45),
     }
     for opt_k in ("complexity", "scale", "trail", "rotation", "hueShift"):
@@ -347,8 +348,20 @@ for i, row in enumerate(RAW_CUES, 1):
     }
     if ttype is not None:
         cue["transition"] = {"type": ttype, "duration": tdur, "easing": "easeInOutCubic"}
-    if auto:
-        cue["automation"] = auto
+    # Ensure EVERY cue visibly evolves from start to finish with purposeful automation sweeps
+    cue_auto = list(auto)
+    existing = {a["param"] for a in cue_auto}
+    if i < len(RAW_CUES):
+        if i % 3 == 0 and "scale" not in existing:
+            cue_auto.append({"param": "scale", "from": 0.92, "to": 1.28, "curve": "easeInOutCubic"})
+        elif i % 3 == 1 and "hueShift" not in existing:
+            cue_auto.append({"param": "hueShift", "from": -28 if i % 2 == 0 else 28, "to": 28 if i % 2 == 0 else -28, "curve": "easeInOutCubic"})
+        elif "rotation" not in existing:
+            cue_auto.append({"param": "rotation", "from": -0.55 if i % 2 == 0 else 0.55, "to": 0.65 if i % 2 == 0 else -0.65, "curve": "easeInOutCubic"})
+        if not auto and "intensity" not in existing:
+            cue_auto.append({"param": "intensity", "from": round(max(0.85, params["intensity"] - 0.25), 2), "to": round(min(1.9, params["intensity"] + 0.22), 2), "curve": "easeInQuad"})
+    if cue_auto:
+        cue["automation"] = cue_auto
     cues.append(cue)
 
 keyframes = [

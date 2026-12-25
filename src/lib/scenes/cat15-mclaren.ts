@@ -57,72 +57,72 @@ export const CAT15_MCLAREN: SceneDefinition[] = [
 
           focal = { x: 0.5, y: 0.5, color: palette.accent };
 
-          // Dyed celluloid base wash (steps crisply on beats)
-          const bgPalette = [palette.bg, '#1a0c1d', '#0b2220', '#24140a', '#0c1830'];
-          ctx.fillStyle = colorPunch && audio.cues.bassHit
-            ? bgPalette[frameStep % bgPalette.length]
-            : palette.bg;
+          // Dyed celluloid base wash (cuts boldly on beats & phrase hits)
+          const bgPalette = [palette.bg, '#2b0b2d', '#0b2f28', '#361909', '#0e2144', '#2e1018'];
+          ctx.fillStyle = colorPunch && (audio.cues.bassHit || audio.cues.phraseHit)
+            ? bgPalette[(frameStep + audio.cues.phraseCount) % bgPalette.length]
+            : (audio.cues.treblePulse > 0.65 && colorPunch ? '#f5efe2' : palette.bg);
           ctx.fillRect(0, 0, width, height);
 
           // Hand-painted translucent marbled ink ribbons & sweeping diagonal brush bands
-          const washCount = Math.max(4, Math.round((isBop ? 9 : 6) * brushE));
+          const washCount = Math.max(5, Math.round((isBop ? 10 : 6) * brushE * (0.85 + audio.cues.bassPulse * 0.65)));
           for (let i = 0; i < washCount; i++) {
             const x0 = rand() * width;
             const y0 = rand() * height;
-            const ang = (rand() - 0.5) * (isBop ? Math.PI : 0.6);
-            const len = width * (0.28 + rand() * 0.55);
-            const thick = (isBop ? 14 : 34) + rand() * 42 * (0.6 + audio.energy * 0.6);
+            const ang = (rand() - 0.5) * (isBop ? Math.PI : 0.75) + audio.cues.orientationAngle * 0.4;
+            const len = width * (0.3 + rand() * 0.6);
+            const thick = (isBop ? 16 : 36) + rand() * 52 * (0.55 + audio.energy * 0.95 + audio.cues.midPulse * 0.5);
             const col = i % 3 === 0 ? palette.primary : i % 3 === 1 ? palette.secondary : palette.accent;
             ctx.save();
             ctx.translate(x0, y0);
             ctx.rotate(ang);
-            ctx.fillStyle = palette.css(col, isBop ? 0.42 + rand() * 0.35 : 0.25 + rand() * 0.28);
+            ctx.fillStyle = palette.css(col, isBop ? 0.46 + rand() * 0.36 : 0.28 + rand() * 0.32);
             ctx.fillRect(-len * 0.5, -thick * 0.5, len, thick);
-            // Jagged hand-painted drip ends
             for (let d = 0; d < 4; d++) {
               const dx = (rand() - 0.5) * len * 0.85;
               ctx.beginPath();
-              ctx.arc(dx, (rand() - 0.5) * thick * 0.9, 6 + rand() * 14, 0, Math.PI * 2);
+              ctx.arc(dx, (rand() - 0.5) * thick * 0.9, 6 + rand() * 18, 0, Math.PI * 2);
               ctx.fill();
             }
             ctx.restore();
           }
 
-          // Needle-scratched vibrating white emulsion doodles
-          const scratches = Math.max(6, Math.round((isBop ? 22 : 10) * scratchDens * (0.7 + audio.energy)));
+          // Needle-scratched vibrating white emulsion doodles (surge 2.4x on snare/horn hits!)
+          const scratchSurge = 1 + audio.cues.treblePulse * 1.15 + audio.cues.midPulse * 0.8;
+          const scratches = Math.max(8, Math.round((isBop ? 22 : 12) * scratchDens * (0.65 + audio.energy * 0.9) * scratchSurge));
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
           for (let s = 0; s < scratches; s++) {
             const sx = rand() * width;
             const sy = rand() * height;
             ctx.strokeStyle = s % 3 === 0 ? '#fffbeb' : s % 3 === 1 ? palette.accent : '#f8fafc';
-            ctx.lineWidth = 1.4 + rand() * 2.6;
+            ctx.lineWidth = (1.4 + rand() * 2.8) * (1 + audio.cues.treblePulse * 0.5);
             ctx.beginPath();
             ctx.moveTo(sx, sy);
             const segs = isBop ? 5 : 4;
             let cx = sx, cy = sy;
             for (let k = 0; k < segs; k++) {
-              cx += (rand() - 0.5) * (isBop ? 190 : 120);
-              cy += (rand() - 0.5) * (isBop ? 150 : 90);
+              cx += (rand() - 0.5) * (isBop ? 230 : 140);
+              cy += (rand() - 0.5) * (isBop ? 175 : 105);
               ctx.lineTo(cx, cy);
             }
             ctx.stroke();
           }
 
-          // Syncopated geometric ink punches (triangles, diamonds, bold staves)
-          const punches = isBop ? 5 : 2;
+          // Syncopated bold modernist ink punches pulsing dramatically with beat & brass hits
+          const punches = isBop ? 6 : 3;
           for (let p = 0; p < punches; p++) {
-            const px = (0.12 + rand() * 0.76) * width;
-            const py = (0.14 + rand() * 0.72) * height;
-            const r = (18 + rand() * 44) * (0.8 + audio.beatPulse * 0.65);
+            const px = (0.1 + rand() * 0.8) * width;
+            const py = (0.12 + rand() * 0.76) * height;
+            const r = (22 + rand() * 52) * (0.72 + audio.beatPulse * 0.95 + audio.cues.bassPulse * 0.45);
             ctx.fillStyle = p % 2 === 0 ? palette.accent : palette.primary;
             ctx.beginPath();
             if (p % 2 === 0) {
               ctx.moveTo(px, py - r);
-              ctx.lineTo(px + r * 0.85, py + r * 0.75);
-              ctx.lineTo(px - r * 0.85, py + r * 0.75);
+              ctx.lineTo(px + r * 0.88, py + r * 0.78);
+              ctx.lineTo(px - r * 0.88, py + r * 0.78);
             } else {
-              ctx.arc(px, py, r * 0.65, 0, Math.PI * 2);
+              ctx.arc(px, py, r * 0.7, 0, Math.PI * 2);
             }
             ctx.closePath();
             ctx.fill();

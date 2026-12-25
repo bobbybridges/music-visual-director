@@ -41,32 +41,56 @@ export const CAT20_WHITNEY: SceneDefinition[] = [
         render({ ctx, width, height, audio, params, palette, sceneTime, pointer, custom }) {
           const count = Math.max(60, Math.min(280, Math.round(Number(custom.dotCount ?? 180))));
           const span = Number(custom.harmonicSpan ?? 1.0);
-          const roseK = Math.max(2, Math.round(Number(custom.roseRatio ?? 5)));
+          const baseRoseK = Math.max(2, Math.round(Number(custom.roseRatio ?? 5)));
+          const roseK = 3 + ((baseRoseK - 3 + audio.cues.phraseCount) % 7);
           const style = String(custom.dotStyle ?? 'crisp-dot');
           const hudOn = custom.showRatioHud !== false;
 
-          if (pointer.justClicked) lockedStep = (lockedStep + 1) % 6;
+          if (pointer.justClicked || audio.cues.phraseHit) lockedStep = (lockedStep + 1) % 6;
 
           ctx.fillStyle = palette.bg;
           ctx.fillRect(0, 0, width, height);
 
           const cx = width * 0.5;
           const cy = height * 0.5;
-          const R = Math.min(width, height) * 0.4 * params.scale;
+          const R = Math.min(width, height) * 0.42 * params.scale * (1 + audio.cues.bassPulse * 0.16);
           focal = { x: 0.5, y: 0.5, color: palette.accent };
 
-          // Core John Whitney differential ratio step (RD)
-          const rd = (sceneTime * 0.14 * span + (pointer.x - 0.5) * 0.5 + lockedStep * 0.25) * audio.cues.orientationSign;
+          // Core John Whitney differential ratio step (RD) surging on beats
+          const rd = (sceneTime * 0.2 * span + (pointer.x - 0.5) * 0.65 + lockedStep * 0.25 + audio.cues.midPulse * 0.08) * audio.cues.orientationSign;
 
+          const coords: Array<[number, number]> = [];
           for (let i = 0; i < count; i++) {
             const u = i / count;
             const theta = i * rd;
-            const r = R * Math.cos(roseK * u * Math.PI * 2 + sceneTime * 0.22) * (0.85 + audio.energy * 0.2);
-            const x = cx + Math.cos(theta + u * Math.PI * 2) * r;
-            const y = cy + Math.sin(theta + u * Math.PI * 2) * r;
+            const r = R * Math.cos(roseK * u * Math.PI * 2 + sceneTime * 0.35) * (0.76 + audio.energy * 0.38);
+            coords.push([cx + Math.cos(theta + u * Math.PI * 2) * r, cy + Math.sin(theta + u * Math.PI * 2) * r]);
+          }
 
-            const col = mixRgb(palette.primaryRgb, palette.accentRgb, u, 0.92);
-            const sz = 2.6 + audio.beatPulse * 1.6;
+          // Luminous resonant chord web linking harmonic pairs on bass/mid hits
+          const chordAlpha = Math.max(audio.cues.bassPulse, audio.cues.midPulse) * 0.55;
+          if (chordAlpha > 0.08) {
+            ctx.save();
+            ctx.strokeStyle = palette.css(palette.accent, chordAlpha);
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            const stride = 7 + (audio.cues.phraseCount % 11);
+            for (let i = 0; i < count; i += 2) {
+              const a = coords[i];
+              const b = coords[(i + stride) % count];
+              ctx.moveTo(a[0], a[1]);
+              ctx.lineTo(b[0], b[1]);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          for (let i = 0; i < count; i++) {
+            const u = i / count;
+            const [x, y] = coords[i];
+
+            const col = mixRgb(palette.primaryRgb, palette.accentRgb, u, 0.95);
+            const sz = 2.8 + audio.beatPulse * 2.8 + audio.cues.treblePulse * 1.8;
             ctx.fillStyle = col;
             ctx.strokeStyle = col;
             if (style === 'diamond') {
@@ -135,45 +159,55 @@ export const CAT20_WHITNEY: SceneDefinition[] = [
 
           const cx = width * 0.5;
           const cy = height * 0.5;
-          const R = Math.min(width, height) * 0.39 * params.scale;
-          const bloomDepth = 0.28 + (1 - pointer.y) * 0.38 + audio.mid * 0.16;
+          const R = Math.min(width, height) * 0.4 * params.scale * (1 + audio.cues.bassPulse * 0.18);
+          const bloomDepth = 0.18 + (1 - pointer.y) * 0.45 + audio.mid * 0.34 + audio.cues.midPulse * 0.22;
 
           ctx.save();
           ctx.translate(cx, cy);
-          for (let f = 0; f < sym; f++) {
-            ctx.save();
-            ctx.rotate((f / sym) * Math.PI * 2 + sceneTime * 0.08 * audio.cues.orientationSign);
-            ctx.strokeStyle = f % 2 === 0 ? palette.primary : palette.accent;
-            ctx.lineWidth = 1.65;
-            ctx.beginPath();
-            for (let i = 0; i <= pts; i++) {
-              const u = i / pts;
-              const phase = sceneTime * 0.65;
-              const r = mode === 'calligraphy'
-                ? R * (0.2 + u * 0.8) * (0.72 + Math.sin(u * Math.PI * 6 + phase) * bloomDepth)
-                : mode === 'mandala-wave'
-                  ? R * (0.35 + Math.cos(u * Math.PI * 4 - phase) * 0.35 + bloomDepth * 0.35)
-                  : R * (0.18 + Math.sin(u * Math.PI) * (0.65 + bloomDepth * Math.sin(u * sym * Math.PI + phase)));
-              const a = u * Math.PI * (mode === 'floral-star' ? 1.45 : 2.0) + Math.sin(phase * 0.6) * 0.25;
-              const x = Math.cos(a) * r;
-              const y = Math.sin(a) * r;
-              if (i === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.stroke();
-
-            // Crisp jewel beads along differential curve crests
-            for (let b = 0; b < 8; b++) {
-              const bu = (b + 0.5) / 8;
-              const br = R * (0.25 + bu * 0.68);
-              const ba = bu * Math.PI * 1.45 + Math.sin(sceneTime * 0.4 + b) * 0.22;
-              ctx.fillStyle = b % 2 === 0 ? palette.accent : palette.secondary;
+          const whip = audio.cues.phraseCount * 0.35;
+          for (let pass = 0; pass < 2; pass++) {
+            const scalePass = pass === 0 ? 1.0 : (0.58 + audio.cues.midPulse * 0.28);
+            const dir = pass === 0 ? 1 : -1;
+            const alphaPass = pass === 0 ? 0.95 : (0.35 + audio.cues.midPulse * 0.5);
+            ctx.globalAlpha = alphaPass;
+            for (let f = 0; f < sym; f++) {
+              ctx.save();
+              ctx.rotate((f / sym) * Math.PI * 2 + (sceneTime * 0.14 * audio.cues.orientationSign + whip) * dir);
+              ctx.strokeStyle = f % 2 === 0 ? (pass === 0 ? palette.primary : palette.secondary) : palette.accent;
+              ctx.lineWidth = pass === 0 ? (1.6 + audio.cues.bassPulse * 1.2) : 1.1;
               ctx.beginPath();
-              ctx.arc(Math.cos(ba) * br, Math.sin(ba) * br, 2.8 + audio.cues.treblePulse * 1.8, 0, Math.PI * 2);
-              ctx.fill();
+              for (let i = 0; i <= pts; i++) {
+                const u = i / pts;
+                const phase = sceneTime * (0.85 * dir);
+                const r = (mode === 'calligraphy'
+                  ? R * (0.2 + u * 0.8) * (0.68 + Math.sin(u * Math.PI * 6 + phase) * bloomDepth)
+                  : mode === 'mandala-wave'
+                    ? R * (0.32 + Math.cos(u * Math.PI * 4 - phase) * 0.38 + bloomDepth * 0.35)
+                    : R * (0.18 + Math.sin(u * Math.PI) * (0.6 + bloomDepth * Math.sin(u * sym * Math.PI + phase)))) * scalePass;
+                const a = u * Math.PI * (mode === 'floral-star' ? 1.45 : 2.0) + Math.sin(phase * 0.7) * 0.34;
+                const x = Math.cos(a) * r;
+                const y = Math.sin(a) * r;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+
+              // Crisp jewel beads sparking on treble hits
+              if (pass === 0) {
+                for (let b = 0; b < 8; b++) {
+                  const bu = (b + 0.5) / 8;
+                  const br = R * (0.25 + bu * 0.68);
+                  const ba = bu * Math.PI * 1.45 + Math.sin(sceneTime * 0.6 + b) * 0.28;
+                  ctx.fillStyle = b % 2 === 0 ? palette.accent : palette.secondary;
+                  ctx.beginPath();
+                  ctx.arc(Math.cos(ba) * br, Math.sin(ba) * br, 2.8 + audio.cues.treblePulse * 4.2, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+              ctx.restore();
             }
-            ctx.restore();
           }
+          ctx.globalAlpha = 1;
           ctx.restore();
         },
       };
@@ -236,7 +270,9 @@ export const CAT20_WHITNEY: SceneDefinition[] = [
         getFocalPoint: () => focal,
         render({ ctx, width, height, audio, params, palette, sceneTime, custom }) {
           const count = Math.max(16, Math.round(Number(custom.elementCount ?? 36)));
-          const shape = String(custom.elementShape ?? 'hexagon');
+          const shapes = ['hexagon', 'triangle', 'square'];
+          const baseShape = String(custom.elementShape ?? 'hexagon');
+          const shape = baseShape === 'line-pair' ? 'line-pair' : shapes[(shapes.indexOf(baseShape) + audio.cues.phraseCount + 3) % shapes.length];
           const rail = String(custom.railMode ?? 'lissajous');
           const lw = Number(custom.lineWeight ?? 1.8);
           focal = { x: 0.5, y: 0.5, color: palette.accent };
@@ -246,31 +282,31 @@ export const CAT20_WHITNEY: SceneDefinition[] = [
 
           const cx = width * 0.5;
           const cy = height * 0.5;
-          const rx = width * 0.34;
-          const ry = height * 0.32;
+          const rx = width * (0.34 + audio.cues.bassPulse * 0.08);
+          const ry = height * (0.32 + audio.cues.midPulse * 0.08);
 
           for (let i = 0; i < count; i++) {
             const u = i / count;
-            const t = sceneTime * 0.65 * params.speed + u * Math.PI * 2;
+            const t = sceneTime * 0.78 * params.speed + u * Math.PI * 2;
             let x = cx, y = cy;
             if (rail === 'horizon-wave') {
-              x = width * (0.1 + u * 0.8);
-              y = cy + Math.sin(t * 2.0) * ry * 0.72;
+              x = width * (0.08 + u * 0.84);
+              y = cy + Math.sin(t * 2.2) * ry * (0.72 + audio.energy * 0.35);
             } else if (rail === 'spiral') {
-              const sr = Math.min(width, height) * (0.06 + u * 0.38);
-              x = cx + Math.cos(t * 2.5) * sr;
-              y = cy + Math.sin(t * 2.5) * sr;
+              const sr = Math.min(width, height) * (0.06 + u * 0.42);
+              x = cx + Math.cos(t * 2.8) * sr;
+              y = cy + Math.sin(t * 2.8) * sr;
             } else {
-              x = cx + Math.sin(t * 2.0) * rx;
+              x = cx + Math.sin(t * 2.0 + audio.cues.midPulse * 0.35) * rx;
               y = cy + Math.sin(t * 3.0 + 0.4) * ry;
             }
 
-            const size = (16 + Math.abs(Math.sin(t)) * 58) * (0.85 + audio.energy * 0.35);
+            const size = (16 + Math.abs(Math.sin(t)) * 62) * (0.72 + audio.energy * 0.55 + audio.cues.bassPulse * 0.42 + audio.cues.midPulse * 0.3);
             ctx.save();
             ctx.translate(x, y);
-            ctx.rotate(t * 0.8 * audio.cues.orientationSign);
-            ctx.strokeStyle = mixRgb(palette.primaryRgb, palette.accentRgb, u, 0.88);
-            ctx.lineWidth = lw;
+            ctx.rotate(t * 0.95 * audio.cues.orientationSign + audio.cues.phraseCount * 0.5);
+            ctx.strokeStyle = audio.cues.treblePulse > 0.5 && i % 4 === 0 ? '#ffffff' : mixRgb(palette.primaryRgb, palette.accentRgb, u, 0.92);
+            ctx.lineWidth = lw * (1 + audio.cues.treblePulse * 0.55);
             if (shape === 'triangle') drawPoly(ctx, size, 3);
             else if (shape === 'square') drawPoly(ctx, size, 4);
             else if (shape === 'line-pair') {
