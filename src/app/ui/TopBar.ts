@@ -12,6 +12,7 @@ export interface TopBarCallbacks {
   onOpenAIDirector: () => void;
   onToggleConcert: () => void;
   onToggleFullscreen: () => void;
+  onOpenProjector?: () => void;
 }
 
 export class TopBar {
@@ -35,7 +36,7 @@ export class TopBar {
     this.el.innerHTML = `
       <div class="brand">
         <span class="brand-mark">Nocturne Viz</span>
-        <span class="brand-sub">140 Scenes</span>
+        <span class="brand-sub">176 Scenes</span>
       </div>
       <div class="sep"></div>
       <div class="scene-badge">
@@ -71,6 +72,7 @@ export class TopBar {
       <button class="btn outline" data-role="right" title="Toggle Parameters">Params</button>
       <button class="btn outline" data-role="timeline" title="Toggle Timeline">Timeline</button>
       <button class="btn outline" data-role="ai" title="Open AI Director">AI</button>
+      <button class="btn outline" data-role="proj" title="Open synced zero-HUD projector window">Proj</button>
       <button class="btn outline" data-role="concert" title="Hide UI (H)">Stage (H)</button>
       <button class="btn outline" data-role="fs" title="Fullscreen (F)">⛶</button>
     `;
@@ -125,6 +127,7 @@ export class TopBar {
     this.el.querySelector('[data-role="right"]')!.addEventListener('click', cb.onToggleRight);
     this.el.querySelector('[data-role="timeline"]')!.addEventListener('click', cb.onToggleTimeline);
     this.el.querySelector('[data-role="ai"]')!.addEventListener('click', cb.onOpenAIDirector);
+    this.el.querySelector('[data-role="proj"]')!.addEventListener('click', () => cb.onOpenProjector?.());
     this.el.querySelector('[data-role="concert"]')!.addEventListener('click', cb.onToggleConcert);
     this.el.querySelector('[data-role="fs"]')!.addEventListener('click', cb.onToggleFullscreen);
   }

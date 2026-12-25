@@ -120,6 +120,8 @@ export type DecoMotifStyle =
   | 'diamond-lattice'
   | 'compass-halo';
 
+export type SurfaceFinish = 'studio' | 'archival-crisp' | 'plotter-paper' | 'film-celluloid';
+
 export interface SceneParams extends NumericSceneParams {
   palette: string;
   customColors?: [string, string, string, string]; // [bg, primary, secondary, accent]
@@ -129,6 +131,7 @@ export interface SceneParams extends NumericSceneParams {
   decoMotif?: DecoMotifStyle;
   decoAccent?: number;     // 0..1
   decoLineWeight?: number; // 0.5..3
+  surfaceFinish?: SurfaceFinish;
 }
 
 export const DEFAULT_SCENE_PARAMS: SceneParams = {
@@ -149,6 +152,7 @@ export const DEFAULT_SCENE_PARAMS: SceneParams = {
   decoMotif: 'none',
   decoAccent: 0.6,
   decoLineWeight: 1.25,
+  surfaceFinish: 'studio',
 };
 
 export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: number; step: number; label: string }> = {
@@ -165,6 +169,12 @@ export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: 
 };
 
 export type SceneCategory =
+  | 'fischinger'
+  | 'mclaren'
+  | 'whitney'
+  | 'flat-math'
+  | 'pbr3d'
+  | 'gauntlet'
   | 'art-deco'
   | 'landmarks'
   | 'diagnostics'
@@ -181,6 +191,12 @@ export type SceneCategory =
   | 'shaders';
 
 export const CATEGORY_LABELS: Record<SceneCategory, string> = {
+  fischinger: 'Oskar Fischinger',
+  mclaren: 'Norman McLaren',
+  whitney: 'John Whitney',
+  'flat-math': 'Flat Infinite Math',
+  pbr3d: 'PBR 3D & Models',
+  gauntlet: 'Creative Gauntlet',
   'art-deco': 'Art Deco & Geometric',
   landmarks: 'Landmarks & Traffic',
   diagnostics: 'Instrument Diagnostics',

@@ -1,6 +1,7 @@
 import './styles.css';
 import {
   ALL_SCENES,
+  CustomModelStore,
   VisualizerEngine,
   type JazzGrooveId,
   type SceneParams,
@@ -32,10 +33,17 @@ audioEl.style.display = 'none';
 appEl.appendChild(audioEl);
 
 const paramsUrl = new URLSearchParams(window.location.search);
+const isProjectorWindow = paramsUrl.get('projector') === '1';
 const initialSceneId = paramsUrl.get('scene') || 'deco-chrysler-spire';
 let sourceMode: 'demo' | 'file' | 'mic' = 'demo';
 let isPlaying = false;
-let hudHidden = paramsUrl.get('concert') === '1';
+let hudHidden = paramsUrl.get('concert') === '1' || isProjectorWindow;
+
+const stageChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nocturne-viz-stage') : null;
+const broadcastState = (kind: 'scene' | 'params', payload: unknown) => {
+  if (isProjectorWindow || !stageChannel) return;
+  stageChannel.postMessage({ kind, payload });
+};
 
 const showHint = () => {
   hintEl.classList.add('show');
@@ -87,7 +95,7 @@ const recordParamPatch = (patch: Partial<SceneParams>) => {
       } else if (val === undefined) {
         engine.director.recordKeyframe({ time: t, kind: 'color', target: 'palette', value: engine.getParams().palette });
       }
-    } else if ((key === 'decoFrame' || key === 'decoMotif' || key === 'audioFocus') && typeof val === 'string') {
+    } else if ((key === 'decoFrame' || key === 'decoMotif' || key === 'audioFocus' || key === 'surfaceFinish') && typeof val === 'string') {
       engine.director.recordKeyframe({ time: t, kind: 'toggle', target: key, value: val });
     }
   }
@@ -102,7 +110,10 @@ engine = new VisualizerEngine(stageEl, {
     if (scene.meta.defaultParams && (!engine || !engine.director.getTrack())) {
       engine?.setParams(scene.meta.defaultParams);
     }
-    if (engine) paramPanel?.setScene(scene, engine.getParams());
+    if (engine) {
+      paramPanel?.setScene(scene, engine.getParams());
+      broadcastState('scene', { sceneId: scene.meta.id });
+    }
   },
   onStageClick: (x, y) => {
     if (engine.director.isRecording()) {
@@ -281,6 +292,9 @@ topBar = new TopBar({
   onToggleRight: () => paramPanel.el.classList.toggle('collapsed'),
   onToggleTimeline: () => timeline.el.classList.toggle('collapsed'),
   onOpenAIDirector: () => aiModal.open(),
+  onOpenProjector: () => {
+    window.open(`${window.location.pathname}?projector=1&concert=1&scene=${encodeURIComponent(engine.getActiveScene()?.meta.id ?? initialSceneId)}`, 'nocturne-projector', 'width=1280,height=720');
+  },
   onToggleConcert: () => {
     hudHidden = !hudHidden;
     hudEl.classList.toggle('hidden', hudHidden);
@@ -334,15 +348,17 @@ paramPanel = new ParamPanel(
   (patch) => {
     engine.setParams(patch);
     recordParamPatch(patch);
+    broadcastState('params', patch);
     paramPanel.sync(engine.getParams());
   },
   (key, val) => {
     engine.setCustomParam(key, val);
     recordParamPatch({ custom: { [key]: val } });
+    broadcastState('params', { custom: { [key]: val } });
   },
   () => {
     engine.resetSceneCustomParams();
-    engine.setParams({ decoFrame: 'none', decoMotif: 'none', decoAccent: 0.6, decoLineWeight: 1.25, customColors: undefined });
+    engine.setParams({ decoFrame: 'none', decoMotif: 'none', decoAccent: 0.6, decoLineWeight: 1.25, customColors: undefined, surfaceFinish: 'studio' });
     const sc = engine.getActiveScene();
     if (sc?.meta.defaultParams) engine.setParams(sc.meta.defaultParams);
     paramPanel.sync(engine.getParams());
@@ -354,6 +370,11 @@ paramPanel = new ParamPanel(
       target,
       value,
       easing: 'easeInOutCubic',
+    });
+  },
+  (file) => {
+    void CustomModelStore.loadGlbFromFile(file).then(() => {
+      engine.setScene('pbr-glb-model-stage', { type: 'shape-morph', duration: 1.2 }, true);
     });
   },
 );
@@ -452,6 +473,9 @@ window.addEventListener('drop', async (e) => {
   if (!f) return;
   if (f.name.endsWith('.json')) {
     loadShowFromText(await f.text());
+  } else if (f.name.toLowerCase().endsWith('.glb') || f.name.toLowerCase().endsWith('.gltf')) {
+    await CustomModelStore.loadGlbFromFile(f);
+    engine.setScene('pbr-glb-model-stage', { type: 'shape-morph', duration: 1.2 }, true);
   } else if (f.type.startsWith('audio/')) {
     sourceMode = 'file';
     topBar.setSourceActive('file');
@@ -517,6 +541,18 @@ window.addEventListener('keydown', (e) => {
 };
 
 engine.start();
+
+// Pop-out stage projector listener (mirrors studio scene & params live)
+if (isProjectorWindow && stageChannel) {
+  stageChannel.addEventListener('message', (ev) => {
+    const msg = ev.data as { kind?: string; payload?: Record<string, unknown> };
+    if (msg?.kind === 'scene' && typeof msg.payload?.sceneId === 'string') {
+      engine.setScene(msg.payload.sceneId, { type: 'shape-morph', duration: 1.25 }, false);
+    } else if (msg?.kind === 'params' && msg.payload) {
+      engine.setParams(msg.payload as Partial<SceneParams>);
+    }
+  });
+}
 
 // Apply initial scene default params now that engine is initialized
 if (activeInit?.meta.defaultParams) {

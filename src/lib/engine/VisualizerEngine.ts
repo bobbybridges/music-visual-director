@@ -16,6 +16,7 @@ import { Canvas2DHost } from '../renderers/Canvas2DHost';
 import { WebGLShaderHost } from '../renderers/WebGLShaderHost';
 import { Three3DHost } from '../renderers/Three3DHost';
 import { renderArtDecoStageLayer } from '../renderers/ArtDecoLayer';
+import { renderSurfaceFinishOverlay } from '../renderers/SurfaceFinishLayer';
 import { isGeometricTransition, renderGeometricTransition } from '../renderers/GeometricTransitions';
 import { SceneRegistry } from './SceneRegistry';
 import { TimelineDirector, applyEasing } from './TimelineDirector';
@@ -363,6 +364,7 @@ export class VisualizerEngine {
       decoMotif: this.params.decoMotif ?? 'none',
       decoAccent: this.params.decoAccent ?? 0.6,
       decoLineWeight: this.params.decoLineWeight ?? 1.25,
+      surfaceFinish: this.params.surfaceFinish ?? 'studio',
     };
     if (applyDefaults && def.meta.defaultParams) {
       this.params = {
@@ -372,6 +374,7 @@ export class VisualizerEngine {
         decoMotif: def.meta.defaultParams.decoMotif !== undefined ? def.meta.defaultParams.decoMotif : stickyDeco.decoMotif,
         decoAccent: def.meta.defaultParams.decoAccent !== undefined ? def.meta.defaultParams.decoAccent : stickyDeco.decoAccent,
         decoLineWeight: def.meta.defaultParams.decoLineWeight !== undefined ? def.meta.defaultParams.decoLineWeight : stickyDeco.decoLineWeight,
+        surfaceFinish: def.meta.defaultParams.surfaceFinish !== undefined ? def.meta.defaultParams.surfaceFinish : stickyDeco.surfaceFinish,
         custom: { ...defaultsCustom, ...(def.meta.defaultParams.custom ?? {}) },
       };
     } else {
@@ -476,16 +479,21 @@ export class VisualizerEngine {
     const palette = getPaletteColors(this.params.palette, liveHueShift, this.params.customColors);
     this.sceneTime += dt * Math.max(0, this.params.speed);
 
+    const finish = this.params.surfaceFinish ?? 'studio';
+    const effectiveParams: SceneParams = (finish === 'archival-crisp' || finish === 'plotter-paper')
+      ? { ...this.params, bloom: 0 }
+      : this.params;
+
     if (this.activeScene) {
-      const custom = this.params.custom ?? {};
+      const custom = effectiveParams.custom ?? {};
       const engine = this.activeScene.meta.engine;
       if (engine === 'canvas2d') {
-        this.host2D.render(audio, this.params, palette, this.sceneTime, dt, beatTriggered, this.pointer, custom);
+        this.host2D.render(audio, effectiveParams, palette, this.sceneTime, dt, beatTriggered, this.pointer, custom);
       } else if (engine === 'webgl2') {
         this.packCustomVec(this.activeScene, custom);
-        this.hostGL.render(audio, this.params, palette, this.sceneTime, dt, this.pointer, this.customVec);
+        this.hostGL.render(audio, effectiveParams, palette, this.sceneTime, dt, this.pointer, this.customVec);
       } else if (engine === 'three3d') {
-        this.host3D.render(audio, this.params, palette, this.sceneTime, dt, beatTriggered, this.pointer, custom);
+        this.host3D.render(audio, effectiveParams, palette, this.sceneTime, dt, beatTriggered, this.pointer, custom);
       }
     }
     this.pointer.justClicked = false;
@@ -735,6 +743,9 @@ export class VisualizerEngine {
     // Modular Art Deco architectural frame & geometric linework stage layer
     renderArtDecoStageLayer(dctx, this.width, this.height, audio, this.params, palette, this.sceneTime);
 
+    // Global surface finish overlay (archival-crisp / plotter-paper / 35mm film-celluloid)
+    renderSurfaceFinishOverlay(dctx, this.width, this.height, this.params.surfaceFinish, palette, this.sceneTime, audio);
+
     // Visual director click ripples (recorded & replayed stage clicks)
     if (this.directorRipples.length > 0) {
       dctx.save();
@@ -764,16 +775,18 @@ export class VisualizerEngine {
       dctx.restore();
     }
 
-    // Subtle global vignette for concert stage polish
-    const grad = dctx.createRadialGradient(
-      this.width * 0.5, this.height * 0.5, Math.min(this.width, this.height) * 0.36,
-      this.width * 0.5, this.height * 0.5, Math.hypot(this.width, this.height) * 0.58,
-    );
-    grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.34)');
-    dctx.globalAlpha = 1;
-    dctx.fillStyle = grad;
-    dctx.fillRect(0, 0, this.width, this.height);
+    // Subtle global vignette for concert stage polish (skip in plotter-paper archival mode)
+    if (this.params.surfaceFinish !== 'plotter-paper') {
+      const grad = dctx.createRadialGradient(
+        this.width * 0.5, this.height * 0.5, Math.min(this.width, this.height) * 0.36,
+        this.width * 0.5, this.height * 0.5, Math.hypot(this.width, this.height) * 0.58,
+      );
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.34)');
+      dctx.globalAlpha = 1;
+      dctx.fillStyle = grad;
+      dctx.fillRect(0, 0, this.width, this.height);
+    }
     dctx.restore();
 
     // Stats update (~5 Hz)

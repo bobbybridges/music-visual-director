@@ -40,6 +40,7 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
     focus_opts = set(catalog.get("audioFocusOptions", []))
     deco_frame_opts = set(catalog.get("decoFrameOptions", []))
     deco_motif_opts = set(catalog.get("decoMotifOptions", []))
+    finish_opts = set(catalog.get("surfaceFinishOptions", []))
     trans_types = set(catalog.get("transitionTypes", []))
     easing_types = set(catalog.get("easingTypes", []))
 
@@ -117,6 +118,9 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
             deco_lw = params.get("decoLineWeight")
             if deco_lw is not None and (not isinstance(deco_lw, (int, float)) or deco_lw < 0.5 or deco_lw > 3):
                 errors.append(f"{label}: decoLineWeight={deco_lw!r} out of range [0.5, 3]")
+            sf = params.get("surfaceFinish")
+            if sf is not None and finish_opts and sf not in finish_opts:
+                errors.append(f"{label}: invalid surfaceFinish {sf!r}")
             for pk, pv in params.items():
                 if pk in param_ranges:
                     lo, hi = param_ranges[pk]

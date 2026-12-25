@@ -1,6 +1,6 @@
 # Nocturne Viz — Procedural Jazz Audio Visualizer Library, Concert Studio & AI Director Skill
 
-A web-based procedural audio visualizer studio and framework-agnostic TypeScript library featuring **140 distinct scenes** across **14 visual disciplines**, built for live jazz band concerts and AI-choreographed audiovisual tracks.
+A web-based procedural audio visualizer studio and framework-agnostic TypeScript library featuring **176 distinct scenes** across **20 visual disciplines**, built for live jazz band concerts and AI-choreographed audiovisual tracks.
 
 ## Highlights
 
@@ -9,7 +9,8 @@ A web-based procedural audio visualizer studio and framework-agnostic TypeScript
 - **Bespoke Scene Controls & Interactive Dioramas** — rich per-scene sliders and pointer interactivity across Art Deco, Escher/Op-Art dioramas, and Slice of Life real-world environments.
 - **Real-Time AudioCues Engine** — beat- and bar-synced colors, orientations, spawning, and phrase-synced transitions, paired with a live `B M H P [BPM]` cue monitor.
 - **Live Keyframe Director UI** — record slider drags, custom 4-color chords, Art Deco stage toggles, scene morphs, and canvas clicks live (`R` / `K` / `Snap ♪`), then scrub, drag, inspect, and export inside `.show.json`.
-- **7 Bundled `.show.json` Tracks** — `art-deco-gala`, `americana-jazz-blueprints`, `midnight-transit-story`, `koi-to-sushi-odyssey`, `escher-impossible-suite`, `midnight-quartet`, and `cosmic-big-band`.
+- **Global Surface Finishes & Pop-Out Projector** — toggle `Studio`, zero-blur `Archival Crisp`, warm drafting `Plotter`, or 35mm `Film Celluloid` (with sprocket holes & optical soundtrack strip), plus a synced zero-HUD **Proj** window (`BroadcastChannel`) and drag-and-drop **`.glb` / `.gltf` 3D model** stage.
+- **10 Bundled `.show.json` Tracks** — `visual-music-masters`, `mclaren-visual-music`, `math-pbr-gauntlet`, `art-deco-gala`, `americana-jazz-blueprints`, `midnight-transit-story`, `koi-to-sushi-odyssey`, `escher-impossible-suite`, `midnight-quartet`, and `cosmic-big-band`.
 
 ## Quick Start
 
@@ -25,7 +26,7 @@ Open `http://localhost:5173`.
 - Switch to **Live Mic** during a concert to react directly to stage microphones or a mixer line-in (feedback-safe: live mic input is never routed back to speakers).
 - Press **`H`** to enter pure **Concert Projection Mode** (hides all UI), **`F`** for fullscreen, **`Space`** to play/pause (or advance to the next cue in **Live Concert Cues** mode), and **`[` / `]`** to step through scenes.
 
-## Scene Library (140 Scenes · 14 Categories)
+## Scene Library (176 Scenes · 20 Categories)
 
 1. **Oscilloscope & Waveforms (11)** — CRT phosphor trace, XY Lissajous harmonograph, polar radial scope, Fourier epicycles, spirograph rose, perspective ribbons, pulsar spectrogram ridges, radar scope, Chladni acoustic plate, plucked strings, Takens phase portrait.
 2. **Euclidean & Sacred Geometry (11)** — nested polygons, Flower of Life, Metatron's cube, Fibonacci phyllotaxis, Voronoi stained glass, constellation mesh, N-fold vector mandala, Bauhaus concentric arcs, interlocking triangles, Bjorklund Euclidean polyrhythms, Apollonian packing.
@@ -46,6 +47,18 @@ Open `http://localhost:5173`.
     - `landmark-shibuya-crossing`, `landmark-arc-de-triomphe`, `landmark-golden-gate-traffic`, `landmark-times-square`, `landmark-liberty-harbor`, `landmark-national-mall-monument`, `landmark-americana-stars-stripes`
 14. **Instrument Diagnostics (5)** — technical acoustic blueprint cutaways & telemetry for live jazz instrumentation:
     - `diag-trumpet-valves`, `diag-saxophone-bore`, `diag-grand-piano-action`, `diag-upright-bass-bridge`, `diag-drum-kit-telemetry`
+15. **Norman McLaren (6)** — cameraless direct-on-film visual music tributes:
+    - `mclaren-begone-dull-care`, `mclaren-synchromy`, `mclaren-lines-vertical-horizontal`, `mclaren-blinkity-blank`, `mclaren-dots-and-loops`, `mclaren-pas-de-deux`
+16. **Flat Infinite Math (8)** — zero-blur analytic mathematics & Shape Builder/Bouncer arena:
+    - `math-shape-bouncer-lab`, `math-apollonian-kleinian`, `math-einstein-monotile`, `math-guilloche-engraving`, `math-conformal-complex`, `math-origami-miura-ori`, `math-fourier-silhouette`, `math-moire-acetate-loom`
+17. **PBR 3D & Models (6)** — realistic Three.js PBR studio worlds (`RoomEnvironment` + soft shadows) & drop-in `.glb` stage:
+    - `pbr-brutalist-concert-hall`, `pbr-kintsugi-marble-gallery`, `pbr-optical-prism-bench`, `pbr-brass-music-box`, `pbr-chladni-brass-plate`, `pbr-glb-model-stage`
+18. **Creative Gauntlet (6)** — unexpected high-concept kinetic worlds:
+    - `gauntlet-blueprint-popup`, `gauntlet-strandbeest-walker`, `gauntlet-shadow-courtyard`, `gauntlet-rube-goldberg-chimes`, `gauntlet-saul-bass-poster`, `gauntlet-braided-knot-loom`
+19. **Oskar Fischinger (5)** — visual music cinema pioneer tributes:
+    - `fischinger-optical-poem`, `fischinger-allegretto`, `fischinger-wax-experiments`, `fischinger-motion-painting`, `fischinger-studie-charcoal`
+20. **John Whitney (5)** — digital harmony & differential harmonic motion tributes:
+    - `whitney-permutations`, `whitney-arabesque`, `whitney-matrix-iii`, `whitney-catalog-analog`, `whitney-digital-harmony-chord`
 
 ## Using the TypeScript Library
 
@@ -73,7 +86,7 @@ Located at `.agents/skills/jazz-visualizer-director/`:
 python .agents/skills/jazz-visualizer-director/scripts/analyze_song.py song.wav --out analysis.json
 
 # 2. Ask your LLM to run the jazz-visualizer-director skill on analysis.json
-# 3. Validate the generated show against all 140 scenes and 20 palettes
+# 3. Validate the generated show against all 176 scenes and 20 palettes
 python .agents/skills/jazz-visualizer-director/scripts/validate_show.py public/shows/my-song.show.json \
   --catalog .agents/skills/jazz-visualizer-director/references/scene-catalog.json
 

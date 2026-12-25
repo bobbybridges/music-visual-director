@@ -10,7 +10,15 @@ import {
   type NumericSceneParams,
   type SceneDefinition,
   type SceneParams,
+  type SurfaceFinish,
 } from '../../lib';
+
+const SURFACE_FINISHES: Array<{ id: SurfaceFinish; label: string }> = [
+  { id: 'studio', label: 'Studio' },
+  { id: 'archival-crisp', label: 'Crisp' },
+  { id: 'plotter-paper', label: 'Plotter' },
+  { id: 'film-celluloid', label: '35mm' },
+];
 
 const DECO_FRAMES: Array<{ id: DecoFrameStyle; label: string }> = [
   { id: 'none', label: 'Off' },
@@ -51,9 +59,11 @@ export class ParamPanel {
   private focusBtns = new Map<AudioFocus, HTMLElement>();
   private decoFrameBtns = new Map<DecoFrameStyle, HTMLButtonElement>();
   private decoMotifBtns = new Map<DecoMotifStyle, HTMLButtonElement>();
+  private finishBtns = new Map<SurfaceFinish, HTMLButtonElement>();
   private decoAccentSlider!: { input: HTMLInputElement; val: HTMLElement };
   private decoLineSlider!: { input: HTMLInputElement; val: HTMLElement };
   private colorPickers: HTMLInputElement[] = [];
+  private glbInput!: HTMLInputElement;
   private latestParams: SceneParams;
 
   private customSection: HTMLElement;
@@ -69,6 +79,7 @@ export class ParamPanel {
     onCustomChange: (key: string, value: number | string | boolean) => void,
     onResetAll: () => void,
     onStampParamKey?: (target: string, value: number) => void,
+    onLoadGlb?: (file: File) => void,
   ) {
     this.onChange = onChange;
     this.onCustomChange = onCustomChange;
@@ -94,6 +105,12 @@ export class ParamPanel {
           </div>
           <div class="interaction-hint" data-role="hint" style="display:none"></div>
           <div data-role="custom-body"></div>
+        </div>
+        <div class="param-section">
+          <div class="param-label"><span>Surface Finish & 3D Models</span></div>
+          <div class="seg-pills" data-role="finishes" style="margin-bottom:6px"></div>
+          <button type="button" class="btn outline" style="width:100%;justify-content:center;font-size:10.5px;padding:5px 8px" data-role="glb-btn">Load .glb / .gltf 3D Model</button>
+          <input type="file" accept=".glb,.gltf" style="display:none" data-role="glb-input" />
         </div>
         <div class="param-section">
           <div class="param-label"><span>Modular Art Deco Stage</span></div>
@@ -140,6 +157,26 @@ export class ParamPanel {
     this.customTitleEl = this.el.querySelector('[data-role="custom-title"]')!;
     this.hintEl = this.el.querySelector('[data-role="hint"]')!;
     this.customBody = this.el.querySelector('[data-role="custom-body"]')!;
+
+    const finishRow = this.el.querySelector('[data-role="finishes"]')!;
+    for (const sf of SURFACE_FINISHES) {
+      const b = document.createElement('button');
+      b.className = 'seg-pill';
+      b.textContent = sf.label;
+      b.addEventListener('click', () => {
+        this.onChange({ surfaceFinish: sf.id });
+        this.finishBtns.forEach((el, id) => el.classList.toggle('active', id === sf.id));
+      });
+      this.finishBtns.set(sf.id, b);
+      finishRow.appendChild(b);
+    }
+
+    this.glbInput = this.el.querySelector('[data-role="glb-input"]')!;
+    this.el.querySelector('[data-role="glb-btn"]')!.addEventListener('click', () => this.glbInput.click());
+    this.glbInput.addEventListener('change', () => {
+      const f = this.glbInput.files?.[0];
+      if (f && onLoadGlb) onLoadGlb(f);
+    });
 
     const decoFrameRow = this.el.querySelector('[data-role="deco-frames"]')!;
     for (const df of DECO_FRAMES) {
@@ -401,6 +438,8 @@ export class ParamPanel {
     });
     const df = params.decoFrame ?? 'none';
     const dm = params.decoMotif ?? 'none';
+    const sf = params.surfaceFinish ?? 'studio';
+    this.finishBtns.forEach((btn, id) => btn.classList.toggle('active', id === sf));
     this.decoFrameBtns.forEach((btn, id) => btn.classList.toggle('active', id === df));
     this.decoMotifBtns.forEach((btn, id) => btn.classList.toggle('active', id === dm));
     const da = params.decoAccent ?? 0.6;

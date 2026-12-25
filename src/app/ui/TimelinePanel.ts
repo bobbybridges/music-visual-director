@@ -109,6 +109,9 @@ export class TimelinePanel {
         <div class="topbar-spacer"></div>
         <span class="time-readout" data-role="time">0:00 / 0:00</span>
         <select class="select" style="max-width:155px" data-role="preset-select">
+          <option value="/shows/visual-music-masters.show.json">Visual Music Masters (9)</option>
+          <option value="/shows/mclaren-visual-music.show.json">Norman McLaren (6)</option>
+          <option value="/shows/math-pbr-gauntlet.show.json">Math, PBR & Gauntlet (8)</option>
           <option value="/shows/art-deco-gala.show.json">Art Deco Gala (8)</option>
           <option value="/shows/americana-jazz-blueprints.show.json">Americana & Blueprints (8)</option>
           <option value="/shows/midnight-transit-story.show.json">Transit Story (6)</option>

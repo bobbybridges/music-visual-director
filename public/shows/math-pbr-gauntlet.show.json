@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Math, PBR & Creative Gauntlet",
+    "artist": "Nocturne Viz Architectural Lab",
+    "duration": 192,
+    "bpm": 112,
+    "timeSignature": "4/4",
+    "moodArc": "From razor-sharp zero-blur infinite mathematics through realistic PBR concrete & Chladni brass worlds into the 2D Blueprint Pop-Up and Bauhaus Shadow Courtyard",
+    "globalPalette": "escher-woodcut"
+  },
+  "cues": [
+    {
+      "id": "mg-1-bouncer",
+      "name": "Shape Builder Arena",
+      "startTime": 0,
+      "endTime": 24,
+      "sceneId": "math-shape-bouncer-lab",
+      "transition": { "type": "shape-morph", "duration": 1.5, "easing": "easeInOutCubic" },
+      "params": { "palette": "escher-woodcut", "surfaceFinish": "archival-crisp", "bloom": 0, "custom": { "arenaShape": "superformula", "sides": 6, "bouncers": 20, "gravity": 0.18, "causticLines": true } }
+    },
+    {
+      "id": "mg-2-kleinian",
+      "name": "Indra's Pearls Gasket",
+      "startTime": 24,
+      "endTime": 48,
+      "sceneId": "math-apollonian-kleinian",
+      "transition": { "type": "kaleido-shard-morph", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": { "palette": "escher-woodcut", "surfaceFinish": "archival-crisp", "bloom": 0, "custom": { "foldRadius": 1.02, "iterations": 10 } }
+    },
+    {
+      "id": "mg-3-guilloche",
+      "name": "Banknote Guilloché",
+      "startTime": 48,
+      "endTime": 72,
+      "sceneId": "math-guilloche-engraving",
+      "transition": { "type": "deco-fan-unfold", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": { "palette": "escher-woodcut", "surfaceFinish": "plotter-paper", "bloom": 0, "custom": { "lobes": 12, "layers": 16, "ribbonAmp": 0.48, "paper": "archival-cream" } }
+    },
+    {
+      "id": "mg-4-brutalist",
+      "name": "Brutalist Concrete Hall",
+      "startTime": 72,
+      "endTime": 96,
+      "sceneId": "pbr-brutalist-concert-hall",
+      "transition": { "type": "ziggurat-iris", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "champagne-noir", "surfaceFinish": "studio", "bloom": 0.25, "custom": { "sunAngle": 0.35, "waterReflect": 0.82, "pillarBounce": 0.35 } }
+    },
+    {
+      "id": "mg-5-chladni",
+      "name": "Raking-Light Chladni",
+      "startTime": 96,
+      "endTime": 120,
+      "sceneId": "pbr-chladni-brass-plate",
+      "transition": { "type": "diamond-tile-morph", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": { "palette": "golden-brass", "surfaceFinish": "studio", "bloom": 0.18, "custom": { "modeM": 3, "modeN": 5 } }
+    },
+    {
+      "id": "mg-6-popup",
+      "name": "Blueprint → 3D Pop-Up",
+      "startTime": 120,
+      "endTime": 144,
+      "sceneId": "gauntlet-blueprint-popup",
+      "transition": { "type": "chevron-louver-wipe", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": { "palette": "blue-note", "surfaceFinish": "plotter-paper", "bloom": 0, "custom": { "foldProgress": 0.72, "autoCycle": true, "floors": 5 } }
+    },
+    {
+      "id": "mg-7-courtyard",
+      "name": "Bauhaus Shadow Courtyard",
+      "startTime": 144,
+      "endTime": 168,
+      "sceneId": "gauntlet-shadow-courtyard",
+      "transition": { "type": "ribbon-weave-morph", "duration": 1.5, "easing": "easeInOutCubic" },
+      "params": { "palette": "monochrome-ink", "surfaceFinish": "archival-crisp", "bloom": 0, "custom": { "shadowLength": 1.35, "autoSun": true } }
+    },
+    {
+      "id": "mg-8-strandbeest",
+      "name": "Strandbeest Finale",
+      "startTime": 168,
+      "endTime": 192,
+      "sceneId": "gauntlet-strandbeest-walker",
+      "transition": { "type": "shape-morph", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": { "palette": "escher-woodcut", "surfaceFinish": "plotter-paper", "bloom": 0, "custom": { "legPairs": 5, "strideSpeed": 1.0 } }
+    }
+  ]
+}

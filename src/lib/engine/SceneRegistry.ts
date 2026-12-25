@@ -88,6 +88,7 @@ export class SceneRegistry {
       audioFocusOptions: ['full', 'bass', 'lowMid', 'mid', 'highMid', 'treble', 'beat'],
       decoFrameOptions: ['none', 'proscenium', 'chrysler-arch', 'ziggurat-corner', 'marquee-double', 'diamond-keyline'],
       decoMotifOptions: ['none', 'sunburst-rays', 'fan-scales', 'chevron-weave', 'diamond-lattice', 'compass-halo'],
+      surfaceFinishOptions: ['studio', 'archival-crisp', 'plotter-paper', 'film-celluloid'],
       transitionTypes: [
         'shape-morph', 'deco-fan-unfold', 'diamond-tile-morph', 'kaleido-shard-morph',
         'chevron-louver-wipe', 'ziggurat-iris', 'ribbon-weave-morph',

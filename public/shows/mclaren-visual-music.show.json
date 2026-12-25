@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "McLaren Visual Music Suite",
+    "artist": "Tribute to Norman McLaren & Evelyn Lambart",
+    "duration": 144,
+    "bpm": 124,
+    "timeSignature": "4/4",
+    "moodArc": "Cameraless 35mm direct-on-film visual music from painted Oscar Peterson jazz through Synchromy optical gratings, Lines Vertical/Horizontal, Blinkity Blank, Dots & Loops, and Pas de Deux optical echoes",
+    "globalPalette": "pastel-bauhaus"
+  },
+  "cues": [
+    {
+      "id": "mc-1-begone",
+      "name": "Begone Dull Care",
+      "startTime": 0,
+      "endTime": 24,
+      "sceneId": "mclaren-begone-dull-care",
+      "transition": { "type": "shape-morph", "duration": 1.4, "easing": "easeInOutCubic" },
+      "params": { "palette": "pastel-bauhaus", "surfaceFinish": "film-celluloid", "bloom": 0, "intensity": 1.1, "audioFocus": "full", "custom": { "fpsCadence": 12, "scratchDensity": 1.1, "brushEnergy": 1.0, "movement": "auto-phrase", "colorPunch": true } }
+    },
+    {
+      "id": "mc-2-synchromy",
+      "name": "Synchromy Optical Strip",
+      "startTime": 24,
+      "endTime": 48,
+      "sceneId": "mclaren-synchromy",
+      "transition": { "type": "ribbon-weave-morph", "duration": 1.5, "easing": "easeInOutCubic" },
+      "params": { "palette": "pastel-bauhaus", "surfaceFinish": "archival-crisp", "bloom": 0, "audioFocus": "mid", "custom": { "columns": 5, "stripeScale": 1.1, "scrollSpeed": 1.2, "mirrorStereo": true, "hueBlocks": true } }
+    },
+    {
+      "id": "mc-3-lines",
+      "name": "Lines Vertical & Horizontal",
+      "startTime": 48,
+      "endTime": 72,
+      "sceneId": "mclaren-lines-vertical-horizontal",
+      "transition": { "type": "chevron-louver-wipe", "duration": 1.5, "easing": "easeInOutCubic" },
+      "params": { "palette": "copper-patina", "surfaceFinish": "archival-crisp", "bloom": 0, "audioFocus": "lowMid", "custom": { "lineCount": 18, "orientation": "auto-90", "lineWeight": 2.5, "crossingSet": true } }
+    },
+    {
+      "id": "mc-4-blinkity",
+      "name": "Blinkity Blank Break",
+      "startTime": 72,
+      "endTime": 96,
+      "sceneId": "mclaren-blinkity-blank",
+      "transition": { "type": "flash-cut", "duration": 0.6, "easing": "easeOutQuad" },
+      "params": { "palette": "monochrome-ink", "surfaceFinish": "film-celluloid", "bloom": 0, "audioFocus": "beat", "custom": { "burstRate": 1.0, "blankFrames": 0.25, "colorBursts": true } }
+    },
+    {
+      "id": "mc-5-dots",
+      "name": "Dots & Loops",
+      "startTime": 96,
+      "endTime": 120,
+      "sceneId": "mclaren-dots-and-loops",
+      "transition": { "type": "diamond-tile-morph", "duration": 1.5, "easing": "easeInOutCubic" },
+      "params": { "palette": "pastel-bauhaus", "surfaceFinish": "plotter-paper", "bloom": 0, "audioFocus": "mid", "custom": { "dotCount": 14, "loopCount": 4, "showSoundStrip": true } }
+    },
+    {
+      "id": "mc-6-pas",
+      "name": "Pas de Deux Coda",
+      "startTime": 120,
+      "endTime": 144,
+      "sceneId": "mclaren-pas-de-deux",
+      "transition": { "type": "curtain-iris", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "monochrome-ink", "surfaceFinish": "studio", "bloom": 0, "audioFocus": "full", "custom": { "echoCount": 14, "echoLag": 0.12, "contrast": 1.1, "duoMirror": true } }
+    }
+  ],
+  "keyframes": [
+    { "id": "mc-kf-1", "time": 10.0, "kind": "click", "target": "stageClick", "value": { "x": 0.5, "y": 0.5 }, "label": "Emulsion Scratch" },
+    { "id": "mc-kf-2", "time": 60.0, "kind": "click", "target": "stageClick", "value": { "x": 0.5, "y": 0.5 }, "label": "Pivot 90°" }
+  ]
+}

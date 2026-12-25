@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { AudioFeatures, CustomParamValues, PaletteColors, PointerState, SceneParams, Three3DSceneInstance } from '../types';
 
 export class Three3DHost {
@@ -11,6 +12,8 @@ export class Three3DHost {
   private width = 1280;
   private height = 720;
   private unavailableReason: string | null = null;
+  private envRT: THREE.WebGLRenderTarget | null = null;
+  private envMap: THREE.Texture | null = null;
 
   constructor(width = 1280, height = 720) {
     this.canvas = document.createElement('canvas');
@@ -28,6 +31,18 @@ export class Three3DHost {
       this.renderer.setSize(this.width, this.height, false);
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.15;
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      try {
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        const roomEnv = new RoomEnvironment();
+        this.envRT = pmrem.fromScene(roomEnv, 0.04);
+        this.envMap = this.envRT.texture;
+        roomEnv.dispose();
+        pmrem.dispose();
+      } catch {
+        this.envMap = null;
+      }
     } catch (err) {
       this.unavailableReason = err instanceof Error ? err.message : 'Three.js WebGL unavailable';
     }
@@ -97,6 +112,7 @@ export class Three3DHost {
 
     if (!this.initialized) {
       this.scene.background = new THREE.Color(palette.bg);
+      if (this.envMap) this.scene.environment = this.envMap;
       this.instance.init(ctxObj);
       this.initialized = true;
     }
@@ -130,6 +146,9 @@ export class Three3DHost {
 
   public dispose(): void {
     this.disposeScene();
+    this.envRT?.dispose();
+    this.envRT = null;
+    this.envMap = null;
     this.renderer?.dispose();
     this.renderer = null;
   }

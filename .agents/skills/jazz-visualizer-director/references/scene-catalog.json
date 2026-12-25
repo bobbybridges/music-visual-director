@@ -1,7 +1,37 @@
 {
   "version": "1.0",
-  "sceneCount": 140,
+  "sceneCount": 176,
   "categories": [
+    {
+      "id": "fischinger",
+      "label": "Oskar Fischinger",
+      "count": 5
+    },
+    {
+      "id": "mclaren",
+      "label": "Norman McLaren",
+      "count": 6
+    },
+    {
+      "id": "whitney",
+      "label": "John Whitney",
+      "count": 5
+    },
+    {
+      "id": "flat-math",
+      "label": "Flat Infinite Math",
+      "count": 8
+    },
+    {
+      "id": "pbr3d",
+      "label": "PBR 3D & Models",
+      "count": 6
+    },
+    {
+      "id": "gauntlet",
+      "label": "Creative Gauntlet",
+      "count": 6
+    },
     {
       "id": "art-deco",
       "label": "Art Deco & Geometric",
@@ -342,6 +372,12 @@
     "diamond-lattice",
     "compass-halo"
   ],
+  "surfaceFinishOptions": [
+    "studio",
+    "archival-crisp",
+    "plotter-paper",
+    "film-celluloid"
+  ],
   "transitionTypes": [
     "shape-morph",
     "deco-fan-unfold",
@@ -369,6 +405,2328 @@
     "sinePulse"
   ],
   "scenes": [
+    {
+      "id": "fischinger-optical-poem",
+      "name": "An Optical Poem · 1938",
+      "category": "fischinger",
+      "engine": "canvas2d",
+      "description": "Tribute to Oskar Fischinger's MGM masterpiece: multiplane stop-motion Technicolor paper-cutout circles, concentric discs, and squares gliding in 3D depth with cast shadows.",
+      "tags": [
+        "fischinger",
+        "optical-poem",
+        "circles",
+        "paper-cutout",
+        "technicolor",
+        "visual-music"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "rhapsody",
+        "orchestral jazz",
+        "concert opener",
+        "swing head"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Move pointer to shift multiplane camera parallax; click to burst a concentric rhapsody bloom.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "discCount",
+          "label": "Paper Cutouts",
+          "min": 18,
+          "max": 84,
+          "step": 6,
+          "default": 48
+        },
+        {
+          "type": "range",
+          "key": "depthLayers",
+          "label": "Depth Planes",
+          "min": 3,
+          "max": 7,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "select",
+          "key": "choreography",
+          "label": "Choreography",
+          "default": "rhapsody-march",
+          "options": [
+            {
+              "value": "rhapsody-march",
+              "label": "Rhapsody March"
+            },
+            {
+              "value": "concentric-bloom",
+              "label": "Concentric Bloom"
+            },
+            {
+              "value": "orbital-waltz",
+              "label": "Orbital Waltz"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "paperShadows",
+          "label": "Cut-Paper Shadows",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "fischinger-allegretto",
+      "name": "Allegretto · 1936",
+      "category": "fischinger",
+      "engine": "canvas2d",
+      "description": "Joyous zero-blur Technicolor cel-animation of diamond chevrons, rhythmic horizontal bars, concentric rainbow rings, and syncopated star bursts in jazz counterpoint.",
+      "tags": [
+        "fischinger",
+        "allegretto",
+        "technicolor",
+        "diamonds",
+        "flat",
+        "geometric"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "uptempo swing",
+        "happy jazz",
+        "big band head",
+        "brass riffs"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Click to fire a bright starburst flourish across the diamond chorus.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "diamondRows",
+          "label": "Diamond Rows",
+          "min": 4,
+          "max": 14,
+          "step": 2,
+          "default": 8
+        },
+        {
+          "type": "range",
+          "key": "starBurstCount",
+          "label": "Starbursts",
+          "min": 3,
+          "max": 12,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "type": "range",
+          "key": "syncopation",
+          "label": "Syncopation",
+          "min": 0.3,
+          "max": 1.8,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "technicolor",
+          "label": "Technicolor Band",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "fischinger-wax-experiments",
+      "name": "Wax-Slicing Machine · 1920s",
+      "category": "fischinger",
+      "engine": "webgl2",
+      "description": "Inspired by Fischinger's legendary 1920s wax-slicing apparatus: shaving ultra-thin flat cross-sections through multicolored folded wax strata with razor-crisp fwidth contours.",
+      "tags": [
+        "fischinger",
+        "wax-slicing",
+        "strata",
+        "flat",
+        "crisp",
+        "glsl",
+        "organic-math"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "hypnotic groove",
+        "ambient jazz",
+        "visual music showcase"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "sliceSpeed",
+          "label": "Slice Depth Speed",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "range",
+          "key": "waxLayers",
+          "label": "Wax Strata",
+          "min": 4,
+          "max": 14,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "range",
+          "key": "foldComplexity",
+          "label": "Strata Fold",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "fischinger-motion-painting",
+      "name": "Motion Painting No. 1 · 1947",
+      "category": "fischinger",
+      "engine": "canvas2d",
+      "description": "Inspired by Fischinger's oil-on-Plexiglas painting to Bach: concentric geometric spirals, Bauhaus color bars, and brush arcs layering in live polyphonic time-lapse.",
+      "tags": [
+        "fischinger",
+        "motion-painting",
+        "plexiglas",
+        "spirals",
+        "painterly",
+        "polyphony"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "chamber jazz",
+        "bach counterpoint",
+        "ballads",
+        "long builds"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0,
+        "bloom": 0
+      },
+      "interactionHint": "Click to clear the Plexiglas canvas and start a fresh painting movement.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "strokeRate",
+          "label": "Brush Rate",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "motif",
+          "label": "Motif",
+          "default": "polyphony",
+          "options": [
+            {
+              "value": "spirals",
+              "label": "Spirals"
+            },
+            {
+              "value": "bars-and-arcs",
+              "label": "Bars & Arcs"
+            },
+            {
+              "value": "polyphony",
+              "label": "Polyphony"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "clearOnPhrase",
+          "label": "Fresh Layer on Phrase",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "fischinger-studie-charcoal",
+      "name": "Studie Nr. 7 · Charcoal Arcs",
+      "category": "fischinger",
+      "engine": "canvas2d",
+      "description": "Stark monochrome homage to Fischinger's German Studien films: crisp sweeping ivory crescents, comet arcs, and dancing triangles across velvety black.",
+      "tags": [
+        "fischinger",
+        "studien",
+        "charcoal",
+        "monochrome",
+        "arcs",
+        "minimal",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "noir jazz",
+        "clarinet",
+        "solo upright bass",
+        "minimalist stage"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "film-celluloid"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "ribbonCount",
+          "label": "Arc Ribbons",
+          "min": 4,
+          "max": 16,
+          "step": 2,
+          "default": 8
+        },
+        {
+          "type": "range",
+          "key": "arcSweep",
+          "label": "Sweep Span",
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "symmetry",
+          "label": "Symmetry",
+          "default": "bilateral",
+          "options": [
+            {
+              "value": "bilateral",
+              "label": "Bilateral"
+            },
+            {
+              "value": "radial",
+              "label": "Radial"
+            },
+            {
+              "value": "counterpoint",
+              "label": "Counterpoint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mclaren-begone-dull-care",
+      "name": "Begone Dull Care · Painted Film",
+      "category": "mclaren",
+      "engine": "canvas2d",
+      "description": "Tribute to Norman McLaren & Evelyn Lambart (1949) with Oscar Peterson Trio: direct-on-film marbled dye washes, needle-scratched jittering emulsion lines, and kinetic bebop punches.",
+      "tags": [
+        "mclaren",
+        "begone-dull-care",
+        "oscar-peterson",
+        "painted-film",
+        "scratch",
+        "jazz"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "piano trio",
+        "uptempo swing",
+        "bebop",
+        "handcrafted jazz"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.08,
+        "bloom": 0,
+        "surfaceFinish": "film-celluloid"
+      },
+      "interactionHint": "Click to scratch a fresh burst of geometric emulsion marks across the film frame.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "fpsCadence",
+          "label": "Film Cadence (fps)",
+          "min": 8,
+          "max": 24,
+          "step": 4,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "scratchDensity",
+          "label": "Scratch Density",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "brushEnergy",
+          "label": "Paint Wash Energy",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "movement",
+          "label": "Movement",
+          "default": "auto-phrase",
+          "options": [
+            {
+              "value": "auto-phrase",
+              "label": "Auto Phrase"
+            },
+            {
+              "value": "bop-frenzy",
+              "label": "Bop Frenzy"
+            },
+            {
+              "value": "blues-drift",
+              "label": "Blues Drift"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "colorPunch",
+          "label": "Beat Color Punch",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mclaren-synchromy",
+      "name": "Synchromy · Optical Sound",
+      "category": "mclaren",
+      "engine": "canvas2d",
+      "description": "Directly inspired by McLaren's Synchromy (1971): razor-sharp flat-colored optical soundtrack stripe gratings duplicated across stereo columns in exact pitch rhythm.",
+      "tags": [
+        "mclaren",
+        "synchromy",
+        "optical-sound",
+        "stripes",
+        "flat",
+        "geometric"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "piano boogie",
+        "minimalist groove",
+        "polyrhythm",
+        "syncopation"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Click to invert column polarity; move pointer horizontally to bias stereo column split.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "columns",
+          "label": "Sound Columns",
+          "min": 1,
+          "max": 11,
+          "step": 2,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "stripeScale",
+          "label": "Grating Pitch",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "scrollSpeed",
+          "label": "Film Speed",
+          "min": 0.4,
+          "max": 2.5,
+          "step": 0.1,
+          "default": 1.2
+        },
+        {
+          "type": "toggle",
+          "key": "mirrorStereo",
+          "label": "Mirror Stereo",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "hueBlocks",
+          "label": "Block Tint Shift",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mclaren-lines-vertical-horizontal",
+      "name": "Lines: Vertical & Horizontal",
+      "category": "mclaren",
+      "engine": "canvas2d",
+      "description": "Tribute to McLaren & Lambart's Lines Vertical (1960) & Lines Horizontal (1962): engraved ruled lines gliding, crossing, and pivoting 90° across breathing color washes.",
+      "tags": [
+        "mclaren",
+        "lines-vertical",
+        "lines-horizontal",
+        "minimal",
+        "crisp",
+        "flat"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "chamber jazz",
+        "calm intros",
+        "ballads",
+        "modernist backdrop"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Click to pivot all lines 90° between vertical and horizontal.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "lineCount",
+          "label": "Ruled Lines",
+          "min": 6,
+          "max": 32,
+          "step": 2,
+          "default": 16
+        },
+        {
+          "type": "select",
+          "key": "orientation",
+          "label": "Axis",
+          "default": "auto-90",
+          "options": [
+            {
+              "value": "auto-90",
+              "label": "Auto 90°"
+            },
+            {
+              "value": "vertical",
+              "label": "Vertical"
+            },
+            {
+              "value": "horizontal",
+              "label": "Horizontal"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "lineWeight",
+          "label": "Line Weight",
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "default": 2.5
+        },
+        {
+          "type": "toggle",
+          "key": "crossingSet",
+          "label": "Crossing Pairs",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mclaren-blinkity-blank",
+      "name": "Blinkity Blank · Persistence",
+      "category": "mclaren",
+      "engine": "canvas2d",
+      "description": "Inspired by McLaren's Blinkity Blank (1955): intermittent chalk/emulsion scratches (birds, stars, arrows, arcs) flashing across black frames to trigger persistence of vision.",
+      "tags": [
+        "mclaren",
+        "blinkity-blank",
+        "engraving",
+        "persistence",
+        "minimal",
+        "jazz"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "drum solo",
+        "free jazz",
+        "percussion breaks",
+        "avant-garde"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0.12,
+        "bloom": 0,
+        "surfaceFinish": "film-celluloid"
+      },
+      "interactionHint": "Click to trigger a bright scratched burst cluster at the pointer.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "burstRate",
+          "label": "Flash Density",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "blankFrames",
+          "label": "Blank Ratio",
+          "min": 0,
+          "max": 0.7,
+          "step": 0.05,
+          "default": 0.25
+        },
+        {
+          "type": "toggle",
+          "key": "colorBursts",
+          "label": "Color Gels",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mclaren-dots-and-loops",
+      "name": "Dots & Loops · Drawn Sound",
+      "category": "mclaren",
+      "engine": "canvas2d",
+      "description": "Inspired by McLaren's Dots (1940) & Loops (1940): playful hand-inked bouncing dots and morphing ribbons synced directly to a visible optical soundtrack strip.",
+      "tags": [
+        "mclaren",
+        "dots",
+        "loops",
+        "drawn-sound",
+        "playful",
+        "flat"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "playful swing",
+        "scat vocals",
+        "bass & snare",
+        "minimal"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.08,
+        "bloom": 0,
+        "surfaceFinish": "plotter-paper"
+      },
+      "interactionHint": "Click to bounce a fresh painted dot into the frame.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "dotCount",
+          "label": "Ink Dots",
+          "min": 4,
+          "max": 24,
+          "step": 2,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "loopCount",
+          "label": "Ribbon Loops",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "toggle",
+          "key": "showSoundStrip",
+          "label": "Sound Strip",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mclaren-pas-de-deux",
+      "name": "Pas de Deux · Optical Echoes",
+      "category": "mclaren",
+      "engine": "canvas2d",
+      "description": "Tribute to Norman McLaren's Pas de deux (1968): stark high-contrast monochrome rim-lit duet figures trailing crystalline step-printed optical afterimages.",
+      "tags": [
+        "mclaren",
+        "pas-de-deux",
+        "optical-printer",
+        "ballet",
+        "monochrome",
+        "echoes"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "slow ballad",
+        "adagio",
+        "solo piano",
+        "dramatic spotlight"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0,
+        "bloom": 0
+      },
+      "interactionHint": "Move pointer to guide the graceful duet arc; click to trigger a mirrored leap.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "echoCount",
+          "label": "Optical Echoes",
+          "min": 4,
+          "max": 20,
+          "step": 2,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "echoLag",
+          "label": "Step-Print Lag",
+          "min": 0.04,
+          "max": 0.28,
+          "step": 0.02,
+          "default": 0.12
+        },
+        {
+          "type": "range",
+          "key": "contrast",
+          "label": "Rim Contrast",
+          "min": 0.4,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "duoMirror",
+          "label": "Duet Symmetry",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "whitney-permutations",
+      "name": "Permutations · 1968 IBM 360",
+      "category": "whitney",
+      "engine": "canvas2d",
+      "description": "Authentic tribute to John Whitney's Permutations (1968): hundreds of crisp points orbiting in differential harmonic motion, drifting from chaos into exact rose-curve resonance.",
+      "tags": [
+        "whitney",
+        "permutations",
+        "differential-motion",
+        "rose-curve",
+        "ibm",
+        "math",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "modal jazz",
+        "quartet groove",
+        "hypnotic showcase",
+        "visual music"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "trail": 0.14,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Move pointer horizontally to scrub the differential ratio; click to lock a whole-number chord.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "dotCount",
+          "label": "Harmonic Dots",
+          "min": 60,
+          "max": 280,
+          "step": 20,
+          "default": 180
+        },
+        {
+          "type": "range",
+          "key": "harmonicSpan",
+          "label": "Ratio Speed",
+          "min": 0.4,
+          "max": 2.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "roseRatio",
+          "label": "Rose Petals",
+          "min": 2,
+          "max": 9,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "select",
+          "key": "dotStyle",
+          "label": "Dot Shape",
+          "default": "crisp-dot",
+          "options": [
+            {
+              "value": "crisp-dot",
+              "label": "Crisp Dot"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "value": "ring",
+              "label": "Ring"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "showRatioHud",
+          "label": "RD Ratio HUD",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "whitney-arabesque",
+      "name": "Arabesque · 1975",
+      "category": "whitney",
+      "engine": "canvas2d",
+      "description": "Homage to John Whitney's crowning masterpiece Arabesque (1975): jewel-toned differential curve points blooming into Islamic/floral star symmetries and flowing calligraphic ribbons.",
+      "tags": [
+        "whitney",
+        "arabesque",
+        "floral",
+        "symmetry",
+        "calligraphy",
+        "digital-harmony"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "eastern modal jazz",
+        "lush ballads",
+        "ambient climax",
+        "projection centerpiece"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.25,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Move pointer vertically to adjust star bloom depth.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "curvePoints",
+          "label": "Ribbon Points",
+          "min": 80,
+          "max": 260,
+          "step": 20,
+          "default": 160
+        },
+        {
+          "type": "range",
+          "key": "symmetryFold",
+          "label": "Star Symmetry",
+          "min": 3,
+          "max": 12,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "select",
+          "key": "bloomMode",
+          "label": "Bloom Mode",
+          "default": "floral-star",
+          "options": [
+            {
+              "value": "floral-star",
+              "label": "Floral Star"
+            },
+            {
+              "value": "calligraphy",
+              "label": "Calligraphy"
+            },
+            {
+              "value": "mandala-wave",
+              "label": "Mandala Wave"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whitney-matrix-iii",
+      "name": "Matrix III · 1972",
+      "category": "whitney",
+      "engine": "canvas2d",
+      "description": "Tribute to John Whitney's Matrix III (score by Terry Riley): crisp flat nested triangles, hexagons, and squares streaming along harmonic Lissajous rails.",
+      "tags": [
+        "whitney",
+        "matrix-iii",
+        "terry-riley",
+        "minimal",
+        "triangles",
+        "hexagons",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "minimalist groove",
+        "piano vamp",
+        "hypnotic concert visual"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "elementCount",
+          "label": "Elements",
+          "min": 16,
+          "max": 72,
+          "step": 4,
+          "default": 36
+        },
+        {
+          "type": "select",
+          "key": "elementShape",
+          "label": "Shape",
+          "default": "hexagon",
+          "options": [
+            {
+              "value": "triangle",
+              "label": "Triangle"
+            },
+            {
+              "value": "hexagon",
+              "label": "Hexagon"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            },
+            {
+              "value": "line-pair",
+              "label": "Line Pair"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "key": "railMode",
+          "label": "Rail Path",
+          "default": "lissajous",
+          "options": [
+            {
+              "value": "lissajous",
+              "label": "Lissajous"
+            },
+            {
+              "value": "horizon-wave",
+              "label": "Horizon"
+            },
+            {
+              "value": "spiral",
+              "label": "Spiral"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "lineWeight",
+          "label": "Stroke Weight",
+          "min": 1,
+          "max": 4,
+          "step": 0.25,
+          "default": 1.8
+        }
+      ]
+    },
+    {
+      "id": "whitney-catalog-analog",
+      "name": "Catalog · 1961 Mechanical Cam",
+      "category": "whitney",
+      "engine": "canvas2d",
+      "description": "Analog mechanical-computer curves inspired by Whitney's Catalog (1961) & Vertigo title geometry: stacked elliptical Lissajous envelopes and gear-ratio rosettes.",
+      "tags": [
+        "whitney",
+        "catalog",
+        "vertigo",
+        "analog",
+        "rosette",
+        "crisp",
+        "spiral"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "film noir jazz",
+        "mystery intro",
+        "solo trumpet"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "camRatioA",
+          "label": "Cam Ratio A",
+          "min": 1,
+          "max": 9,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "camRatioB",
+          "label": "Cam Ratio B",
+          "min": 1,
+          "max": 9,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "envelopeLayers",
+          "label": "Cam Layers",
+          "min": 6,
+          "max": 28,
+          "step": 2,
+          "default": 16
+        },
+        {
+          "type": "range",
+          "key": "slitScanShift",
+          "label": "Phase Twist",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.72
+        }
+      ]
+    },
+    {
+      "id": "whitney-digital-harmony-chord",
+      "name": "Digital Harmony · Chords",
+      "category": "whitney",
+      "engine": "canvas2d",
+      "description": "Pure visualization of John Whitney's Digital Harmony (1980): harmonic voices traveling at exact integer speed multiples 1x, 2x, 3x… aligning into crisp visual chords at every rational fraction.",
+      "tags": [
+        "whitney",
+        "digital-harmony",
+        "chords",
+        "harmonic-ratios",
+        "math",
+        "minimal"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "harmonic study",
+        "modern jazz",
+        "clean stage projection"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "voices",
+          "label": "Harmonic Voices",
+          "min": 12,
+          "max": 64,
+          "step": 4,
+          "default": 32
+        },
+        {
+          "type": "select",
+          "key": "layout",
+          "label": "Layout",
+          "default": "polar-ring",
+          "options": [
+            {
+              "value": "polar-ring",
+              "label": "Polar Ring"
+            },
+            {
+              "value": "horizontal-staff",
+              "label": "Horizontal Staff"
+            },
+            {
+              "value": "dual-lattice",
+              "label": "Dual Lattice"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "showHarmonicMarkers",
+          "label": "Fraction Ticks",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "math-shape-bouncer-lab",
+      "name": "Shape Builder & Bouncer Arena",
+      "category": "flat-math",
+      "engine": "canvas2d",
+      "description": "Interactive parametric polygon, star, stadium, and Superformula arena where audio beats spawn bouncing geometric shards tracing pure un-blurred caustic reflection chords.",
+      "tags": [
+        "shape-builder",
+        "bouncer",
+        "caustics",
+        "superformula",
+        "physics",
+        "flat",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "drum solo",
+        "polyrhythm",
+        "interactive jam",
+        "mathematical showcase"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Click inside the arena to launch a fresh bouncing ray/shard; move pointer to steer gravity.",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "arenaShape",
+          "label": "Arena Shape",
+          "default": "superformula",
+          "options": [
+            {
+              "value": "polygon",
+              "label": "Polygon"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "superformula",
+              "label": "Superformula"
+            },
+            {
+              "value": "cardioid",
+              "label": "Cardioid"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "sides",
+          "label": "Symmetry Sides",
+          "min": 3,
+          "max": 12,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "type": "range",
+          "key": "bouncers",
+          "label": "Bouncers",
+          "min": 4,
+          "max": 40,
+          "step": 2,
+          "default": 18
+        },
+        {
+          "type": "range",
+          "key": "gravity",
+          "label": "Gravity",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.18
+        },
+        {
+          "type": "toggle",
+          "key": "causticLines",
+          "label": "Caustic Chords",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "math-apollonian-kleinian",
+      "name": "Indra's Pearls · Kleinian Gasket",
+      "category": "flat-math",
+      "engine": "webgl2",
+      "description": "Ultra-crisp zero-blur analytic WebGL2 Apollonian / Kleinian circle-inversion fractal gasket shaded purely in flat archival enamel tones with fwidth anti-aliasing.",
+      "tags": [
+        "math",
+        "kleinian",
+        "apollonian",
+        "circles",
+        "flat",
+        "crisp",
+        "glsl",
+        "infinite"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "intellectual jazz",
+        "minimalist groove",
+        "high-res projection"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "foldRadius",
+          "label": "Inversion Scale",
+          "min": 0.72,
+          "max": 1.35,
+          "step": 0.01,
+          "default": 1.02
+        },
+        {
+          "type": "range",
+          "key": "iterations",
+          "label": "Recursion Depth",
+          "min": 4,
+          "max": 14,
+          "step": 1,
+          "default": 10
+        }
+      ]
+    },
+    {
+      "id": "math-einstein-monotile",
+      "name": "Aperiodic Hat Monotile",
+      "category": "flat-math",
+      "engine": "canvas2d",
+      "description": "Flat-shaded non-repeating geometric kite-and-hat tiling inspired by the Einstein aperiodic monotile, colored purely by orientation parity and audio beat waves.",
+      "tags": [
+        "math",
+        "einstein",
+        "monotile",
+        "aperiodic",
+        "tiling",
+        "flat",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "minimalist jazz",
+        "odd meter",
+        "art gallery projection"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "plotter-paper"
+      },
+      "interactionHint": "Move pointer to shift the orientation wave; click to toggle crisp drafting hatch.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "tileScale",
+          "label": "Tile Scale",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "lineWidth",
+          "label": "Ink Weight",
+          "min": 0.6,
+          "max": 2.5,
+          "step": 0.1,
+          "default": 1.1
+        },
+        {
+          "type": "toggle",
+          "key": "showKites",
+          "label": "Kite Subgrid",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "math-guilloche-engraving",
+      "name": "Banknote Guilloché Engraving",
+      "category": "flat-math",
+      "engine": "canvas2d",
+      "description": "Hair-thin intersecting hypotrochoid security-print rosettes and Moiré wave ribbons engraved like vintage luxury banknotes on crisp archival stock.",
+      "tags": [
+        "math",
+        "guilloche",
+        "engraving",
+        "banknote",
+        "moire",
+        "flat",
+        "crisp",
+        "lines"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "chamber jazz",
+        "intros",
+        "sophisticated stage",
+        "high-res projection"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "plotter-paper"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "lobes",
+          "label": "Rosette Lobes",
+          "min": 5,
+          "max": 24,
+          "step": 1,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "layers",
+          "label": "Engraving Passes",
+          "min": 6,
+          "max": 28,
+          "step": 2,
+          "default": 16
+        },
+        {
+          "type": "range",
+          "key": "ribbonAmp",
+          "label": "Wave Depth",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.45
+        },
+        {
+          "type": "select",
+          "key": "paper",
+          "label": "Stock",
+          "default": "obsidian-gold",
+          "options": [
+            {
+              "value": "obsidian-gold",
+              "label": "Obsidian Gold"
+            },
+            {
+              "value": "archival-cream",
+              "label": "Cream Banknote"
+            },
+            {
+              "value": "emerald-note",
+              "label": "Emerald Note"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-conformal-complex",
+      "name": "Conformal Complex Map f(z)",
+      "category": "flat-math",
+      "engine": "webgl2",
+      "description": "Razor-sharp complex-analysis conformal mapping (z^n, Joukowsky airfoil, sin(z)) rendered in flat crisp checkerboard and fwidth iso-contours with zero blur.",
+      "tags": [
+        "math",
+        "complex-analysis",
+        "conformal",
+        "grid",
+        "flat",
+        "crisp",
+        "glsl"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "intellectual jazz",
+        "minimal",
+        "projection mapping"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "power",
+          "label": "Map Power / Warp",
+          "min": 1,
+          "max": 5,
+          "step": 0.25,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "key": "gridFreq",
+          "label": "Grid Density",
+          "min": 1,
+          "max": 8,
+          "step": 0.5,
+          "default": 3.5
+        }
+      ]
+    },
+    {
+      "id": "math-origami-miura-ori",
+      "name": "Miura-Ori Rigid Origami",
+      "category": "flat-math",
+      "engine": "canvas2d",
+      "description": "Kinematic Miura-ori corrugated paper tessellation folding flat and expanding in crisp orthographic projection with stark directional flat-facet shading.",
+      "tags": [
+        "math",
+        "origami",
+        "miura-ori",
+        "folding",
+        "flat",
+        "geometric",
+        "architectural"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "quiet builds",
+        "acoustic jazz",
+        "modern architecture stage"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "cols",
+          "label": "Columns",
+          "min": 6,
+          "max": 18,
+          "step": 2,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "rows",
+          "label": "Rows",
+          "min": 4,
+          "max": 12,
+          "step": 2,
+          "default": 8
+        },
+        {
+          "type": "range",
+          "key": "foldDepth",
+          "label": "Fold Amplitude",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        }
+      ]
+    },
+    {
+      "id": "math-fourier-silhouette",
+      "name": "Fourier Epicycle Tracer",
+      "category": "flat-math",
+      "engine": "canvas2d",
+      "description": "Nested mechanical drafting epicycle circles rotating in pure vector precision to trace crisp jazz silhouettes (trumpet, treble clef, diamond star, infinity knot).",
+      "tags": [
+        "math",
+        "fourier",
+        "epicycles",
+        "drafting",
+        "crisp",
+        "flat",
+        "silhouette"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "solo spotlight",
+        "intros",
+        "educational showcase"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "plotter-paper"
+      },
+      "customParams": [
+        {
+          "type": "select",
+          "key": "shape",
+          "label": "Target Shape",
+          "default": "treble-star",
+          "options": [
+            {
+              "value": "treble-star",
+              "label": "Star Emblem"
+            },
+            {
+              "value": "trumpet",
+              "label": "Horn Bell"
+            },
+            {
+              "value": "infinity",
+              "label": "Lemniscate"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "harmonics",
+          "label": "Epicycles",
+          "min": 4,
+          "max": 24,
+          "step": 2,
+          "default": 12
+        },
+        {
+          "type": "toggle",
+          "key": "showCircles",
+          "label": "Show Gears",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "math-moire-acetate-loom",
+      "name": "Optical Moiré Acetate Plates",
+      "category": "flat-math",
+      "engine": "canvas2d",
+      "description": "Multiple high-DPI crisp line, concentric-ring, and radial-spoke acetate plates rotating over each other to synthesize hypnotic pure-optics Moiré interference.",
+      "tags": [
+        "math",
+        "moire",
+        "optical",
+        "lines",
+        "flat",
+        "crisp",
+        "interference"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "hypnotic vamp",
+        "minimalist groove",
+        "high-contrast projection"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "ringCount",
+          "label": "Plate Density",
+          "min": 18,
+          "max": 64,
+          "step": 2,
+          "default": 38
+        },
+        {
+          "type": "range",
+          "key": "offsetSpread",
+          "label": "Plate Offset",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.72
+        },
+        {
+          "type": "toggle",
+          "key": "radialPlate",
+          "label": "Radial Spoke Plate",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "pbr-brutalist-concert-hall",
+      "name": "Brutalist Concrete Sunbeam Hall",
+      "category": "pbr3d",
+      "engine": "three3d",
+      "description": "Tadao Ando inspired raw concrete hall with stepped monoliths, dark reflective pool floor, and a sweeping directional sun casting soft real-time architectural shadows.",
+      "tags": [
+        "pbr",
+        "3d",
+        "brutalist",
+        "concrete",
+        "shadows",
+        "realistic",
+        "lighting"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "concert intro",
+        "dramatic ballad",
+        "acoustic trio",
+        "cinematic climax"
+      ],
+      "defaultParams": {
+        "palette": "champagne-noir",
+        "bloom": 0.25
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "sunAngle",
+          "label": "Sun Sweep",
+          "min": -1,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.35
+        },
+        {
+          "type": "range",
+          "key": "waterReflect",
+          "label": "Floor Sheen",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.78
+        },
+        {
+          "type": "range",
+          "key": "pillarBounce",
+          "label": "Arch Breathing",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.35
+        }
+      ]
+    },
+    {
+      "id": "pbr-kintsugi-marble-gallery",
+      "name": "Marble & Kintsugi Gallery",
+      "category": "pbr3d",
+      "engine": "three3d",
+      "description": "Museum sculpture sitting on a fluted plinth under dramatic chiaroscuro gallery lighting with golden Kintsugi fracture wireframe seams glowing on bass swells.",
+      "tags": [
+        "pbr",
+        "3d",
+        "marble",
+        "kintsugi",
+        "museum",
+        "realistic",
+        "gold"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "chamber jazz",
+        "solo piano",
+        "museum atmosphere"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.32
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "goldGlow",
+          "label": "Kintsugi Glow",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "spinSpeed",
+          "label": "Turntable Speed",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.5
+        }
+      ]
+    },
+    {
+      "id": "pbr-optical-prism-bench",
+      "name": "Optical Glass Prism Bench",
+      "category": "pbr3d",
+      "engine": "three3d",
+      "description": "Physical transmissive crystal prisms, iridescent glass lenses, and colorful studio light beams resting on a matte slate bench.",
+      "tags": [
+        "pbr",
+        "3d",
+        "glass",
+        "prism",
+        "refraction",
+        "realistic"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "ambient jazz",
+        "vibraphone",
+        "modern fusion"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "bloom": 0.38
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "iridescence",
+          "label": "Dispersion",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "rotationSpeed",
+          "label": "Prism Orbit",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.6
+        }
+      ]
+    },
+    {
+      "id": "pbr-brass-music-box",
+      "name": "Brass Music-Box Automaton",
+      "category": "pbr3d",
+      "engine": "three3d",
+      "description": "Physically lit brushed-brass rotating pinned cylinder plucking 24 gleaming steel comb tines in live lockstep with frequency bands.",
+      "tags": [
+        "pbr",
+        "3d",
+        "brass",
+        "music-box",
+        "clockwork",
+        "realistic"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "celesta",
+        "vibraphone",
+        "ballads",
+        "waltz"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "bloom": 0.22
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "drumSpeed",
+          "label": "Cylinder Speed",
+          "min": 0.2,
+          "max": 2.5,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "tineBounce",
+          "label": "Comb Deflection",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "pbr-chladni-brass-plate",
+      "name": "Raking-Light Chladni Plate",
+      "category": "pbr3d",
+      "engine": "three3d",
+      "description": "Brushed-brass acoustic plate under grazing studio light with 1,200 instanced sand grains physically migrating into crisp Chladni nodal geometry.",
+      "tags": [
+        "pbr",
+        "3d",
+        "chladni",
+        "brass",
+        "physics",
+        "grains",
+        "realistic"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "upright bass",
+        "acoustic solo",
+        "resonance study"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.18
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "modeM",
+          "label": "Nodal M",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "modeN",
+          "label": "Nodal N",
+          "min": 2,
+          "max": 7,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    },
+    {
+      "id": "pbr-glb-model-stage",
+      "name": "Drop-In 3D Model PBR Stage",
+      "category": "pbr3d",
+      "engine": "three3d",
+      "description": "Drag-and-drop any free .glb/.gltf 3D model (Poly Pizza, Smithsonian 3D, Kenney) directly onto the stage for instant PBR studio lighting, material overrides, and audio motion.",
+      "tags": [
+        "pbr",
+        "glb",
+        "gltf",
+        "model",
+        "custom",
+        "realistic",
+        "studio"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "custom concert props",
+        "brand logo",
+        "museum bust",
+        "album sculpture"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.25
+      },
+      "interactionHint": "Drag & drop any .glb/.gltf file onto the canvas (or use Load .glb in Parameters) to replace the centerpiece.",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "materialMode",
+          "label": "Material",
+          "default": "brass",
+          "options": [
+            {
+              "value": "original",
+              "label": "Original"
+            },
+            {
+              "value": "brass",
+              "label": "Brass"
+            },
+            {
+              "value": "clay",
+              "label": "Clay"
+            },
+            {
+              "value": "glass",
+              "label": "Glass"
+            },
+            {
+              "value": "wireframe",
+              "label": "CAD Wire"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "spin",
+          "label": "Turntable",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "range",
+          "key": "audioPulse",
+          "label": "Audio Bounce",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.65
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-blueprint-popup",
+      "name": "2D Blueprint → 3D Pop-Up",
+      "category": "gauntlet",
+      "engine": "canvas2d",
+      "description": "Signature transition showcase: flat 2D drafting blueprint lines crease along fold vectors and physically erect themselves into an extruded 3D isometric Art Deco tower.",
+      "tags": [
+        "gauntlet",
+        "blueprint",
+        "pop-up",
+        "origami",
+        "architecture",
+        "3d-illusion",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "concert opener",
+        "wow moment",
+        "architectural jazz"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "plotter-paper"
+      },
+      "interactionHint": "Click to toggle flat vs erected 3D pop-up; move pointer horizontally to orbit.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "foldProgress",
+          "label": "Manual Pop-Up",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.72
+        },
+        {
+          "type": "toggle",
+          "key": "autoCycle",
+          "label": "Auto Fold Cycle",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "floors",
+          "label": "Tower Tiers",
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-strandbeest-walker",
+      "name": "Strandbeest Kinetic Walker",
+      "category": "gauntlet",
+      "engine": "canvas2d",
+      "description": "Mathematically linked 8-bar Theo Jansen walking mechanism striding gracefully across a stark horizon in lockstep with the upright bass pulse.",
+      "tags": [
+        "gauntlet",
+        "strandbeest",
+        "linkage",
+        "mechanical",
+        "walking",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "walking bass",
+        "mid-tempo swing",
+        "kinetic sculpture"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "plotter-paper"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "legPairs",
+          "label": "Leg Pairs",
+          "min": 2,
+          "max": 7,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "strideSpeed",
+          "label": "Gait Speed",
+          "min": 0.3,
+          "max": 2.2,
+          "step": 0.1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-shadow-courtyard",
+      "name": "Bauhaus Shadow Courtyard",
+      "category": "gauntlet",
+      "engine": "canvas2d",
+      "description": "Overhead pure-matte geometric courtyard where blocks, cylinders, and obelisks stay still while an orbiting sun choreographs dramatic razor-sharp shadows.",
+      "tags": [
+        "gauntlet",
+        "shadows",
+        "sundial",
+        "bauhaus",
+        "flat",
+        "architectural",
+        "crisp"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "quiet intros",
+        "cool jazz",
+        "minimalist concert backdrop"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "interactionHint": "Move pointer to drag the sun directly across the courtyard!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "shadowLength",
+          "label": "Sun Elevation",
+          "min": 0.3,
+          "max": 2.2,
+          "step": 0.05,
+          "default": 1.25
+        },
+        {
+          "type": "toggle",
+          "key": "autoSun",
+          "label": "Orbit Sun",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-rube-goldberg-chimes",
+      "name": "Marble & Chime Machine",
+      "category": "gauntlet",
+      "engine": "canvas2d",
+      "description": "Brass marbles drop on beats, bounce down terraced geometric ramps, strike glowing chime bars, and spin Art Deco counterweights.",
+      "tags": [
+        "gauntlet",
+        "rube-goldberg",
+        "marble",
+        "chimes",
+        "physics",
+        "playful"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "vibraphone",
+        "percussion",
+        "playful swing"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.12,
+        "bloom": 0.3
+      },
+      "interactionHint": "Click anywhere above the ramps to drop an extra brass marble.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "spawnRate",
+          "label": "Beat Drop Rate",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "bounciness",
+          "label": "Chime Bounce",
+          "min": 0.4,
+          "max": 0.95,
+          "step": 0.05,
+          "default": 0.72
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-saul-bass-poster",
+      "name": "Kinetic Saul Bass Poster",
+      "category": "gauntlet",
+      "engine": "canvas2d",
+      "description": "Mid-century sliced cut-paper jazz poster with bold chord typography (Dm9 → G13♭9 → Cmaj9 → A7alt) sliding to live audio phrases.",
+      "tags": [
+        "gauntlet",
+        "saul-bass",
+        "typography",
+        "poster",
+        "chords",
+        "mid-century",
+        "flat"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "concert title",
+        "head melody",
+        "hard bop",
+        "film noir"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "sliceShift",
+          "label": "Paper Slice Shift",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "toggle",
+          "key": "showChords",
+          "label": "Live Chords",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-braided-knot-loom",
+      "name": "Geometric Knot & Ribbon Loom",
+      "category": "gauntlet",
+      "engine": "canvas2d",
+      "description": "Crisp flat-shaded (p,q) mathematical torus knot ribbon braided with sharp over/under crossings and subtle contact drop shadows (zero blur).",
+      "tags": [
+        "gauntlet",
+        "knot",
+        "ribbon",
+        "topology",
+        "flat",
+        "crisp",
+        "geometric"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "modal vamp",
+        "intros",
+        "museum visual"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0,
+        "bloom": 0,
+        "surfaceFinish": "archival-crisp"
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "knotP",
+          "label": "Knot P",
+          "min": 2,
+          "max": 7,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "knotQ",
+          "label": "Knot Q",
+          "min": 3,
+          "max": 9,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "ribbonWidth",
+          "label": "Ribbon Width",
+          "min": 8,
+          "max": 32,
+          "step": 2,
+          "default": 18
+        }
+      ]
+    },
     {
       "id": "deco-chrysler-spire",
       "name": "Chrysler Spire & Sunburst",

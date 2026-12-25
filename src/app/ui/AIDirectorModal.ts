@@ -20,7 +20,7 @@ export class AIDirectorModal {
         </div>
         <div class="modal-body">
           <div style="color:var(--text-dim)">
-            Use the companion <strong>jazz-visualizer-director</strong> AI skill to analyze any song and generate a cohesive multi-scene <code>.show.json</code> track across all 140 scenes, 20 palettes, transitions, parameter automations, and live-recorded keyframes.
+            Use the companion <strong>jazz-visualizer-director</strong> AI skill to analyze any song and generate a cohesive multi-scene <code>.show.json</code> track across all 176 scenes, 20 palettes, transitions, parameter automations, and live-recorded keyframes.
           </div>
           <div class="code-box"># Run with the Antigravity AI skill on any audio file:
 python .agents/skills/jazz-visualizer-director/scripts/analyze_song.py song.wav --out analysis.json
