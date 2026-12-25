@@ -9,3 +9,5 @@ Thumbs.db
 .env.*
 __pycache__/
 *.pyc
+public/audio/
+exports/

@@ -10,6 +10,7 @@ import type {
   ShowCue,
   ShowTrack,
   AudioFocus,
+  SurfaceFinish,
 } from '../types';
 
 export type DirectorMode = 'synced' | 'live-cue';
@@ -367,7 +368,7 @@ export class TimelineDirector {
       ? this.computeParamsForCue(cue, Math.max(0, Math.min(1, (t - cue.startTime) / Math.max(0.1, cue.endTime - cue.startTime))))
       : {};
 
-    this.applyKeyframesToPatch(t, patch, false);
+    this.applyKeyframesToPatch(t, patch, false, cue ? cue.startTime : 0);
     this.listeners.onTimeUpdate?.(t, this.activeCueIndex);
     return { cue, paramPatch: Object.keys(patch).length > 0 ? patch : null, cueChanged };
   }
@@ -388,7 +389,7 @@ export class TimelineDirector {
       const patch = this.computeParamsForCue(cue, progress);
       const t = cue.startTime + Math.min(dur, this.liveCueElapsed);
       this.currentTime = t;
-      this.applyKeyframesToPatch(t, patch, this.recording);
+      this.applyKeyframesToPatch(t, patch, this.recording, cue.startTime);
       this.listeners.onTimeUpdate?.(t, this.activeCueIndex);
       return { cue, paramPatch: patch, triggeredClicks: [], triggeredScene: null };
     }
@@ -418,7 +419,7 @@ export class TimelineDirector {
     }
 
     // Apply keyframe interpolation / stepped holds (respecting liveOverrides while recording)
-    this.applyKeyframesToPatch(t, patch, this.recording);
+    this.applyKeyframesToPatch(t, patch, this.recording, cue ? cue.startTime : 0);
 
     // Strip any live-overridden targets so the user's hands always win while recording
     if (this.recording && this.liveOverrides.size > 0) {
@@ -467,7 +468,7 @@ export class TimelineDirector {
     };
   }
 
-  private applyKeyframesToPatch(t: number, patch: Partial<SceneParams>, skipOverrides: boolean): void {
+  private applyKeyframesToPatch(t: number, patch: Partial<SceneParams>, skipOverrides: boolean, cueStartTime = 0): void {
     const kfs = this.track?.keyframes;
     if (!kfs || kfs.length === 0) return;
 
@@ -475,6 +476,7 @@ export class TimelineDirector {
     const discreteLatest = new Map<string, Keyframe>();
 
     for (const kf of kfs) {
+      if (kf.time < cueStartTime - 0.001) continue;
       if (skipOverrides && this.liveOverrides.has(kf.target)) continue;
       if (kf.kind === 'param') {
         let arr = paramGroups.get(kf.target);
@@ -538,6 +540,8 @@ export class TimelineDirector {
         patch.decoMotif = kf.value as DecoMotifStyle;
       } else if (target === 'audioFocus' && typeof kf.value === 'string') {
         patch.audioFocus = kf.value as AudioFocus;
+      } else if (target === 'surfaceFinish' && typeof kf.value === 'string') {
+        patch.surfaceFinish = kf.value as SurfaceFinish;
       } else if (target.startsWith('custom.')) {
         if (!patch.custom) patch.custom = {};
         patch.custom[target.slice(7)] = kf.value as string | boolean | number;
@@ -548,6 +552,7 @@ export class TimelineDirector {
   private computeParamsForCue(cue: ShowCue, progress: number): Partial<SceneParams> {
     const patch: Partial<SceneParams> = {
       ...cue.params,
+      customColors: cue.params.customColors ? [...cue.params.customColors] as [string, string, string, string] : undefined,
       ...(cue.params.custom ? { custom: { ...cue.params.custom } } : {}),
     };
     if (cue.automation && cue.automation.length > 0) {

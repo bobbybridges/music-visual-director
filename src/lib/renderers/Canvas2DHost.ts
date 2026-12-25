@@ -21,12 +21,14 @@ export class Canvas2DHost {
     const w = Math.max(1, Math.floor(width));
     const h = Math.max(1, Math.floor(height));
     const scale = Math.max(1, Math.min(2, dpr));
-    if (this.width === w && this.height === h && this.dpr === scale && this.canvas.width > 0) return;
+    const targetW = Math.floor(w * scale);
+    const targetH = Math.floor(h * scale);
+    if (this.width === w && this.height === h && this.dpr === scale && this.canvas.width === targetW && this.canvas.height === targetH) return;
     this.width = w;
     this.height = h;
     this.dpr = scale;
-    this.canvas.width = Math.floor(w * scale);
-    this.canvas.height = Math.floor(h * scale);
+    this.canvas.width = targetW;
+    this.canvas.height = targetH;
     this.ctx.setTransform(scale, 0, 0, scale, 0, 0);
     this.instance?.resize?.(w, h);
   }

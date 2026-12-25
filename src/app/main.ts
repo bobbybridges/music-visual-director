@@ -31,13 +31,19 @@ const audioEl = document.createElement('audio');
 audioEl.crossOrigin = 'anonymous';
 audioEl.style.display = 'none';
 appEl.appendChild(audioEl);
+audioEl.addEventListener('ended', () => {
+  isPlaying = false;
+  engine?.audio.setPlaying(false);
+  topBar?.setPlaying(false);
+});
 
 const paramsUrl = new URLSearchParams(window.location.search);
 const isProjectorWindow = paramsUrl.get('projector') === '1';
+const isOfflineRender = paramsUrl.get('offline') === '1';
 const initialSceneId = paramsUrl.get('scene') || 'deco-chrysler-spire';
 let sourceMode: 'demo' | 'file' | 'mic' = 'demo';
 let isPlaying = false;
-let hudHidden = paramsUrl.get('concert') === '1' || isProjectorWindow;
+let hudHidden = paramsUrl.get('concert') === '1' || isProjectorWindow || isOfflineRender;
 
 const stageChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nocturne-viz-stage') : null;
 const broadcastState = (kind: 'scene' | 'params', payload: unknown) => {
@@ -144,6 +150,7 @@ const togglePlay = () => {
   } else if (sourceMode === 'file') {
     if (!audioEl.src) return;
     if (audioEl.paused) {
+      engine.audio.attachMediaElement(audioEl);
       void audioEl.play();
       engine.audio.setPlaying(true);
       isPlaying = true;
@@ -161,6 +168,7 @@ const toggleRecord = () => {
   const next = !engine.director.isRecording();
   if (next && !isPlaying) {
     if (sourceMode === 'file' && audioEl.src) {
+      engine.audio.attachMediaElement(audioEl);
       void audioEl.play();
       engine.audio.setPlaying(true);
       isPlaying = true;
@@ -190,15 +198,39 @@ const stampSnapshot = () => {
   });
 };
 
+const attachAudioUrl = async (url: string): Promise<boolean> => {
+  try {
+    const resp = await fetch(url, { method: 'HEAD' });
+    if (!resp.ok) return false;
+    engine.demo.pause();
+    engine.audio.disconnectMic();
+    sourceMode = 'file';
+    topBar.setSourceActive('file');
+    audioEl.src = url;
+    audioEl.currentTime = 0;
+    audioEl.load();
+    isPlaying = false;
+    topBar.setPlaying(false);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const loadShowFromUrl = async (url: string) => {
   try {
     const resp = await fetch(url);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const track = (await resp.json()) as ShowTrack;
     engine.director.loadTrack(track);
+    timeline.setPresetValue(url);
     engine.setShowClockEnabled(true);
     engine.setShowClockTime(0);
     if (sourceMode === 'demo') engine.demo.setCurrentTime(0);
+    const targetAudio = paramsUrl.get('audio') || track.meta.audioUrl;
+    if (targetAudio && !isOfflineRender) {
+      await attachAudioUrl(targetAudio);
+    }
   } catch (err) {
     console.warn('[App] Could not load show:', err);
   }
@@ -530,9 +562,13 @@ window.addEventListener('keydown', (e) => {
 // Expose runtime API for scripting & automated verification
 (window as unknown as Record<string, unknown>).__JAZZ_VIZ__ = {
   engine,
+  displayCanvas: engine.displayCanvas,
   loadShow: loadShowFromUrl,
   runSelfTest: () => engine.runSelfTest(),
   setScene: (id: string) => engine.setScene(id),
+  setFixedSize: (w: number, h: number, dpr = 1) => engine.setFixedSize(w, h, dpr),
+  stepOfflineFrame: (timeSec: number, dt: number, freqDb: Float32Array, timeSamples: Float32Array, sampleRate = 44100) =>
+    engine.stepOfflineFrame(timeSec, dt, freqDb, timeSamples, sampleRate),
   setConcertMode: (on: boolean) => {
     hudHidden = on;
     hudEl.classList.toggle('hidden', on);
@@ -540,7 +576,9 @@ window.addEventListener('keydown', (e) => {
   getSceneCount: () => engine.registry.count(),
 };
 
-engine.start();
+if (!isOfflineRender) {
+  engine.start();
+}
 
 // Pop-out stage projector listener (mirrors studio scene & params live)
 if (isProjectorWindow && stageChannel) {
@@ -575,10 +613,16 @@ if (paramsUrl.get('selftest') === '1') {
 
 // Load bundled show if requested by URL param
 const showParam = paramsUrl.get('show');
+const audioParam = paramsUrl.get('audio');
 if (showParam) {
   void loadShowFromUrl(showParam);
-} else if (!paramsUrl.get('scene') && paramsUrl.get('selftest') !== '1') {
-  void loadShowFromUrl('/shows/art-deco-gala.show.json').then(() => {
-    engine.setShowClockEnabled(false);
-  });
+} else {
+  if (audioParam) {
+    void attachAudioUrl(audioParam);
+  }
+  if (!paramsUrl.get('scene') && paramsUrl.get('selftest') !== '1') {
+    void loadShowFromUrl('/shows/art-deco-gala.show.json').then(() => {
+      engine.setShowClockEnabled(false);
+    });
+  }
 }

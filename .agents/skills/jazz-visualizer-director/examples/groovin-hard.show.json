@@ -1,0 +1,2294 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Groovin' Hard \u2014 65-Scene Rapid Art Showcase",
+    "artist": "Buddy Rich Big Band (Comp. Don Menza)",
+    "duration": 325,
+    "bpm": 136,
+    "timeSignature": "4/4",
+    "moodArc": "Rapid-fire 5-second visual experiment showcasing 65 unique environments across Escher, Fischinger, McLaren, Whitney, Art Deco, Flat Infinite Math, PBR 3D, Sacred Geometry, Op-Art & 3D Fractals.",
+    "globalPalette": "golden-brass"
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "name": "Escher \u2014 Impossible Waterfall",
+      "startTime": 0.0,
+      "endTime": 5.0,
+      "sceneId": "escher-impossible-waterfall",
+      "params": {
+        "palette": "escher-woodcut",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "bass",
+        "decoFrame": "marquee-double",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 0.85,
+        "speed": 1.0,
+        "reactivity": 1.4,
+        "bloom": 0,
+        "custom": {
+          "flowRate": 1.15,
+          "architectureStyle": "lithograph",
+          "towerFinials": "polyhedra",
+          "showCrosshatch": true
+        }
+      },
+      "automation": [
+        {
+          "param": "custom.flowRate",
+          "from": 0.8,
+          "to": 1.8,
+          "curve": "easeInQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-02",
+      "name": "Banknote Guilloche Rosette",
+      "startTime": 5.0,
+      "endTime": 10.0,
+      "sceneId": "math-guilloche-engraving",
+      "params": {
+        "palette": "amber-vinyl",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "bass",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.0,
+        "speed": 1.1,
+        "reactivity": 1.45,
+        "bloom": 0,
+        "custom": {
+          "lobes": 12,
+          "layers": 18,
+          "ribbonAmp": 0.6,
+          "paper": "obsidian-gold"
+        }
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "custom.ribbonAmp",
+          "from": 0.35,
+          "to": 0.9,
+          "curve": "easeInQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-03",
+      "name": "Fischinger \u2014 Charcoal Arcs",
+      "startTime": 10.0,
+      "endTime": 14.5,
+      "sceneId": "fischinger-studie-charcoal",
+      "params": {
+        "palette": "monochrome-ink",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "bass",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.1,
+        "speed": 1.15,
+        "reactivity": 1.5,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-04",
+      "name": "Origami Miura-Ori Tessellation",
+      "startTime": 14.5,
+      "endTime": 19.0,
+      "sceneId": "math-origami-miura-ori",
+      "params": {
+        "palette": "copper-patina",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "lowMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.15,
+        "speed": 1.2,
+        "reactivity": 1.5,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-05",
+      "name": "Blueprint Pop-Up ('All right...')",
+      "startTime": 19.0,
+      "endTime": 23.5,
+      "sceneId": "gauntlet-blueprint-popup",
+      "params": {
+        "palette": "blue-note",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.22,
+        "speed": 1.25,
+        "reactivity": 1.55,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-06",
+      "name": "Metropolis Clockwork Pickup",
+      "startTime": 23.5,
+      "endTime": 28.0,
+      "sceneId": "deco-metropolis-clockwork",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "studio",
+        "audioFocus": "beat",
+        "decoFrame": "ziggurat-corner",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.38,
+        "speed": 1.4,
+        "reactivity": 1.65,
+        "bloom": 0.45
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "intensity",
+          "from": 1.15,
+          "to": 1.65,
+          "curve": "easeInQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-07",
+      "name": "Fanfare \u2014 Chrysler Spire",
+      "startTime": 28.0,
+      "endTime": 33.0,
+      "sceneId": "deco-chrysler-spire",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "ziggurat-corner",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.88,
+        "decoLineWeight": 1.6,
+        "intensity": 1.65,
+        "speed": 1.45,
+        "reactivity": 1.8,
+        "bloom": 0.62,
+        "custom": {
+          "rayCount": 38,
+          "towerCount": 9,
+          "crownTiers": 7,
+          "beamSweep": 0.9,
+          "litWindows": true
+        }
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.22,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "scale",
+          "from": 1.0,
+          "to": 1.22,
+          "curve": "easeOutQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-08",
+      "name": "Fanfare \u2014 Great Gatsby Fans",
+      "startTime": 33.0,
+      "endTime": 37.5,
+      "sceneId": "deco-great-gatsby-fans",
+      "params": {
+        "palette": "champagne-noir",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "fan-scales",
+        "decoAccent": 0.8,
+        "decoLineWeight": 1.25,
+        "intensity": 1.58,
+        "speed": 1.45,
+        "reactivity": 1.75,
+        "bloom": 0.55
+      },
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-09",
+      "name": "Fanfare \u2014 Chevron Cathedral",
+      "startTime": 37.5,
+      "endTime": 42.0,
+      "sceneId": "deco-stained-chevron-cathedral",
+      "params": {
+        "palette": "velvet-crimson",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "chrysler-arch",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.62,
+        "speed": 1.5,
+        "reactivity": 1.8,
+        "bloom": 0.58
+      },
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-10",
+      "name": "McLaren \u2014 Begone Dull Care",
+      "startTime": 42.0,
+      "endTime": 47.5,
+      "sceneId": "mclaren-begone-dull-care",
+      "params": {
+        "palette": "pastel-bauhaus",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.42,
+        "speed": 1.45,
+        "reactivity": 1.7,
+        "bloom": 0.25,
+        "custom": {
+          "fpsCadence": 12,
+          "scratchDensity": 1.2,
+          "brushEnergy": 1.25,
+          "movement": "bop-frenzy",
+          "colorPunch": true
+        }
+      },
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-11",
+      "name": "McLaren \u2014 Dots & Loops",
+      "startTime": 47.5,
+      "endTime": 53.0,
+      "sceneId": "mclaren-dots-and-loops",
+      "params": {
+        "palette": "acid-prism",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.42,
+        "speed": 1.45,
+        "reactivity": 1.7,
+        "bloom": 0.25
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-12",
+      "name": "Fischinger \u2014 An Optical Poem",
+      "startTime": 53.0,
+      "endTime": 58.5,
+      "sceneId": "fischinger-optical-poem",
+      "params": {
+        "palette": "velvet-crimson",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "mid",
+        "decoFrame": "proscenium",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.45,
+        "speed": 1.4,
+        "reactivity": 1.7,
+        "bloom": 0.35,
+        "custom": {
+          "discCount": 66,
+          "depthLayers": 6,
+          "choreography": "rhapsody-march",
+          "paperShadows": true
+        }
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-13",
+      "name": "Kandinsky Improv Geometry",
+      "startTime": 58.5,
+      "endTime": 63.5,
+      "sceneId": "jazz-kandinsky-improv",
+      "params": {
+        "palette": "pastel-bauhaus",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.38,
+        "speed": 1.35,
+        "reactivity": 1.65,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-14",
+      "name": "Mondrian Boogie Grid",
+      "startTime": 63.5,
+      "endTime": 69.0,
+      "sceneId": "jazz-mondrian-boogie",
+      "params": {
+        "palette": "amber-vinyl",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "lowMid",
+        "decoFrame": "marquee-double",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.36,
+        "speed": 1.35,
+        "reactivity": 1.65,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-15",
+      "name": "Saul Bass Kinetic Cutouts",
+      "startTime": 69.0,
+      "endTime": 73.5,
+      "sceneId": "gauntlet-saul-bass-poster",
+      "params": {
+        "palette": "acid-prism",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.52,
+        "speed": 1.45,
+        "reactivity": 1.78,
+        "bloom": 0,
+        "custom": {
+          "sliceShift": 1.05,
+          "showChords": true
+        }
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.22,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-16",
+      "name": "Radio City Proscenium",
+      "startTime": 73.5,
+      "endTime": 78.0,
+      "sceneId": "deco-radio-city-proscenium",
+      "params": {
+        "palette": "velvet-crimson",
+        "surfaceFinish": "studio",
+        "audioFocus": "mid",
+        "decoFrame": "proscenium",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.48,
+        "speed": 1.4,
+        "reactivity": 1.75,
+        "bloom": 0.52
+      },
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-17",
+      "name": "Escher \u2014 Ascending & Descending",
+      "startTime": 78.0,
+      "endTime": 82.5,
+      "sceneId": "escher-impossible-stairs",
+      "params": {
+        "palette": "monochrome-ink",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "lowMid",
+        "decoFrame": "chrysler-arch",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.32,
+        "speed": 1.3,
+        "reactivity": 1.6,
+        "bloom": 0,
+        "custom": {
+          "walkerCount": 16,
+          "counterMarch": true,
+          "stepHeight": 0.16,
+          "courtyardArt": "compass",
+          "strideBounce": 1.2
+        }
+      },
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-18",
+      "name": "Escher \u2014 Isometric Cubes",
+      "startTime": 82.5,
+      "endTime": 87.0,
+      "sceneId": "escher-isometric-cubes",
+      "params": {
+        "palette": "escher-woodcut",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "lowMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.3,
+        "speed": 1.3,
+        "reactivity": 1.6,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-19",
+      "name": "Bauhaus Prism Lines",
+      "startTime": 87.0,
+      "endTime": 91.5,
+      "sceneId": "deco-bauhaus-prism-lines",
+      "params": {
+        "palette": "pastel-bauhaus",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.35,
+        "speed": 1.35,
+        "reactivity": 1.65,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-20",
+      "name": "Blue Note Sleeve Blocks",
+      "startTime": 91.5,
+      "endTime": 96.0,
+      "sceneId": "jazz-blue-note-blocks",
+      "params": {
+        "palette": "blue-note",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "marquee-double",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.38,
+        "speed": 1.35,
+        "reactivity": 1.65,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-21",
+      "name": "PBR 3D \u2014 Optical Prism Bench",
+      "startTime": 96.0,
+      "endTime": 101.0,
+      "sceneId": "pbr-optical-prism-bench",
+      "params": {
+        "palette": "cosmic-violet",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.52,
+        "speed": 1.4,
+        "reactivity": 1.7,
+        "bloom": 0.55,
+        "custom": {
+          "iridescence": 0.95,
+          "rotationSpeed": 1.1
+        }
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-22",
+      "name": "PBR 3D \u2014 Brass Music Box",
+      "startTime": 101.0,
+      "endTime": 106.5,
+      "sceneId": "pbr-brass-music-box",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "marquee-double",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.48,
+        "speed": 1.35,
+        "reactivity": 1.68,
+        "bloom": 0.5
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-23",
+      "name": "PBR 3D \u2014 Chladni Brass Plate",
+      "startTime": 106.5,
+      "endTime": 111.5,
+      "sceneId": "pbr-chladni-brass-plate",
+      "params": {
+        "palette": "copper-patina",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "none",
+        "decoMotif": "compass-halo",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.52,
+        "speed": 1.4,
+        "reactivity": 1.72,
+        "bloom": 0.52
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-24",
+      "name": "PBR 3D \u2014 Brutalist Concert Hall",
+      "startTime": 111.5,
+      "endTime": 117.0,
+      "sceneId": "pbr-brutalist-concert-hall",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.6,
+        "speed": 1.35,
+        "reactivity": 1.75,
+        "bloom": 0.54,
+        "custom": {
+          "sunAngle": -0.5,
+          "waterReflect": 0.9,
+          "pillarBounce": 0.85
+        }
+      },
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.6,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "custom.sunAngle",
+          "from": -0.8,
+          "to": 0.8,
+          "curve": "easeInOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "cue-25",
+      "name": "Saxophone Bore Blueprint",
+      "startTime": 117.0,
+      "endTime": 122.0,
+      "sceneId": "diag-saxophone-bore",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.28,
+        "speed": 1.25,
+        "reactivity": 1.65,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "curtain-iris",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-26",
+      "name": "John Whitney \u2014 Arabesque",
+      "startTime": 122.0,
+      "endTime": 127.0,
+      "sceneId": "whitney-arabesque",
+      "params": {
+        "palette": "arctic-aurora",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "compass-halo",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.38,
+        "speed": 1.35,
+        "reactivity": 1.68,
+        "bloom": 0,
+        "custom": {
+          "curvePoints": 220,
+          "symmetryFold": 8,
+          "bloomMode": "floral-star"
+        }
+      },
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-27",
+      "name": "John Whitney \u2014 Permutations",
+      "startTime": 127.0,
+      "endTime": 132.0,
+      "sceneId": "whitney-permutations",
+      "params": {
+        "palette": "cyber-cyan",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.4,
+        "speed": 1.38,
+        "reactivity": 1.7,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-28",
+      "name": "Escher \u2014 Poincare Hyperbolic Disk",
+      "startTime": 132.0,
+      "endTime": 136.5,
+      "sceneId": "escher-poincare-disk",
+      "params": {
+        "palette": "cosmic-violet",
+        "surfaceFinish": "studio",
+        "audioFocus": "mid",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.45,
+        "speed": 1.42,
+        "reactivity": 1.72,
+        "bloom": 0.42,
+        "custom": {
+          "pOrder": 7,
+          "qOrder": 3,
+          "motifStyle": "stained-arcs",
+          "panOrbit": 1.0,
+          "rimGlow": 1.15
+        }
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-29",
+      "name": "Escher \u2014 Impossible Tribar",
+      "startTime": 136.5,
+      "endTime": 141.5,
+      "sceneId": "escher-impossible-tribar",
+      "params": {
+        "palette": "amber-vinyl",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.36,
+        "speed": 1.35,
+        "reactivity": 1.68,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-30",
+      "name": "Fourier Epicycle Silhouette",
+      "startTime": 141.5,
+      "endTime": 146.0,
+      "sceneId": "math-fourier-silhouette",
+      "params": {
+        "palette": "bioluminescent",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.38,
+        "speed": 1.38,
+        "reactivity": 1.7,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-31",
+      "name": "Fischinger \u2014 Motion Painting",
+      "startTime": 146.0,
+      "endTime": 151.0,
+      "sceneId": "fischinger-motion-painting",
+      "params": {
+        "palette": "velvet-crimson",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.42,
+        "speed": 1.4,
+        "reactivity": 1.7,
+        "bloom": 0.32
+      },
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-32",
+      "name": "Superformula Caustic Bouncers",
+      "startTime": 151.0,
+      "endTime": 156.0,
+      "sceneId": "math-shape-bouncer-lab",
+      "params": {
+        "palette": "solar-flare",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "diamond-lattice",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.56,
+        "speed": 1.65,
+        "reactivity": 1.82,
+        "bloom": 0,
+        "trail": 0.42,
+        "custom": {
+          "arenaShape": "superformula",
+          "sides": 7,
+          "bouncers": 30,
+          "gravity": 0.14,
+          "causticLines": true
+        }
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-33",
+      "name": "Fischinger \u2014 Wax-Slicing Strata",
+      "startTime": 156.0,
+      "endTime": 161.0,
+      "sceneId": "fischinger-wax-experiments",
+      "params": {
+        "palette": "neon-tokyo",
+        "surfaceFinish": "studio",
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.62,
+        "speed": 1.6,
+        "reactivity": 1.82,
+        "bloom": 0.48,
+        "custom": {
+          "sliceSpeed": 1.4,
+          "waxLayers": 11,
+          "foldComplexity": 1.5
+        }
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-34",
+      "name": "Conformal Complex Mapping",
+      "startTime": 161.0,
+      "endTime": 166.0,
+      "sceneId": "math-conformal-complex",
+      "params": {
+        "palette": "acid-prism",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.55,
+        "speed": 1.55,
+        "reactivity": 1.8,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-35",
+      "name": "Escher \u2014 Droste Infinite Spiral",
+      "startTime": 166.0,
+      "endTime": 171.0,
+      "sceneId": "escher-droste-spiral",
+      "params": {
+        "palette": "cosmic-violet",
+        "surfaceFinish": "studio",
+        "audioFocus": "highMid",
+        "decoFrame": "chrysler-arch",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.58,
+        "speed": 1.55,
+        "reactivity": 1.8,
+        "bloom": 0.45
+      },
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-36",
+      "name": "Chromatic Dispersion Prism",
+      "startTime": 171.0,
+      "endTime": 176.0,
+      "sceneId": "shd-chromatic-prism",
+      "params": {
+        "palette": "infrared",
+        "surfaceFinish": "studio",
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.6,
+        "speed": 1.58,
+        "reactivity": 1.82,
+        "bloom": 0.55
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-37",
+      "name": "Kaleidoscopic IFS Burst",
+      "startTime": 176.0,
+      "endTime": 181.0,
+      "sceneId": "frac2d-kaleido-ifs",
+      "params": {
+        "palette": "solar-flare",
+        "surfaceFinish": "studio",
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.68,
+        "speed": 1.62,
+        "reactivity": 1.85,
+        "bloom": 0.58
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.22,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-38",
+      "name": "McLaren \u2014 Synchromy Track",
+      "startTime": 181.0,
+      "endTime": 186.5,
+      "sceneId": "mclaren-synchromy",
+      "params": {
+        "palette": "amber-vinyl",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "lowMid",
+        "decoFrame": "marquee-double",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.38,
+        "speed": 1.38,
+        "reactivity": 1.65,
+        "bloom": 0,
+        "custom": {
+          "columns": 7,
+          "stripeScale": 1.05,
+          "scrollSpeed": 1.45,
+          "mirrorStereo": true,
+          "hueBlocks": true
+        }
+      },
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-39",
+      "name": "McLaren \u2014 Lines Vertical & Horiz",
+      "startTime": 186.5,
+      "endTime": 192.0,
+      "sceneId": "mclaren-lines-vertical-horizontal",
+      "params": {
+        "palette": "monochrome-ink",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "lowMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.35,
+        "speed": 1.4,
+        "reactivity": 1.65,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-40",
+      "name": "Einstein Hat Aperiodic Monotile",
+      "startTime": 192.0,
+      "endTime": 197.5,
+      "sceneId": "math-einstein-monotile",
+      "params": {
+        "palette": "emerald-smoke",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "lowMid",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.36,
+        "speed": 1.32,
+        "reactivity": 1.65,
+        "bloom": 0,
+        "custom": {
+          "tileScale": 1.15,
+          "lineWidth": 1.35,
+          "showKites": true
+        }
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-41",
+      "name": "Escher \u2014 Cairo Pentagons",
+      "startTime": 197.5,
+      "endTime": 202.5,
+      "sceneId": "escher-cairo-pentagons",
+      "params": {
+        "palette": "copper-patina",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "lowMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.34,
+        "speed": 1.32,
+        "reactivity": 1.62,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-42",
+      "name": "Escher \u2014 Morphing Hex Tiles",
+      "startTime": 202.5,
+      "endTime": 208.0,
+      "sceneId": "escher-morphing-hex",
+      "params": {
+        "palette": "bioluminescent",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "lowMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.4,
+        "speed": 1.38,
+        "reactivity": 1.68,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-43",
+      "name": "Moire Acetate Interference",
+      "startTime": 208.0,
+      "endTime": 213.0,
+      "sceneId": "math-moire-acetate-loom",
+      "params": {
+        "palette": "arctic-aurora",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "compass-halo",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.45,
+        "speed": 1.42,
+        "reactivity": 1.72,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "chevron-louver-wipe",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-44",
+      "name": "Op-Art \u2014 Vasarely Sphere Vortex",
+      "startTime": 213.0,
+      "endTime": 218.0,
+      "sceneId": "escher-op-art-vortex",
+      "params": {
+        "palette": "cyber-cyan",
+        "surfaceFinish": "studio",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "chevron-weave",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.52,
+        "speed": 1.48,
+        "reactivity": 1.78,
+        "bloom": 0.44,
+        "custom": {
+          "illusionType": "vasarely-sphere",
+          "gridDensity": 14,
+          "warpStrength": 1.35,
+          "chromaticEdge": 0.72,
+          "twistAmount": 1.0
+        }
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-45",
+      "name": "Braided Torus Knot Loom",
+      "startTime": 218.0,
+      "endTime": 223.5,
+      "sceneId": "gauntlet-braided-knot-loom",
+      "params": {
+        "palette": "neon-tokyo",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "mid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.48,
+        "speed": 1.48,
+        "reactivity": 1.75,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-46",
+      "name": "Sacred Geometry \u2014 Metatron Cube",
+      "startTime": 223.5,
+      "endTime": 228.5,
+      "sceneId": "geo-metatron-cube",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "full",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.52,
+        "speed": 1.45,
+        "reactivity": 1.78,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "diamond-tile-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-47",
+      "name": "John Whitney \u2014 Catalog Analog",
+      "startTime": 228.5,
+      "endTime": 234.0,
+      "sceneId": "whitney-catalog-analog",
+      "params": {
+        "palette": "cosmic-violet",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "full",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.55,
+        "speed": 1.52,
+        "reactivity": 1.8,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-48",
+      "name": "Apollonian Kleinian ('Yeah!')",
+      "startTime": 234.0,
+      "endTime": 239.0,
+      "sceneId": "math-apollonian-kleinian",
+      "params": {
+        "palette": "solar-flare",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "full",
+        "decoFrame": "ziggurat-corner",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.65,
+        "speed": 1.58,
+        "reactivity": 1.85,
+        "bloom": 0,
+        "custom": {
+          "foldRadius": 1.04,
+          "iterations": 12
+        }
+      },
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "custom.foldRadius",
+          "from": 0.88,
+          "to": 1.24,
+          "curve": "easeInQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-49",
+      "name": "SHOUT I \u2014 Penrose Stained Glass",
+      "startTime": 239.0,
+      "endTime": 244.0,
+      "sceneId": "escher-penrose-tiling",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.85,
+        "decoLineWeight": 1.25,
+        "intensity": 1.75,
+        "speed": 1.58,
+        "reactivity": 1.88,
+        "bloom": 0.62,
+        "custom": {
+          "subdivisions": 4,
+          "ammannBars": true,
+          "tileMode": "stained-glass",
+          "waveFrequency": 11.0,
+          "bevelDepth": 0.85
+        }
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.22,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-50",
+      "name": "Voronoi Stained Cathedral",
+      "startTime": 244.0,
+      "endTime": 249.0,
+      "sceneId": "geo-voronoi-stained",
+      "params": {
+        "palette": "velvet-crimson",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.72,
+        "speed": 1.55,
+        "reactivity": 1.85,
+        "bloom": 0.58
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-51",
+      "name": "Screaming Brass \u2014 3D Mandelbulb",
+      "startTime": 249.0,
+      "endTime": 254.0,
+      "sceneId": "frac3d-mandelbulb",
+      "params": {
+        "palette": "solar-flare",
+        "surfaceFinish": "studio",
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.82,
+        "speed": 1.62,
+        "reactivity": 1.9,
+        "bloom": 0.72,
+        "complexity": 0.92,
+        "scale": 1.2
+      },
+      "transition": {
+        "type": "zoom-blend",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-52",
+      "name": "Kleinian 3D Arch Cathedral",
+      "startTime": 254.0,
+      "endTime": 259.0,
+      "sceneId": "frac3d-kleinian-arches",
+      "params": {
+        "palette": "acid-prism",
+        "surfaceFinish": "studio",
+        "audioFocus": "highMid",
+        "decoFrame": "chrysler-arch",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.8,
+        "speed": 1.65,
+        "reactivity": 1.9,
+        "bloom": 0.68
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-53",
+      "name": "DRUM BREAK \u2014 Blinkity Blank",
+      "startTime": 259.0,
+      "endTime": 263.0,
+      "sceneId": "mclaren-blinkity-blank",
+      "params": {
+        "palette": "acid-prism",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "beat",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.85,
+        "speed": 1.95,
+        "reactivity": 1.98,
+        "bloom": 0.38,
+        "custom": {
+          "burstRate": 1.4,
+          "blankFrames": 0.16,
+          "colorBursts": true
+        }
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.2,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-54",
+      "name": "DRUM BREAK \u2014 Kit Telemetry",
+      "startTime": 263.0,
+      "endTime": 267.0,
+      "sceneId": "diag-drum-kit-telemetry",
+      "params": {
+        "palette": "midnight-jazz",
+        "surfaceFinish": "studio",
+        "audioFocus": "beat",
+        "decoFrame": "marquee-double",
+        "decoMotif": "compass-halo",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.78,
+        "speed": 1.9,
+        "reactivity": 1.95,
+        "bloom": 0.55,
+        "custom": {
+          "cymbalShimmer": 1.65,
+          "membraneModes": 4,
+          "metronomeRing": true,
+          "stickVectors": true,
+          "blueprintGrid": true
+        }
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.4,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-55",
+      "name": "DRUM BREAK \u2014 Pas de Deux Echo",
+      "startTime": 267.0,
+      "endTime": 271.0,
+      "sceneId": "mclaren-pas-de-deux",
+      "params": {
+        "palette": "monochrome-ink",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "beat",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.82,
+        "speed": 1.95,
+        "reactivity": 1.98,
+        "bloom": 0.45
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.2,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-56",
+      "name": "SHOUT II \u2014 Fischinger Allegretto",
+      "startTime": 271.0,
+      "endTime": 276.5,
+      "sceneId": "fischinger-allegretto",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "film-celluloid",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "fan-scales",
+        "decoAccent": 0.85,
+        "decoLineWeight": 1.25,
+        "intensity": 1.8,
+        "speed": 1.68,
+        "reactivity": 1.9,
+        "bloom": 0.58,
+        "complexity": 0.92,
+        "scale": 1.18,
+        "custom": {
+          "diamondRows": 10,
+          "starBurstCount": 10,
+          "syncopation": 1.5,
+          "technicolor": true
+        }
+      },
+      "transition": {
+        "type": "deco-fan-unfold",
+        "duration": 0.55,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-57",
+      "name": "Whitney \u2014 Digital Harmony",
+      "startTime": 276.5,
+      "endTime": 281.5,
+      "sceneId": "whitney-digital-harmony-chord",
+      "params": {
+        "palette": "arctic-aurora",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "full",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.75,
+        "speed": 1.65,
+        "reactivity": 1.88,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "ribbon-weave-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-58",
+      "name": "Menger Sponge 3D Brutalism",
+      "startTime": 281.5,
+      "endTime": 286.5,
+      "sceneId": "frac3d-menger-sponge",
+      "params": {
+        "palette": "golden-brass",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "ziggurat-corner",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.8,
+        "speed": 1.65,
+        "reactivity": 1.9,
+        "bloom": 0.65
+      },
+      "transition": {
+        "type": "ziggurat-iris",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-59",
+      "name": "Kaleido Warp Tunnel",
+      "startTime": 286.5,
+      "endTime": 291.5,
+      "sceneId": "shd-kaleido-tunnel",
+      "params": {
+        "palette": "neon-tokyo",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.85,
+        "speed": 1.75,
+        "reactivity": 1.92,
+        "bloom": 0.68
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-60",
+      "name": "Kinetic Strandbeest March",
+      "startTime": 291.5,
+      "endTime": 296.5,
+      "sceneId": "gauntlet-strandbeest-walker",
+      "params": {
+        "palette": "escher-woodcut",
+        "surfaceFinish": "plotter-paper",
+        "audioFocus": "full",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.0,
+        "decoLineWeight": 1.25,
+        "intensity": 1.6,
+        "speed": 1.68,
+        "reactivity": 1.85,
+        "bloom": 0
+      },
+      "transition": {
+        "type": "shape-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-61",
+      "name": "3D Apollonian Cathedral",
+      "startTime": 296.5,
+      "endTime": 301.5,
+      "sceneId": "frac3d-apollonian-3d",
+      "params": {
+        "palette": "cosmic-violet",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.85,
+        "speed": 1.72,
+        "reactivity": 1.92,
+        "bloom": 0.7
+      },
+      "transition": {
+        "type": "kaleido-shard-morph",
+        "duration": 0.5,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-62",
+      "name": "FINALE \u2014 Whitney Matrix III",
+      "startTime": 301.5,
+      "endTime": 307.0,
+      "sceneId": "whitney-matrix-iii",
+      "params": {
+        "palette": "solar-flare",
+        "surfaceFinish": "archival-crisp",
+        "audioFocus": "full",
+        "decoFrame": "chrysler-arch",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.9,
+        "decoLineWeight": 1.25,
+        "intensity": 1.9,
+        "speed": 1.78,
+        "reactivity": 1.95,
+        "bloom": 0,
+        "scale": 1.25,
+        "custom": {
+          "elementCount": 60,
+          "elementShape": "hexagon",
+          "railMode": "lissajous",
+          "lineWeight": 2.5
+        }
+      },
+      "transition": {
+        "type": "flash-cut",
+        "duration": 0.25,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "custom.elementCount",
+          "from": 40,
+          "to": 72,
+          "curve": "easeInQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-63",
+      "name": "FINALE \u2014 Blackhole Accretion",
+      "startTime": 307.0,
+      "endTime": 312.0,
+      "sceneId": "frac3d-blackhole-accretion",
+      "params": {
+        "palette": "solar-flare",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.95,
+        "speed": 1.8,
+        "reactivity": 1.98,
+        "bloom": 0.78,
+        "scale": 1.22
+      },
+      "transition": {
+        "type": "zoom-blend",
+        "duration": 0.45,
+        "easing": "easeInOutCubic"
+      }
+    },
+    {
+      "id": "cue-64",
+      "name": "OVATION \u2014 Kintsugi Marble",
+      "startTime": 312.0,
+      "endTime": 318.5,
+      "sceneId": "pbr-kintsugi-marble-gallery",
+      "params": {
+        "palette": "amber-vinyl",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 1.18,
+        "speed": 0.72,
+        "reactivity": 1.15,
+        "bloom": 0.55,
+        "custom": {
+          "goldGlow": 1.45,
+          "spinSpeed": 0.65
+        }
+      },
+      "transition": {
+        "type": "curtain-iris",
+        "duration": 1.1,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "intensity",
+          "from": 1.25,
+          "to": 0.75,
+          "curve": "easeOutQuad"
+        }
+      ]
+    },
+    {
+      "id": "cue-65",
+      "name": "OVATION \u2014 Smoky Spotlights",
+      "startTime": 318.5,
+      "endTime": 325.0,
+      "sceneId": "jazz-smoky-spotlights",
+      "params": {
+        "palette": "amber-vinyl",
+        "surfaceFinish": "studio",
+        "audioFocus": "full",
+        "decoFrame": "proscenium",
+        "decoMotif": "none",
+        "decoAccent": 0.58,
+        "decoLineWeight": 1.25,
+        "intensity": 0.85,
+        "speed": 0.55,
+        "reactivity": 0.95,
+        "bloom": 0.48
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 1.2,
+        "easing": "easeInOutCubic"
+      },
+      "automation": [
+        {
+          "param": "intensity",
+          "from": 0.9,
+          "to": 0.32,
+          "curve": "easeOutQuad"
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "id": "kf-01",
+      "time": 21.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "label": "Bandleader 'All right...'"
+    },
+    {
+      "id": "kf-02",
+      "time": 27.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "label": "Snare Pickup Hit"
+    },
+    {
+      "id": "kf-03",
+      "time": 28.2,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "label": "Fanfare Brass Blast 1"
+    },
+    {
+      "id": "kf-04",
+      "time": 34.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.32,
+        "y": 0.45
+      },
+      "label": "Fanfare Brass Blast 2"
+    },
+    {
+      "id": "kf-05",
+      "time": 40.4,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.68,
+        "y": 0.38
+      },
+      "label": "Sustained Brass Swell"
+    },
+    {
+      "id": "kf-06",
+      "time": 45.0,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#12081a",
+        "#ff4d6d",
+        "#ffd166",
+        "#06d6a0"
+      ],
+      "label": "McLaren Technicolor Punch"
+    },
+    {
+      "id": "kf-07",
+      "time": 55.8,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#0c0f16",
+        "#ff595e",
+        "#ffca3a",
+        "#1982c4"
+      ],
+      "label": "Optical Poem Bauhaus Chord"
+    },
+    {
+      "id": "kf-08",
+      "time": 71.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.28,
+        "y": 0.46
+      },
+      "label": "Horn Stab Left"
+    },
+    {
+      "id": "kf-09",
+      "time": 76.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.72,
+        "y": 0.46
+      },
+      "label": "Horn Stab Right"
+    },
+    {
+      "id": "kf-10",
+      "time": 80.2,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "label": "Stairwell Accent"
+    },
+    {
+      "id": "kf-11",
+      "time": 98.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "label": "Prism Flash"
+    },
+    {
+      "id": "kf-12",
+      "time": 114.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.38
+      },
+      "label": "Tutti Pyramid Peak"
+    },
+    {
+      "id": "kf-13",
+      "time": 124.5,
+      "kind": "toggle",
+      "target": "custom.bloomMode",
+      "value": "mandala-wave",
+      "label": "Arabesque Mandala Wave"
+    },
+    {
+      "id": "kf-14",
+      "time": 129.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.52,
+        "y": 0.5
+      },
+      "label": "Tenor Solo Burst"
+    },
+    {
+      "id": "kf-15",
+      "time": 134.2,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#050c18",
+        "#00f5d4",
+        "#fee440",
+        "#f15bb5"
+      ],
+      "label": "Poincare Electric Teal/Gold"
+    },
+    {
+      "id": "kf-16",
+      "time": 139.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.45,
+        "y": 0.46
+      },
+      "label": "Tenor Double-Time Run"
+    },
+    {
+      "id": "kf-17",
+      "time": 153.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "label": "Altissimo Caustic Hit"
+    },
+    {
+      "id": "kf-18",
+      "time": 158.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "label": "Wax Strata Pulse"
+    },
+    {
+      "id": "kf-19",
+      "time": 168.5,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#0d0618",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "label": "Droste Molten Spiral"
+    },
+    {
+      "id": "kf-20",
+      "time": 178.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "label": "Kaleido IFS Peak"
+    },
+    {
+      "id": "kf-21",
+      "time": 184.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.36,
+        "y": 0.5
+      },
+      "label": "Soli Accent Left"
+    },
+    {
+      "id": "kf-22",
+      "time": 194.5,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#0c0f16",
+        "#ff595e",
+        "#ffca3a",
+        "#1982c4"
+      ],
+      "label": "Monotile Bauhaus Primary"
+    },
+    {
+      "id": "kf-23",
+      "time": 205.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.64,
+        "y": 0.48
+      },
+      "label": "Morphing Hex Hit"
+    },
+    {
+      "id": "kf-24",
+      "time": 215.5,
+      "kind": "toggle",
+      "target": "custom.illusionType",
+      "value": "riley-waves",
+      "label": "Flip to Riley Waves"
+    },
+    {
+      "id": "kf-25",
+      "time": 235.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "label": "'Yeah!' Shout Cue"
+    },
+    {
+      "id": "kf-26",
+      "time": 241.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.36
+      },
+      "label": "Shout Chorus I Peak"
+    },
+    {
+      "id": "kf-27",
+      "time": 251.5,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#120506",
+        "#ffbe3b",
+        "#ff4d2e",
+        "#fff4c2"
+      ],
+      "label": "Mandelbulb Molten Gold/Crimson"
+    },
+    {
+      "id": "kf-28",
+      "time": 254.2,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "label": "Lead Trumpet Screamer"
+    },
+    {
+      "id": "kf-29",
+      "time": 260.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.32,
+        "y": 0.5
+      },
+      "label": "Buddy Rich Snare Crack"
+    },
+    {
+      "id": "kf-30",
+      "time": 262.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.68,
+        "y": 0.44
+      },
+      "label": "Buddy Rich Tom Hit"
+    },
+    {
+      "id": "kf-31",
+      "time": 264.8,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.45,
+        "y": 0.35
+      },
+      "label": "Buddy Rich Rimshot"
+    },
+    {
+      "id": "kf-32",
+      "time": 266.2,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.6,
+        "y": 0.58
+      },
+      "label": "Buddy Rich Crash Accent"
+    },
+    {
+      "id": "kf-33",
+      "time": 269.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "label": "Ripping Drum Roll"
+    },
+    {
+      "id": "kf-34",
+      "time": 273.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "label": "Allegretto Starburst Hit"
+    },
+    {
+      "id": "kf-35",
+      "time": 284.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "label": "Menger Sponge Brass Hit"
+    },
+    {
+      "id": "kf-36",
+      "time": 299.0,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "label": "Finale Brass Stab"
+    },
+    {
+      "id": "kf-37",
+      "time": 303.5,
+      "kind": "color",
+      "target": "customColors",
+      "value": [
+        "#090512",
+        "#ffd166",
+        "#ff2a6d",
+        "#ffffff"
+      ],
+      "label": "Whitney Finale Gold/Magenta/White"
+    },
+    {
+      "id": "kf-38",
+      "time": 304.8,
+      "kind": "toggle",
+      "target": "custom.railMode",
+      "value": "spiral",
+      "label": "Finale Spiral Rail Mode"
+    },
+    {
+      "id": "kf-39",
+      "time": 308.5,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.38
+      },
+      "label": "Final Screamer Hit"
+    },
+    {
+      "id": "kf-40",
+      "time": 310.8,
+      "kind": "click",
+      "target": "stageClick",
+      "value": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "label": "Grand Finale Crash"
+    }
+  ]
+}

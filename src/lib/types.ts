@@ -376,6 +376,7 @@ export interface ShowTrackMeta {
   timeSignature?: string;
   moodArc?: string;
   globalPalette?: string;
+  audioUrl?: string;
 }
 
 export interface ShowTrack {

@@ -63,6 +63,8 @@ export class AudioAnalyzer {
   private inputGain = 1.0;
   private mode: AudioSourceMode = 'idle';
   private isPlaying = false;
+  private offlineMode = false;
+  private offlineSampleRate = 44100;
   private frame = 0;
   private elapsed = 0;
 
@@ -106,6 +108,21 @@ export class AudioAnalyzer {
 
   public setPlaying(playing: boolean): void {
     this.isPlaying = playing;
+  }
+
+  public setOfflineFrame(freqDb: Float32Array, timeSamples: Float32Array, sampleRate = 44100): void {
+    const fn = Math.min(this.freqData.length, freqDb.length);
+    for (let i = 0; i < fn; i++) this.freqData[i] = freqDb[i];
+    const tn = Math.min(this.timeData.length, timeSamples.length);
+    for (let i = 0; i < tn; i++) this.timeData[i] = timeSamples[i];
+    this.offlineMode = true;
+    this.offlineSampleRate = sampleRate;
+    this.mode = 'file';
+    this.isPlaying = true;
+  }
+
+  public clearOfflineFrame(): void {
+    this.offlineMode = false;
   }
 
   public attachMediaElement(el: HTMLAudioElement): void {
@@ -203,13 +220,15 @@ export class AudioAnalyzer {
     this.frame++;
     this.elapsed += dt;
 
-    const live = this.analyser && this.ctx && this.ctx.state === 'running' && this.mode !== 'idle' && (this.mode === 'mic' || this.isPlaying);
+    const live = this.offlineMode || (this.analyser && this.ctx && this.ctx.state === 'running' && this.mode !== 'idle' && (this.mode === 'mic' || this.isPlaying));
     let rawEnergy = 0;
     let beatTriggered = false;
 
-    if (live && this.analyser && this.ctx) {
-      this.analyser.getFloatFrequencyData(this.freqData);
-      this.analyser.getFloatTimeDomainData(this.timeData);
+    if (live) {
+      if (!this.offlineMode && this.analyser) {
+        this.analyser.getFloatFrequencyData(this.freqData);
+        this.analyser.getFloatTimeDomainData(this.timeData);
+      }
 
       // Downsample waveform to 256 samples
       const stepW = this.timeData.length / 256;
@@ -222,7 +241,7 @@ export class AudioAnalyzer {
       rawEnergy = Math.sqrt(sumSq / 256);
 
       // Map FFT bins to 128 log-spaced spectrum bins (25 Hz .. 16 kHz)
-      const sr = this.ctx.sampleRate;
+      const sr = this.offlineMode ? this.offlineSampleRate : (this.ctx?.sampleRate ?? 44100);
       const binCount = this.freqData.length;
       const nyquist = sr / 2;
       const minF = 25;

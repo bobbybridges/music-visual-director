@@ -248,6 +248,37 @@ export class VisualizerEngine {
     this.host3D.resize(w, h);
   }
 
+  public setFixedSize(w: number, h: number, dpr = 1): void {
+    this.width = w;
+    this.height = h;
+    this.dpr = dpr;
+
+    this.displayCanvas.width = Math.floor(w * dpr);
+    this.displayCanvas.height = Math.floor(h * dpr);
+    this.displayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    this.snapshotCanvas.width = this.displayCanvas.width;
+    this.snapshotCanvas.height = this.displayCanvas.height;
+
+    this.host2D.resize(w, h, dpr);
+    this.hostGL.resize(w, h);
+    this.host3D.resize(w, h);
+  }
+
+  public stepOfflineFrame(
+    timeSec: number,
+    dt: number,
+    freqDb: Float32Array,
+    timeSamples: Float32Array,
+    sampleRate = 44100,
+  ): void {
+    if (this.rafId !== null) this.stop();
+    this.showClockEnabled = true;
+    this.externalTimeProvider = () => timeSec;
+    this.audio.setOfflineFrame(freqDb, timeSamples, sampleRate);
+    this.stepFrame(dt);
+  }
+
   public setTimeProvider(fn: (() => number | null) | null): void {
     this.externalTimeProvider = fn;
   }
