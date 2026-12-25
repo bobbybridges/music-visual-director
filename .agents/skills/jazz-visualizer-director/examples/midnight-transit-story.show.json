@@ -1,0 +1,172 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Midnight Transit Story",
+    "artist": "Nocturne Ensemble",
+    "duration": 168,
+    "bpm": 106,
+    "timeSignature": "4/4",
+    "moodArc": "Featured traveler rides the Midnight Subway Car -> doors slide into Wes Anderson Escalator Atrium -> follow-zoom out into Rainy Jazz Café -> dolly-pan next door to Vinyl Shop -> iris up to Rooftop Quintet -> twilight Boardwalk Ferris Pier",
+    "globalPalette": "pastel-bauhaus"
+  },
+  "cues": [
+    {
+      "id": "tr-01",
+      "name": "Subway Car Departure",
+      "startTime": 0,
+      "endTime": 30,
+      "sceneId": "life-subway-car",
+      "transition": { "type": "dissolve-black", "duration": 1.6 },
+      "params": {
+        "palette": "pastel-bauhaus",
+        "intensity": 1.0,
+        "speed": 1.0,
+        "bloom": 0.4,
+        "trail": 0.08,
+        "audioFocus": "bass",
+        "custom": {
+          "passengerCount": 11,
+          "trainSpeed": 1.15,
+          "stationMode": "auto",
+          "lightingMood": "wes-pastel",
+          "handleSway": 1.0,
+          "showFeaturedHalo": true
+        }
+      },
+      "automation": [
+        { "param": "custom.trainSpeed", "from": 0.65, "to": 1.55, "curve": "sinePulse" }
+      ],
+      "notes": "Follow the golden-coated traveler on the subway car; click any rider to switch focus."
+    },
+    {
+      "id": "tr-02",
+      "name": "Escalator Atrium",
+      "startTime": 30,
+      "endTime": 58,
+      "sceneId": "life-subway-station",
+      "transition": { "type": "door-slide", "duration": 2.2 },
+      "params": {
+        "palette": "pastel-bauhaus",
+        "intensity": 1.0,
+        "speed": 1.0,
+        "bloom": 0.45,
+        "audioFocus": "mid",
+        "custom": {
+          "escalatorCount": 4,
+          "crowdDensity": 20,
+          "trainFrequency": 1.0,
+          "architecturePalette": "grand-budapest",
+          "clockChime": true,
+          "escalatorSpeed": 1.0
+        }
+      },
+      "automation": [
+        { "param": "custom.crowdDensity", "from": 10, "to": 28, "curve": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "tr-03",
+      "name": "Midnight Rainy Café",
+      "startTime": 58,
+      "endTime": 86,
+      "sceneId": "life-rainy-cafe",
+      "transition": { "type": "follow-zoom", "duration": 2.0 },
+      "params": {
+        "palette": "amber-vinyl",
+        "intensity": 0.95,
+        "speed": 0.9,
+        "bloom": 0.55,
+        "audioFocus": "lowMid",
+        "custom": {
+          "rainIntensity": 0.95,
+          "steamPlumes": 1.1,
+          "streetTraffic": 0.9,
+          "cafeTheme": "paris-rain",
+          "warmth": 0.85,
+          "showWindowReflections": true
+        }
+      },
+      "automation": [
+        { "param": "custom.rainIntensity", "from": 0.5, "to": 1.3, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "tr-04",
+      "name": "Vinyl Record Emporium",
+      "startTime": 86,
+      "endTime": 114,
+      "sceneId": "life-vinyl-shop",
+      "transition": { "type": "pan-dolly", "duration": 2.0 },
+      "params": {
+        "palette": "amber-vinyl",
+        "intensity": 1.0,
+        "speed": 1.0,
+        "bloom": 0.4,
+        "audioFocus": "mid",
+        "custom": {
+          "turntableCount": 4,
+          "binFlipRate": 0.9,
+          "shopCat": true,
+          "shopTheme": "warm-cedar",
+          "sunbeams": 0.95,
+          "customerBrowsing": 4
+        }
+      },
+      "automation": [
+        { "param": "custom.binFlipRate", "from": 0.4, "to": 1.6, "curve": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "tr-05",
+      "name": "Rooftop Jazz Quintet",
+      "startTime": 114,
+      "endTime": 142,
+      "sceneId": "life-rooftop-jazz",
+      "transition": { "type": "curtain-iris", "duration": 2.0 },
+      "params": {
+        "palette": "golden-brass",
+        "intensity": 1.05,
+        "speed": 1.0,
+        "bloom": 0.55,
+        "audioFocus": "full",
+        "custom": {
+          "bandSize": 5,
+          "skylineGlow": 1.0,
+          "stringLights": true,
+          "timeOfDay": "velvet-dusk",
+          "pigeonFlock": 8,
+          "swingGroove": 1.1
+        }
+      },
+      "automation": [
+        { "param": "custom.swingGroove", "from": 0.7, "to": 1.5, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "tr-06",
+      "name": "Twilight Boardwalk Pier",
+      "startTime": 142,
+      "endTime": 168,
+      "sceneId": "life-ferris-pier",
+      "transition": { "type": "water-morph", "duration": 2.4 },
+      "params": {
+        "palette": "neon-tokyo",
+        "intensity": 1.0,
+        "speed": 0.85,
+        "bloom": 0.6,
+        "audioFocus": "treble",
+        "custom": {
+          "gondolaCount": 16,
+          "wheelSpeed": 0.75,
+          "waterReflect": 1.15,
+          "pierTheme": "pastel-twilight",
+          "fireworks": 1.0,
+          "coasterCars": true
+        }
+      },
+      "automation": [
+        { "param": "custom.fireworks", "from": 0.4, "to": 1.35, "curve": "easeInOutCubic" }
+      ]
+    }
+  ]
+}

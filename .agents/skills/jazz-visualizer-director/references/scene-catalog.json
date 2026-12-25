@@ -1,0 +1,5194 @@
+{
+  "version": "1.0",
+  "sceneCount": 120,
+  "categories": [
+    {
+      "id": "slice-of-life",
+      "label": "Slice of Life",
+      "count": 10
+    },
+    {
+      "id": "escher",
+      "label": "Escher & Op-Art",
+      "count": 11
+    },
+    {
+      "id": "oscilloscope",
+      "label": "Oscilloscope",
+      "count": 11
+    },
+    {
+      "id": "euclidean",
+      "label": "Euclidean & Sacred",
+      "count": 11
+    },
+    {
+      "id": "jazz",
+      "label": "Jazz Stage & Retro",
+      "count": 11
+    },
+    {
+      "id": "physics",
+      "label": "Physics Sims",
+      "count": 11
+    },
+    {
+      "id": "organic",
+      "label": "Organic & Cellular",
+      "count": 11
+    },
+    {
+      "id": "fractals2d",
+      "label": "2D Fractals & Chaos",
+      "count": 11
+    },
+    {
+      "id": "fractals3d",
+      "label": "3D Fractals",
+      "count": 11
+    },
+    {
+      "id": "three3d",
+      "label": "3D Worlds",
+      "count": 11
+    },
+    {
+      "id": "shaders",
+      "label": "Optics & Shaders",
+      "count": 11
+    }
+  ],
+  "palettes": [
+    {
+      "id": "midnight-jazz",
+      "name": "Midnight Jazz",
+      "colors": [
+        "#070914",
+        "#3b82f6",
+        "#f59e0b",
+        "#fef3c7"
+      ]
+    },
+    {
+      "id": "blue-note",
+      "name": "Blue Note",
+      "colors": [
+        "#040a1a",
+        "#00a8e8",
+        "#1d4ed8",
+        "#f8fafc"
+      ]
+    },
+    {
+      "id": "golden-brass",
+      "name": "Golden Brass",
+      "colors": [
+        "#0e0a05",
+        "#eab308",
+        "#b45309",
+        "#fffbeb"
+      ]
+    },
+    {
+      "id": "velvet-crimson",
+      "name": "Velvet Crimson",
+      "colors": [
+        "#12040a",
+        "#e11d48",
+        "#fb923c",
+        "#ffe4e6"
+      ]
+    },
+    {
+      "id": "neon-tokyo",
+      "name": "Neon Tokyo",
+      "colors": [
+        "#090314",
+        "#f43f8e",
+        "#06b6d4",
+        "#fef08a"
+      ]
+    },
+    {
+      "id": "emerald-smoke",
+      "name": "Emerald Smoke",
+      "colors": [
+        "#04120d",
+        "#10b981",
+        "#0d9488",
+        "#d1fae5"
+      ]
+    },
+    {
+      "id": "monochrome-ink",
+      "name": "Monochrome Ink",
+      "colors": [
+        "#08080a",
+        "#e5e7eb",
+        "#9ca3af",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "escher-woodcut",
+      "name": "Escher Woodcut",
+      "colors": [
+        "#14120f",
+        "#e7e0d2",
+        "#8f8473",
+        "#c9a66b"
+      ]
+    },
+    {
+      "id": "solar-flare",
+      "name": "Solar Flare",
+      "colors": [
+        "#110502",
+        "#f97316",
+        "#ef4444",
+        "#fde047"
+      ]
+    },
+    {
+      "id": "arctic-aurora",
+      "name": "Arctic Aurora",
+      "colors": [
+        "#030d16",
+        "#2dd4bf",
+        "#60a5fa",
+        "#c4b5fd"
+      ]
+    },
+    {
+      "id": "cosmic-violet",
+      "name": "Cosmic Violet",
+      "colors": [
+        "#090416",
+        "#a855f7",
+        "#ec4899",
+        "#38bdf8"
+      ]
+    },
+    {
+      "id": "cyber-cyan",
+      "name": "Cyber Cyan",
+      "colors": [
+        "#030b12",
+        "#22d3ee",
+        "#3b82f6",
+        "#f0abfc"
+      ]
+    },
+    {
+      "id": "amber-vinyl",
+      "name": "Amber Vinyl",
+      "colors": [
+        "#0c0805",
+        "#d97706",
+        "#78350f",
+        "#fcd34d"
+      ]
+    },
+    {
+      "id": "copper-patina",
+      "name": "Copper Patina",
+      "colors": [
+        "#071010",
+        "#45b8a9",
+        "#c87544",
+        "#f1e3d3"
+      ]
+    },
+    {
+      "id": "pastel-bauhaus",
+      "name": "Pastel Bauhaus",
+      "colors": [
+        "#12131c",
+        "#f87171",
+        "#60a5fa",
+        "#facc15"
+      ]
+    },
+    {
+      "id": "infrared",
+      "name": "Infrared",
+      "colors": [
+        "#0a0108",
+        "#ff2a5f",
+        "#7e22ce",
+        "#ffd166"
+      ]
+    },
+    {
+      "id": "bioluminescent",
+      "name": "Bioluminescent",
+      "colors": [
+        "#010812",
+        "#00f5d4",
+        "#00bbf9",
+        "#9b5de5"
+      ]
+    },
+    {
+      "id": "acid-prism",
+      "name": "Acid Prism",
+      "colors": [
+        "#060904",
+        "#a3e635",
+        "#06b6d4",
+        "#f472b6"
+      ]
+    },
+    {
+      "id": "champagne-noir",
+      "name": "Champagne Noir",
+      "colors": [
+        "#090809",
+        "#d6c3a5",
+        "#7e7366",
+        "#fff8ec"
+      ]
+    },
+    {
+      "id": "deep-ocean",
+      "name": "Deep Ocean",
+      "colors": [
+        "#020714",
+        "#2563eb",
+        "#0891b2",
+        "#67e8f9"
+      ]
+    }
+  ],
+  "paramRanges": {
+    "intensity": [
+      0,
+      2
+    ],
+    "speed": [
+      0,
+      3
+    ],
+    "complexity": [
+      0,
+      1
+    ],
+    "scale": [
+      0.25,
+      3
+    ],
+    "symmetry": [
+      0,
+      1
+    ],
+    "reactivity": [
+      0,
+      2
+    ],
+    "bloom": [
+      0,
+      1
+    ],
+    "trail": [
+      0,
+      0.95
+    ],
+    "rotation": [
+      -2,
+      2
+    ],
+    "hueShift": [
+      -180,
+      180
+    ]
+  },
+  "audioFocusOptions": [
+    "full",
+    "bass",
+    "lowMid",
+    "mid",
+    "highMid",
+    "treble",
+    "beat"
+  ],
+  "transitionTypes": [
+    "crossfade",
+    "dissolve-black",
+    "iris-wipe",
+    "flash-cut",
+    "zoom-blend",
+    "follow-zoom",
+    "door-slide",
+    "water-morph",
+    "pan-dolly",
+    "curtain-iris"
+  ],
+  "easingTypes": [
+    "linear",
+    "easeInQuad",
+    "easeOutQuad",
+    "easeInOutCubic",
+    "sinePulse"
+  ],
+  "scenes": [
+    {
+      "id": "life-subway-car",
+      "name": "Midnight Jazz Subway Car",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Symmetrical Wes Anderson cutaway of a vintage subway car rushing through a lit tiled tunnel. Diverse geometric passengers groove, read, play pocket horn, and board at stations while one Featured Traveler is tracked for seamless Follow-Zoom handoff!",
+      "tags": [
+        "subway",
+        "wes-anderson",
+        "passengers",
+        "slice-of-life",
+        "story",
+        "interactive"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "story opener",
+        "swing groove",
+        "walking bass",
+        "concert centerpiece"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.08,
+        "bloom": 0.4
+      },
+      "interactionHint": "Click any passenger to make them the Featured Traveler · Click the doors to stop & board",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "passengerCount",
+          "label": "Passengers",
+          "min": 4,
+          "max": 18,
+          "step": 1,
+          "default": 11
+        },
+        {
+          "type": "range",
+          "key": "trainSpeed",
+          "label": "Train Speed",
+          "min": 0,
+          "max": 2.5,
+          "step": 0.05,
+          "default": 1.15
+        },
+        {
+          "type": "select",
+          "key": "stationMode",
+          "label": "Route Mode",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto Stops"
+            },
+            {
+              "value": "cruising",
+              "label": "Cruising"
+            },
+            {
+              "value": "boarding",
+              "label": "Boarding"
+            },
+            {
+              "value": "express",
+              "label": "Express"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "key": "lightingMood",
+          "label": "Mood",
+          "default": "wes-pastel",
+          "options": [
+            {
+              "value": "wes-pastel",
+              "label": "Wes Pastel"
+            },
+            {
+              "value": "midnight-noir",
+              "label": "Noir"
+            },
+            {
+              "value": "tokyo-amber",
+              "label": "Tokyo"
+            },
+            {
+              "value": "vintage-mint",
+              "label": "Mint"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "handleSway",
+          "label": "Strap Sway",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "showFeaturedHalo",
+          "label": "Follow Halo",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "life-subway-station",
+      "name": "Wes Anderson Escalator Atrium",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Symmetrical pastel-and-brass metro station cutaway with crisscrossing animated escalators, gliding commuters, lower express trains, brass station clock, and fluttering birds.",
+      "tags": [
+        "station",
+        "escalator",
+        "wes-anderson",
+        "architecture",
+        "symmetry",
+        "interactive"
+      ],
+      "energyRange": [
+        0.08,
+        0.95
+      ],
+      "bestFor": [
+        "transition from subway",
+        "upbeat swing",
+        "big band",
+        "story chapter 2"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.08,
+        "bloom": 0.45
+      },
+      "interactionHint": "Click anywhere to summon an express platform train & chime the station clock",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "escalatorCount",
+          "label": "Escalators",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "range",
+          "key": "crowdDensity",
+          "label": "Commuters",
+          "min": 6,
+          "max": 32,
+          "step": 1,
+          "default": 18
+        },
+        {
+          "type": "range",
+          "key": "trainFrequency",
+          "label": "Express Trains",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        },
+        {
+          "type": "select",
+          "key": "architecturePalette",
+          "label": "Station Style",
+          "default": "grand-budapest",
+          "options": [
+            {
+              "value": "grand-budapest",
+              "label": "Budapest"
+            },
+            {
+              "value": "paris-metro",
+              "label": "Paris"
+            },
+            {
+              "value": "tokyo-tile",
+              "label": "Tokyo"
+            },
+            {
+              "value": "bauhaus-brass",
+              "label": "Bauhaus"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "clockChime",
+          "label": "Beat Clock Pulse",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "escalatorSpeed",
+          "label": "Escalator Speed",
+          "min": 0.2,
+          "max": 2.2,
+          "step": 0.05,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "life-rainy-cafe",
+      "name": "Midnight Rainy Café",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Cozy corner jazz café framed through rain-streaked arched windows with swaying pendant lamps, steaming espresso plumes, a live corner jazz trio, and umbrellas drifting past outside.",
+      "tags": [
+        "cafe",
+        "rain",
+        "umbrellas",
+        "jazz-trio",
+        "cozy",
+        "slice-of-life"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "ballads",
+        "bossa nova",
+        "late night quartet",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.14,
+        "bloom": 0.55
+      },
+      "interactionHint": "Click to send a bright umbrella strolling past & puff warm espresso steam",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "rainIntensity",
+          "label": "Rain Intensity",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        },
+        {
+          "type": "range",
+          "key": "steamPlumes",
+          "label": "Espresso Steam",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "streetTraffic",
+          "label": "Street Life",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "select",
+          "key": "cafeTheme",
+          "label": "City Mood",
+          "default": "paris-rain",
+          "options": [
+            {
+              "value": "paris-rain",
+              "label": "Paris"
+            },
+            {
+              "value": "kyoto-kissaten",
+              "label": "Kyoto"
+            },
+            {
+              "value": "greenwich-village",
+              "label": "NYC"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "warmth",
+          "label": "Lamp Warmth",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.78
+        },
+        {
+          "type": "toggle",
+          "key": "showWindowReflections",
+          "label": "Rain Streaks",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "life-rooftop-jazz",
+      "name": "Rooftop Jazz Quintet",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Dusk mid-century skyline rooftop terrace strung with Edison fairy lights, an animated geometric jazz band pulsing to bass/horns, and circling rooftop pigeons.",
+      "tags": [
+        "rooftop",
+        "skyline",
+        "jazz-band",
+        "fairy-lights",
+        "pigeons",
+        "slice-of-life"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "quartet live vibe",
+        "encore",
+        "golden hour set",
+        "swing"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.14,
+        "bloom": 0.5
+      },
+      "interactionHint": "Click to release brass blooms & launch a swooping flock of pigeons",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "bandSize",
+          "label": "Band Members",
+          "min": 3,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "skylineGlow",
+          "label": "City Windows",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        },
+        {
+          "type": "toggle",
+          "key": "stringLights",
+          "label": "Edison Lights",
+          "default": true
+        },
+        {
+          "type": "select",
+          "key": "timeOfDay",
+          "label": "Sky",
+          "default": "velvet-dusk",
+          "options": [
+            {
+              "value": "golden-hour",
+              "label": "Golden"
+            },
+            {
+              "value": "velvet-dusk",
+              "label": "Dusk"
+            },
+            {
+              "value": "midnight-blue",
+              "label": "Midnight"
+            },
+            {
+              "value": "neon-rain",
+              "label": "Neon"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "pigeonFlock",
+          "label": "Pigeons",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "type": "range",
+          "key": "swingGroove",
+          "label": "Band Groove",
+          "min": 0.3,
+          "max": 1.8,
+          "step": 0.05,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "life-vinyl-shop",
+      "name": "Wes Anderson Vinyl Shop",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Cozy symmetrical record emporium with spinning wall turntables, flipping LP bins, swaying listening headphones, drifting sunbeams, browsing customers, and a tail-wagging shop cat.",
+      "tags": [
+        "vinyl",
+        "record-shop",
+        "cat",
+        "turntable",
+        "slice-of-life",
+        "cozy"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "intros",
+        "outros",
+        "soul jazz",
+        "record tribute"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.1,
+        "bloom": 0.4
+      },
+      "interactionHint": "Click to drop a golden LP onto the center turntable & wake the shop cat",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "turntableCount",
+          "label": "Turntables",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "range",
+          "key": "binFlipRate",
+          "label": "LP Flipping",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.7
+        },
+        {
+          "type": "toggle",
+          "key": "shopCat",
+          "label": "Shop Cat",
+          "default": true
+        },
+        {
+          "type": "select",
+          "key": "shopTheme",
+          "label": "Interior",
+          "default": "warm-cedar",
+          "options": [
+            {
+              "value": "warm-cedar",
+              "label": "Cedar"
+            },
+            {
+              "value": "pastel-mint",
+              "label": "Mint"
+            },
+            {
+              "value": "blue-note-vault",
+              "label": "Blue Note"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "sunbeams",
+          "label": "Sunbeams",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "range",
+          "key": "customerBrowsing",
+          "label": "Listeners",
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "default": 3
+        }
+      ]
+    },
+    {
+      "id": "life-koi-pond",
+      "name": "Zen Koi Sanctuary Pond",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Overhead Japanese sanctuary pond with articulated swimming Koi fish, fluttering fins, lotus lily pads, arched cedar footbridge, drifting sakura petals, and interactive feeding ripples.",
+      "tags": [
+        "koi",
+        "pond",
+        "japanese",
+        "zen",
+        "fish",
+        "slice-of-life",
+        "interactive"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "bossa nova",
+        "flute",
+        "ballads",
+        "koi-to-sushi opener"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.16,
+        "bloom": 0.45
+      },
+      "interactionHint": "Click anywhere in the pond to drop a glowing food ripple — nearby Koi swim right toward it!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "koiCount",
+          "label": "Koi Fish",
+          "min": 4,
+          "max": 20,
+          "step": 1,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "petalFall",
+          "label": "Sakura Petals",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "waterClarity",
+          "label": "Water Caustics",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "select",
+          "key": "gardenStyle",
+          "label": "Season",
+          "default": "kyoto-gold",
+          "options": [
+            {
+              "value": "kyoto-gold",
+              "label": "Kyoto"
+            },
+            {
+              "value": "sumi-ink",
+              "label": "Sumi Ink"
+            },
+            {
+              "value": "autumn-maple",
+              "label": "Autumn"
+            },
+            {
+              "value": "moonlit-jade",
+              "label": "Moonlit"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "bridgeArch",
+          "label": "Cedar Bridge",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "swimSpeed",
+          "label": "Swim Speed",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "life-bear-river",
+      "name": "Salmon Falls & Bears",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Charley Harper geometric alpine river waterfall where gleaming coral salmon leap upward on drum beats while articulated grizzly bears wait on boulders to snap them mid-air!",
+      "tags": [
+        "bears",
+        "salmon",
+        "waterfall",
+        "nature",
+        "charley-harper",
+        "slice-of-life",
+        "interactive"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "playful groove",
+        "walking bass",
+        "koi-to-sushi middle chapter"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0.1,
+        "bloom": 0.4
+      },
+      "interactionHint": "Click the river to launch a golden salmon arcing straight toward the nearest bear!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "bearCount",
+          "label": "Bears",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "key": "salmonSurge",
+          "label": "Salmon Leaps",
+          "min": 0.2,
+          "max": 2.2,
+          "step": 0.05,
+          "default": 1.15
+        },
+        {
+          "type": "range",
+          "key": "riverFlow",
+          "label": "Waterfall Flow",
+          "min": 0.3,
+          "max": 2.2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "seasonTheme",
+          "label": "Season",
+          "default": "alaskan-gold",
+          "options": [
+            {
+              "value": "alaskan-gold",
+              "label": "Alaskan"
+            },
+            {
+              "value": "emerald-mist",
+              "label": "Emerald"
+            },
+            {
+              "value": "sunset-canyon",
+              "label": "Sunset"
+            },
+            {
+              "value": "midnight-aurora",
+              "label": "Aurora"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "pineLayers",
+          "label": "Pine Layers",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "splashFoam",
+          "label": "Splash Foam",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        }
+      ]
+    },
+    {
+      "id": "life-sushi-conveyor",
+      "name": "Conveyor-Belt Sushi Bar",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Overhead Wes Anderson diorama of a lively Kaiten sushi restaurant: slatted wooden conveyor belt gliding colorful geometric sushi plates past bustling chefs and chopstick-reaching diners!",
+      "tags": [
+        "sushi",
+        "conveyor-belt",
+        "restaurant",
+        "tokyo",
+        "slice-of-life",
+        "interactive"
+      ],
+      "energyRange": [
+        0.08,
+        0.95
+      ],
+      "bestFor": [
+        "upbeat swing",
+        "fun grooves",
+        "koi-to-sushi finale",
+        "concert crowd pleaser"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.08,
+        "bloom": 0.45
+      },
+      "interactionHint": "Click the belt to have the head chef serve a sparkling Golden Salmon Toro plate!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "plateCount",
+          "label": "Sushi Plates",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "default": 20
+        },
+        {
+          "type": "range",
+          "key": "beltSpeed",
+          "label": "Belt Speed",
+          "min": 0.2,
+          "max": 2.4,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "dinerCount",
+          "label": "Diners",
+          "min": 4,
+          "max": 14,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "range",
+          "key": "chefHustle",
+          "label": "Chef Speed",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "barStyle",
+          "label": "Theme",
+          "default": "tokyo-wood",
+          "options": [
+            {
+              "value": "tokyo-wood",
+              "label": "Tokyo"
+            },
+            {
+              "value": "neon-izakaya",
+              "label": "Izakaya"
+            },
+            {
+              "value": "pastel-bento",
+              "label": "Bento"
+            },
+            {
+              "value": "midnight-omakase",
+              "label": "Omakase"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "showLanterns",
+          "label": "Paper Lanterns",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "life-ferris-pier",
+      "name": "Twilight Boardwalk Pier",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Symmetrical coastal boardwalk pier with an illuminated spinning Ferris wheel, swinging pastel gondolas, twinkling string bulbs, water reflections, and click-triggered twilight fireworks.",
+      "tags": [
+        "ferris-wheel",
+        "pier",
+        "boardwalk",
+        "twilight",
+        "reflection",
+        "slice-of-life"
+      ],
+      "energyRange": [
+        0.08,
+        0.95
+      ],
+      "bestFor": [
+        "encore",
+        "waltz",
+        "finale",
+        "romantic jazz"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "trail": 0.16,
+        "bloom": 0.6
+      },
+      "interactionHint": "Click the twilight sky to burst a firework reflected in the ocean below!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "gondolaCount",
+          "label": "Gondolas",
+          "min": 8,
+          "max": 24,
+          "step": 2,
+          "default": 16
+        },
+        {
+          "type": "range",
+          "key": "wheelSpeed",
+          "label": "Wheel Speed",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "range",
+          "key": "waterReflect",
+          "label": "Water Shimmer",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "pierTheme",
+          "label": "Twilight",
+          "default": "pastel-twilight",
+          "options": [
+            {
+              "value": "pastel-twilight",
+              "label": "Pastel"
+            },
+            {
+              "value": "vintage-carnival",
+              "label": "Carnival"
+            },
+            {
+              "value": "moonlit-indigo",
+              "label": "Indigo"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "fireworks",
+          "label": "Fireworks",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.7
+        },
+        {
+          "type": "toggle",
+          "key": "coasterCars",
+          "label": "Pier Lights",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "life-greenhouse-conservatory",
+      "name": "Victorian Conservatory",
+      "category": "slice-of-life",
+      "engine": "canvas2d",
+      "description": "Iron-and-glass Victorian domed conservatory filled with swaying geometric ferns, misting puffs, golden pollen, and fluttering butterflies drawn to blooming orchids.",
+      "tags": [
+        "greenhouse",
+        "botanical",
+        "butterflies",
+        "victorian",
+        "plants",
+        "slice-of-life"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "chamber jazz",
+        "flute",
+        "ballads",
+        "serene outro"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.14,
+        "bloom": 0.5
+      },
+      "interactionHint": "Click anywhere to bloom a glowing orchid that attracts nearby butterflies!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "butterflyCount",
+          "label": "Butterflies",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "foliageDensity",
+          "label": "Foliage",
+          "min": 0.3,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "mistCycle",
+          "label": "Mist Sprayers",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.7
+        },
+        {
+          "type": "select",
+          "key": "glassStyle",
+          "label": "Glass Mood",
+          "default": "emerald-victorian",
+          "options": [
+            {
+              "value": "emerald-victorian",
+              "label": "Emerald"
+            },
+            {
+              "value": "botanical-pastel",
+              "label": "Pastel"
+            },
+            {
+              "value": "moon-orchid",
+              "label": "Moonlit"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "rainOnGlass",
+          "label": "Sunlit Rays",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "pollenGlow",
+          "label": "Pollen Dust",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.85
+        }
+      ]
+    },
+    {
+      "id": "escher-impossible-waterfall",
+      "name": "Perpetual Escher Waterfall",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Living isometric M.C. Escher Waterfall diorama with twin polyhedron towers, arched aqueducts, woodcut hatching, spinning waterwheel + coupled brass gears, falling foam particles, and lanterns.",
+      "tags": [
+        "escher",
+        "waterfall",
+        "waterwheel",
+        "interactive",
+        "diorama",
+        "architecture"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "concert centerpiece",
+        "quartet head",
+        "flowing ballads",
+        "showcase"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0.08,
+        "bloom": 0.55,
+        "scale": 1
+      },
+      "interactionHint": "Click to surge a flood wave through the wheel · Move pointer to shift light & mist",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "flowRate",
+          "label": "Water Flow",
+          "min": 0.2,
+          "max": 2.5,
+          "step": 0.05,
+          "default": 1.15
+        },
+        {
+          "type": "range",
+          "key": "wheelCoupling",
+          "label": "Wheel Speed",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "mistDensity",
+          "label": "Spray Mist",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "select",
+          "key": "architectureStyle",
+          "label": "Finish",
+          "default": "nocturne-gold",
+          "options": [
+            {
+              "value": "lithograph",
+              "label": "Lithograph"
+            },
+            {
+              "value": "nocturne-gold",
+              "label": "Nocturne"
+            },
+            {
+              "value": "blueprint",
+              "label": "Blueprint"
+            },
+            {
+              "value": "bioluminescent",
+              "label": "Biolum"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "key": "towerFinials",
+          "label": "Finials",
+          "default": "polyhedra",
+          "options": [
+            {
+              "value": "polyhedra",
+              "label": "Polyhedra"
+            },
+            {
+              "value": "lanterns",
+              "label": "Lanterns"
+            },
+            {
+              "value": "spires",
+              "label": "Spires"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "showCrosshatch",
+          "label": "Woodcut Cross-Hatch",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "escher-impossible-stairs",
+      "name": "Ascending Monastery Stairs",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Escher Ascending & Descending courtyard monastery with 20 vaulted Penrose steps, articulated robed walkers carrying lanterns, opposing marchers, and courtyard monuments.",
+      "tags": [
+        "escher",
+        "penrose",
+        "stairs",
+        "walkers",
+        "monastery",
+        "interactive"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "thelonious monk style",
+        "quirky head",
+        "piano trio",
+        "processions"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0.14,
+        "bloom": 0.45
+      },
+      "interactionHint": "Click to spawn a lantern-bearing walker & ripple · Move pointer to aim spotlight",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "walkerCount",
+          "label": "Walkers",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "toggle",
+          "key": "counterMarch",
+          "label": "Opposing March",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "stepHeight",
+          "label": "Step Rise",
+          "min": 0.06,
+          "max": 0.32,
+          "step": 0.01,
+          "default": 0.14
+        },
+        {
+          "type": "select",
+          "key": "courtyardArt",
+          "label": "Courtyard",
+          "default": "fountain",
+          "options": [
+            {
+              "value": "fountain",
+              "label": "Fountain"
+            },
+            {
+              "value": "obelisk",
+              "label": "Obelisk"
+            },
+            {
+              "value": "compass",
+              "label": "Compass"
+            },
+            {
+              "value": "none",
+              "label": "Open"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "archDetail",
+          "label": "Arch Bays",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "range",
+          "key": "strideBounce",
+          "label": "Stride Bounce",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        }
+      ]
+    },
+    {
+      "id": "escher-isometric-cubes",
+      "name": "Kinetic Tumbling Blocks",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Necker illusion city of piston-extruding cubes flipping optically between convex stacks and concave vaults with gliding transit light orbs.",
+      "tags": [
+        "escher",
+        "necker",
+        "cubes",
+        "optical-illusion",
+        "interactive",
+        "city"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "walking bass",
+        "groove",
+        "minimal jazz",
+        "rhythmic head"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0.08,
+        "bloom": 0.35
+      },
+      "interactionHint": "Click to trigger an optical-flip shockwave · Move pointer to elevate towers",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "illusionMode",
+          "label": "Mode",
+          "default": "breathing",
+          "options": [
+            {
+              "value": "breathing",
+              "label": "Breathing"
+            },
+            {
+              "value": "flip-on-beat",
+              "label": "Beat Flip"
+            },
+            {
+              "value": "wave-cascade",
+              "label": "Cascade"
+            },
+            {
+              "value": "stairwell",
+              "label": "Stairwell"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "extrusionDepth",
+          "label": "Extrusion",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "cubeSize",
+          "label": "Cube Size",
+          "min": 32,
+          "max": 88,
+          "step": 2,
+          "default": 56
+        },
+        {
+          "type": "range",
+          "key": "orbTraffic",
+          "label": "Light Orbs",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "toggle",
+          "key": "woodcutLines",
+          "label": "Woodcut Hatch",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "flipBias",
+          "label": "Convex/Concave",
+          "min": -1,
+          "max": 1,
+          "step": 0.05,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "escher-impossible-tribar",
+      "name": "Kinetic Tribar Orrery",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Nested impossible Penrose triangles with beveled brass, woodcut ink, or neon-glass beams and glowing spheres rolling perpetually around the paradox.",
+      "tags": [
+        "escher",
+        "tribar",
+        "impossible",
+        "marbles",
+        "kinetic",
+        "interactive"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "intros",
+        "quartet head",
+        "noir jazz",
+        "clean stage"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.2,
+        "bloom": 0.55
+      },
+      "interactionHint": "Click to reverse sphere direction & burst sparks · Move pointer to shift light",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "nestCount",
+          "label": "Nested Rings",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "runnerBalls",
+          "label": "Rolling Spheres",
+          "min": 0,
+          "max": 18,
+          "step": 1,
+          "default": 9
+        },
+        {
+          "type": "range",
+          "key": "beamThickness",
+          "label": "Beam Width",
+          "min": 0.14,
+          "max": 0.34,
+          "step": 0.01,
+          "default": 0.24
+        },
+        {
+          "type": "select",
+          "key": "shadingStyle",
+          "label": "Material",
+          "default": "metallic-brass",
+          "options": [
+            {
+              "value": "metallic-brass",
+              "label": "Brass"
+            },
+            {
+              "value": "woodcut-ink",
+              "label": "Woodcut"
+            },
+            {
+              "value": "neon-glass",
+              "label": "Neon Glass"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "orbitTilt",
+          "label": "Breathing Tilt",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.45
+        }
+      ]
+    },
+    {
+      "id": "escher-penrose-tiling",
+      "name": "Penrose Golden Mosaic",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Interactive aperiodic Penrose P3 rhombus tiling with selectable subdivision depth, golden Ammann bar overlays, stained-glass or woodcut finishes, and harmonic click ripples.",
+      "tags": [
+        "penrose",
+        "aperiodic",
+        "tiling",
+        "golden-ratio",
+        "interactive",
+        "escher"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "intellectual jazz",
+        "ballads",
+        "modern classical-jazz"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0.12,
+        "bloom": 0.35
+      },
+      "interactionHint": "Click to emit a golden harmonic wave · Move pointer to illuminate tiles",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "subdivisions",
+          "label": "Subdivisions",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "toggle",
+          "key": "ammannBars",
+          "label": "Ammann Bars",
+          "default": false
+        },
+        {
+          "type": "select",
+          "key": "tileMode",
+          "label": "Finish",
+          "default": "stained-glass",
+          "options": [
+            {
+              "value": "stained-glass",
+              "label": "Stained"
+            },
+            {
+              "value": "embossed-woodcut",
+              "label": "Woodcut"
+            },
+            {
+              "value": "wireframe-gold",
+              "label": "Wireframe"
+            },
+            {
+              "value": "ripple-mosaic",
+              "label": "Ripple"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "waveFrequency",
+          "label": "Wave Freq",
+          "min": 1,
+          "max": 16,
+          "step": 0.5,
+          "default": 8.5
+        },
+        {
+          "type": "range",
+          "key": "bevelDepth",
+          "label": "Bevel Glow",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5
+        }
+      ]
+    },
+    {
+      "id": "escher-poincare-disk",
+      "name": "Poincaré Circle Limit",
+      "category": "escher",
+      "engine": "webgl2",
+      "description": "Escher Circle-Limit hyperbolic plane tiling with selectable {p, q} curvature orders, 4 carved motifs, autonomous Möbius flight, and interactive pointer lens panning.",
+      "tags": [
+        "escher",
+        "poincare",
+        "hyperbolic",
+        "circle-limit",
+        "interactive",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "psychedelic jazz",
+        "sax solo",
+        "heady fusion",
+        "hypnotic grooves"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "bloom": 0.45
+      },
+      "interactionHint": "Move pointer to steer hyperbolic pan lens · Click to pulse geodesics",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "pOrder",
+          "label": "Polygon P",
+          "min": 5,
+          "max": 8,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "qOrder",
+          "label": "Vertex Q",
+          "min": 3,
+          "max": 5,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "select",
+          "key": "motifStyle",
+          "label": "Tile Motif",
+          "default": "woodcut-fins",
+          "options": [
+            {
+              "value": "woodcut-fins",
+              "label": "Engraved"
+            },
+            {
+              "value": "geodesic-web",
+              "label": "Geodesic"
+            },
+            {
+              "value": "stained-arcs",
+              "label": "Arcs"
+            },
+            {
+              "value": "checker-limit",
+              "label": "Checker"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "panOrbit",
+          "label": "Orbit Pan",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.7
+        },
+        {
+          "type": "range",
+          "key": "rimGlow",
+          "label": "Rim Glow",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        },
+        {
+          "type": "toggle",
+          "key": "mouseLens",
+          "label": "Pointer Lens",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "escher-morphing-hex",
+      "name": "Sky & Water Metamorphosis",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Escher Metamorphosis tessellation transforming interlocking hexagons seamlessly across the frame into animated flapping birds and swimming fish.",
+      "tags": [
+        "escher",
+        "metamorphosis",
+        "birds",
+        "fish",
+        "tessellation",
+        "interactive"
+      ],
+      "energyRange": [
+        0.08,
+        0.85
+      ],
+      "bestFor": [
+        "groove",
+        "rhodes solo",
+        "bossa nova",
+        "dreamy jazz"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.12,
+        "bloom": 0.3
+      },
+      "interactionHint": "Move pointer to steer the metamorphosis focal zone · Click to invert sky/water",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "morphAxis",
+          "label": "Morph Axis",
+          "default": "horizontal",
+          "options": [
+            {
+              "value": "horizontal",
+              "label": "Left/Right"
+            },
+            {
+              "value": "vertical",
+              "label": "Sky/Water"
+            },
+            {
+              "value": "radial",
+              "label": "Radial"
+            },
+            {
+              "value": "audio-driven",
+              "label": "Audio"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "creatureAmplitude",
+          "label": "Wing/Tail Motion",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.95
+        },
+        {
+          "type": "range",
+          "key": "tileScale",
+          "label": "Tile Size",
+          "min": 36,
+          "max": 84,
+          "step": 2,
+          "default": 56
+        },
+        {
+          "type": "toggle",
+          "key": "showContours",
+          "label": "Ink Contours",
+          "default": true
+        },
+        {
+          "type": "range",
+          "key": "contrastSplit",
+          "label": "Polarity Contrast",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.75
+        }
+      ]
+    },
+    {
+      "id": "escher-truchet-maze",
+      "name": "Truchet Marble-Run",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Interactive curved Truchet pipe labyrinth with live marbles racing smoothly through the connected bends. Click any tile to rotate it 90° and reroute the marbles!",
+      "tags": [
+        "truchet",
+        "pipes",
+        "marbles",
+        "kinetic",
+        "interactive",
+        "maze"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "bebop",
+        "walking bass",
+        "drum groove",
+        "interactive showcase"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.16,
+        "bloom": 0.5
+      },
+      "interactionHint": "Click any tile to rotate it 90° & reroute the live racing marbles!",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "marbleCount",
+          "label": "Marbles",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 28
+        },
+        {
+          "type": "range",
+          "key": "pipeWidth",
+          "label": "Pipe Width",
+          "min": 0.12,
+          "max": 0.42,
+          "step": 0.01,
+          "default": 0.24
+        },
+        {
+          "type": "range",
+          "key": "flipWaveRate",
+          "label": "Flip Wave",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.35
+        },
+        {
+          "type": "toggle",
+          "key": "multiScale",
+          "label": "Brass Junctions",
+          "default": true
+        },
+        {
+          "type": "select",
+          "key": "tileStyle",
+          "label": "Pipe Style",
+          "default": "brass-pipes",
+          "options": [
+            {
+              "value": "brass-pipes",
+              "label": "Brass Pipes"
+            },
+            {
+              "value": "neon-traces",
+              "label": "Neon Traces"
+            },
+            {
+              "value": "woven-ribbon",
+              "label": "Woven"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escher-op-art-vortex",
+      "name": "Vasarely Op-Art Engine",
+      "category": "escher",
+      "engine": "webgl2",
+      "description": "Four distinct kinetic Op-Art illusions (Checker Vortex, Riley Waves, Vasarely Sphere, Moiré Grid) with chromatic dispersion and interactive glass-lens pointer bulge.",
+      "tags": [
+        "op-art",
+        "vasarely",
+        "riley",
+        "moire",
+        "optical-illusion",
+        "interactive",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "fast swing",
+        "drum solo",
+        "energetic fusion",
+        "brass tutti"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "bloom": 0.3
+      },
+      "interactionHint": "Move pointer across canvas to push a convex optical bulge lens through the pattern",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "illusionType",
+          "label": "Illusion",
+          "default": "vasarely-sphere",
+          "options": [
+            {
+              "value": "vortex-checker",
+              "label": "Vortex"
+            },
+            {
+              "value": "riley-waves",
+              "label": "Riley"
+            },
+            {
+              "value": "vasarely-sphere",
+              "label": "Sphere"
+            },
+            {
+              "value": "moire-grid",
+              "label": "Moiré"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "gridDensity",
+          "label": "Grid Density",
+          "min": 4,
+          "max": 24,
+          "step": 0.5,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "warpStrength",
+          "label": "Warp Depth",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 1.05
+        },
+        {
+          "type": "range",
+          "key": "chromaticEdge",
+          "label": "Prism Split",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.35
+        },
+        {
+          "type": "range",
+          "key": "twistAmount",
+          "label": "Spiral Twist",
+          "min": -2,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.6
+        },
+        {
+          "type": "toggle",
+          "key": "mouseBulge",
+          "label": "Pointer Bulge",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "escher-droste-spiral",
+      "name": "Droste Print Gallery",
+      "category": "escher",
+      "engine": "webgl2",
+      "description": "Complex-logarithm Droste self-recursion spiral with 4 architectural themes (gallery windows, clockwork gears, archway corridor, spiral tiles) and interactive focal offset.",
+      "tags": [
+        "droste",
+        "escher",
+        "print-gallery",
+        "infinite",
+        "spiral",
+        "interactive",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "trippy solos",
+        "psych-jazz",
+        "fusion",
+        "big builds"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "bloom": 0.5
+      },
+      "interactionHint": "Move pointer to bend the recursive spiral center · Click to pulse frames",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "frameTheme",
+          "label": "Theme",
+          "default": "gallery-windows",
+          "options": [
+            {
+              "value": "gallery-windows",
+              "label": "Gallery"
+            },
+            {
+              "value": "clockwork-gears",
+              "label": "Clockwork"
+            },
+            {
+              "value": "archway-corridor",
+              "label": "Archways"
+            },
+            {
+              "value": "spiral-tiles",
+              "label": "Tiles"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "spiralArms",
+          "label": "Spiral Arms",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "key": "zoomSpeed",
+          "label": "Zoom Speed",
+          "min": -2,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "frameDepth",
+          "label": "Frame Shadow",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.7
+        },
+        {
+          "type": "range",
+          "key": "twistRatio",
+          "label": "Twist Ratio",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "escher-cairo-pentagons",
+      "name": "Alhambra Cairo Courtyard",
+      "category": "escher",
+      "engine": "canvas2d",
+      "description": "Interlocking Cairo pentagonal courtyard mosaic with golden vertex star inlays, shifting diagonal sunlight relief, and click-spawned courtyard ripple waves.",
+      "tags": [
+        "cairo",
+        "pentagon",
+        "alhambra",
+        "tessellation",
+        "interactive",
+        "escher"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "bossa nova",
+        "latin jazz",
+        "warm groove",
+        "acoustic guitar"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.12,
+        "bloom": 0.3
+      },
+      "interactionHint": "Click anywhere to send golden acoustic ripples · Move pointer to shift sunlight angle",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "tileSize",
+          "label": "Tile Size",
+          "min": 36,
+          "max": 88,
+          "step": 2,
+          "default": 56
+        },
+        {
+          "type": "toggle",
+          "key": "inlayStars",
+          "label": "Gold Star Inlays",
+          "default": true
+        },
+        {
+          "type": "select",
+          "key": "waveMode",
+          "label": "Relief Wave",
+          "default": "fountain-ripples",
+          "options": [
+            {
+              "value": "fountain-ripples",
+              "label": "Ripples"
+            },
+            {
+              "value": "diagonal-sun",
+              "label": "Sun Sweep"
+            },
+            {
+              "value": "breathing-relief",
+              "label": "Breathing"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "groutWidth",
+          "label": "Grout Width",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.25,
+          "default": 1.8
+        },
+        {
+          "type": "range",
+          "key": "reliefHeight",
+          "label": "Relief Depth",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        }
+      ]
+    },
+    {
+      "id": "osc-crt-trace",
+      "name": "CRT Phosphor Oscilloscope",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Classic glowing laboratory CRT oscilloscope with calibrated graticule grid, harmonic twin traces, and phosphor bloom.",
+      "tags": [
+        "oscilloscope",
+        "crt",
+        "minimal",
+        "waveform",
+        "analog"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "intros",
+        "upright bass",
+        "muted trumpet",
+        "ballads"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.45,
+        "bloom": 0.7
+      }
+    },
+    {
+      "id": "osc-lissajous-xy",
+      "name": "XY Lissajous Harmonograph",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Hypnotic phase-shifted Lissajous harmonograph curves driven by audio harmonics and phosphor persistence trails.",
+      "tags": [
+        "lissajous",
+        "harmonograph",
+        "vector",
+        "oscilloscope"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "piano solos",
+        "intros",
+        "outros",
+        "chamber jazz"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.72,
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "osc-circular-polar",
+      "name": "Polar Radial Oscilloscope",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Concentric circular waveforms and spectral needles radiating cleanly from a breathing center aperture.",
+      "tags": [
+        "polar",
+        "radial",
+        "waveform",
+        "spectrum"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "groove",
+        "quartet head",
+        "swing",
+        "brass hits"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.35,
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "osc-harmonic-fourier",
+      "name": "Fourier Epicycle Machine",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Rotating harmonic phasor epicycles summed tip-to-tail to draw a live scrolling musical wave across the stage.",
+      "tags": [
+        "fourier",
+        "epicycles",
+        "math",
+        "educational",
+        "minimal"
+      ],
+      "energyRange": [
+        0.05,
+        0.7
+      ],
+      "bestFor": [
+        "intros",
+        "bass solo",
+        "contemplative jazz",
+        "modern jazz"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0.3,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "osc-spirograph-rose",
+      "name": "Rhodonea Spirograph Rose",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Mathematical polar rose curves weaving delicate guilloché petals that bloom outward with mid and treble energy.",
+      "tags": [
+        "spirograph",
+        "rose",
+        "guilloche",
+        "geometric"
+      ],
+      "energyRange": [
+        0.1,
+        0.85
+      ],
+      "bestFor": [
+        "waltz",
+        "bossa nova",
+        "flute",
+        "rhodes"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "trail": 0.6,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "osc-ribbon-tape",
+      "name": "Perspective Waveform Ribbons",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Layered 3D perspective ribbons scrolling back into the darkness, each capturing a moment of the live audio waveform.",
+      "tags": [
+        "ribbons",
+        "perspective",
+        "waveform",
+        "depth"
+      ],
+      "energyRange": [
+        0.15,
+        0.9
+      ],
+      "bestFor": [
+        "piano trio",
+        "flowing solos",
+        "fusion"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "trail": 0.25,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "osc-spectrum-waterfall",
+      "name": "Pulsar Spectrogram Ridges",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Iconic monochrome-inspired stacked spectrogram mountain ridges scrolling over time like radio pulsar emissions.",
+      "tags": [
+        "spectrogram",
+        "ridges",
+        "joy-division",
+        "minimal",
+        "iconic"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "post-bop",
+        "ambient jazz",
+        "bass intro",
+        "drummer solo"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0.1,
+        "bloom": 0.35
+      }
+    },
+    {
+      "id": "osc-vector-beam",
+      "name": "Harmonic Vector Radar Scope",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Aviation-inspired circular vector scope with sweeping phosphor arm and audio-reactive harmonic blips.",
+      "tags": [
+        "radar",
+        "vector",
+        "sweep",
+        "phosphor",
+        "retro"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "spy jazz",
+        "noir",
+        "upright bass",
+        "brush drums"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.65,
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "osc-standing-chladni",
+      "name": "Chladni Acoustic Plate",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Standing-wave Chladni nodal contours formed by resonant frequency modes shimmering like brass dust.",
+      "tags": [
+        "chladni",
+        "acoustics",
+        "standing-wave",
+        "nodal",
+        "physics"
+      ],
+      "energyRange": [
+        0.1,
+        0.85
+      ],
+      "bestFor": [
+        "trumpet solo",
+        "vibraphone",
+        "modal jazz",
+        "overtones"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.45,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "osc-string-harmonics",
+      "name": "Plucked Acoustic Strings",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Vertical harp and upright bass strings vibrating with standing-wave harmonics proportional to each frequency band.",
+      "tags": [
+        "strings",
+        "bass",
+        "harp",
+        "acoustic",
+        "minimal"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "upright bass solo",
+        "guitar trio",
+        "ballads",
+        "acoustic jazz"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.4,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "osc-phase-attractor",
+      "name": "Takens Phase Portrait",
+      "category": "oscilloscope",
+      "engine": "canvas2d",
+      "description": "Time-delay embedded audio phase-space trajectory revealing the hidden geometric signature of each chord and timbre.",
+      "tags": [
+        "phase-space",
+        "takens",
+        "attractor",
+        "oscilloscope",
+        "experimental"
+      ],
+      "energyRange": [
+        0.08,
+        0.85
+      ],
+      "bestFor": [
+        "experimental jazz",
+        "saxophone",
+        "synth solos",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "trail": 0.68,
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "geo-nested-polygons",
+      "name": "Nested Euclidean Polygons",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Counter-rotating concentric Euclidean polygons breathing and morphing smoothly with bass and chord energy.",
+      "tags": [
+        "euclidean",
+        "polygons",
+        "minimal",
+        "geometric",
+        "clean"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "intros",
+        "head melody",
+        "cool jazz",
+        "modern quartet"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.35,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "geo-flower-of-life",
+      "name": "Sacred Flower of Life",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Interlocking hexagonal lattice of overlapping harmonic circles evoking timeless sacred Euclidean geometry.",
+      "tags": [
+        "sacred",
+        "flower-of-life",
+        "circles",
+        "euclidean",
+        "zen"
+      ],
+      "energyRange": [
+        0.05,
+        0.7
+      ],
+      "bestFor": [
+        "spiritual jazz",
+        "ballads",
+        "meditative intros",
+        "flute"
+      ],
+      "defaultParams": {
+        "palette": "champagne-noir",
+        "trail": 0.3,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "geo-metatron-cube",
+      "name": "Metatron's Cube & Solids",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Projected 3D Platonic wireframe solids rotating smoothly inside Metatron's 13-node sacred connecting graph.",
+      "tags": [
+        "metatron",
+        "platonic",
+        "3d-wireframe",
+        "sacred",
+        "euclidean"
+      ],
+      "energyRange": [
+        0.1,
+        0.85
+      ],
+      "bestFor": [
+        "modal jazz",
+        "trumpet",
+        "cerebral solos",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.3,
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "geo-golden-spiral",
+      "name": "Fibonacci Phyllotaxis",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Golden-angle sunflower phyllotaxis seeds spiraling outward with spectral ripple waves.",
+      "tags": [
+        "fibonacci",
+        "golden-ratio",
+        "spiral",
+        "phyllotaxis",
+        "organic-math"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "piano solos",
+        "acoustic sets",
+        "building tension"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0.25,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "geo-voronoi-stained",
+      "name": "Voronoi Stained Glass",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Luminous architectural Voronoi cell mosaic orbiting gently like sunlit cathedral stained glass.",
+      "tags": [
+        "voronoi",
+        "stained-glass",
+        "mosaic",
+        "cathedral"
+      ],
+      "energyRange": [
+        0.1,
+        0.8
+      ],
+      "bestFor": [
+        "organ trio",
+        "gospel jazz",
+        "slow builds",
+        "ballads"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.15,
+        "bloom": 0.3
+      }
+    },
+    {
+      "id": "geo-delaunay-constellation",
+      "name": "Triangulated Constellation",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Floating starfield nodes woven into shimmering proximity triangles that pulse along musical transients.",
+      "tags": [
+        "constellation",
+        "network",
+        "triangles",
+        "minimal",
+        "stars"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "nocturnal jazz",
+        "intros",
+        "ambient piano",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "midnight-jazz",
+        "trail": 0.25,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "geo-mandala-kaleidoscope",
+      "name": "N-Fold Vector Mandala",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Intricate radially mirrored geometric mandala with petal arcs, diamond spokes, and blooming concentric rings.",
+      "tags": [
+        "mandala",
+        "kaleidoscope",
+        "symmetry",
+        "radial"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "world jazz",
+        "ethio-jazz",
+        "vibraphone",
+        "climaxes"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "trail": 0.35,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "geo-concentric-arcs",
+      "name": "Bauhaus Concentric Arcs",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Swiss minimalist broken arcs spinning in crisp tempo-locked bands inspired by vintage Blue Note vinyl sleeves.",
+      "tags": [
+        "bauhaus",
+        "swiss",
+        "minimal",
+        "arcs",
+        "clean"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "cool jazz",
+        "swing",
+        "drum intro",
+        "clean stage"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.2,
+        "bloom": 0.25
+      }
+    },
+    {
+      "id": "geo-sri-yantra",
+      "name": "Harmonic Interlocking Triangles",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Counter-rotating upward and downward harmonic triangles forming a luminous Sri Yantra acoustic emblem.",
+      "tags": [
+        "triangles",
+        "yantra",
+        "sacred",
+        "minimal",
+        "symmetry"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "spiritual jazz",
+        "modal",
+        "brass fanfare",
+        "intros"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "trail": 0.32,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "geo-euclidean-rhythm",
+      "name": "Euclidean Rhythm Necklaces",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Concentric Bjorklund polyrhythm rings (3/8, 5/12, 7/16) with orbiting beat cursors and glowing chord polygons.",
+      "tags": [
+        "polyrhythm",
+        "euclidean",
+        "jazz-time",
+        "drums",
+        "rhythm"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "drum solo",
+        "odd meter",
+        "afro-cuban jazz",
+        "big band"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "trail": 0.25,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "geo-apollonian-circles",
+      "name": "Apollonian Circle Packing",
+      "category": "euclidean",
+      "engine": "canvas2d",
+      "description": "Recursive tangent circle packing filling a gilded lens with hypnotic nested geometric spheres.",
+      "tags": [
+        "apollonian",
+        "circles",
+        "packing",
+        "fractal-geometry",
+        "euclidean"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "piano ballad",
+        "minimalist jazz",
+        "chamber quartet"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0.25,
+        "bloom": 0.35
+      }
+    },
+    {
+      "id": "jazz-blue-note-blocks",
+      "name": "Blue Note Constructivist",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Reid Miles inspired mid-century Blue Note album cover geometry — bold Swiss color blocks sliding crisply to the groove.",
+      "tags": [
+        "blue-note",
+        "mid-century",
+        "jazz",
+        "minimal",
+        "poster"
+      ],
+      "energyRange": [
+        0.1,
+        0.85
+      ],
+      "bestFor": [
+        "hard bop",
+        "swing head",
+        "trumpet intro",
+        "album tribute"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.15,
+        "bloom": 0.15
+      }
+    },
+    {
+      "id": "jazz-vinyl-grooves",
+      "name": "Spinning Vinyl LP",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Rotating vinyl record with specular sheen, pulsing frequency micro-grooves, glowing center label, and tonearm.",
+      "tags": [
+        "vinyl",
+        "record",
+        "retro",
+        "jazz",
+        "analog"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "outros",
+        "intros",
+        "lounge jazz",
+        "nostalgic ballads"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.2,
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "jazz-piano-cascade",
+      "name": "Harmonic Piano Cascade",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Illuminated keyboard keys at the base launching glowing harmonic chord ribbons upward into the night sky.",
+      "tags": [
+        "piano",
+        "keyboard",
+        "waterfall",
+        "jazz",
+        "notes"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "piano solo",
+        "rhodes comping",
+        "ballads",
+        "cocktail jazz"
+      ],
+      "defaultParams": {
+        "palette": "midnight-jazz",
+        "trail": 0.45,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "jazz-brass-bell",
+      "name": "Brass Bell Soundwave Blooms",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Expanding golden acoustic horn-bell waves bursting softly outward with every trumpet, sax, and snare hit.",
+      "tags": [
+        "brass",
+        "trumpet",
+        "saxophone",
+        "rings",
+        "bloom"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "trumpet solo",
+        "sax solo",
+        "big band hits",
+        "fanfares"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.4,
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "jazz-neon-marquee",
+      "name": "Midnight Neon Marquee",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Flickering late-night jazz club geometric neon frames, chevron arrows, and buzzing tube arcs.",
+      "tags": [
+        "neon",
+        "club",
+        "marquee",
+        "retro",
+        "nightlife"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "late-night swing",
+        "noir jazz",
+        "club opener",
+        "encore"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "trail": 0.3,
+        "bloom": 0.85
+      }
+    },
+    {
+      "id": "jazz-smoky-spotlights",
+      "name": "Smoky Stage Spotlights",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Slow sweeping volumetric jazz-club stage spotlights cutting through warm drifting dust motes and soft haze.",
+      "tags": [
+        "spotlights",
+        "stage",
+        "atmospheric",
+        "haze",
+        "concert"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "intros",
+        "vocal ballads",
+        "quiet solos",
+        "live concert backdrop"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.3,
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "jazz-kandinsky-improv",
+      "name": "Kandinsky Improvisation",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Wassily Kandinsky inspired abstract composition of floating orbs, expressive ink lines, arcs, and geometric accents.",
+      "tags": [
+        "kandinsky",
+        "abstract",
+        "art",
+        "improvisation",
+        "painterly"
+      ],
+      "energyRange": [
+        0.1,
+        0.85
+      ],
+      "bestFor": [
+        "free jazz",
+        "avant-garde",
+        "piano improvisation",
+        "sax cadenza"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.22,
+        "bloom": 0.25
+      }
+    },
+    {
+      "id": "jazz-mondrian-boogie",
+      "name": "Broadway Boogie-Woogie",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Piet Mondrian's jazz-inspired Manhattan street grid with pulsing syncopated traffic nodes racing down avenues.",
+      "tags": [
+        "mondrian",
+        "boogie-woogie",
+        "grid",
+        "minimal",
+        "modern-art"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "boogie-woogie",
+        "stride piano",
+        "uptempo swing",
+        "nyc jazz"
+      ],
+      "defaultParams": {
+        "palette": "pastel-bauhaus",
+        "trail": 0.15,
+        "bloom": 0.2
+      }
+    },
+    {
+      "id": "jazz-art-deco-sunburst",
+      "name": "Art Deco Sunburst",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Roaring 20s gilded Gatsby sunburst rays and stepped chevron arches radiating with big-band energy.",
+      "tags": [
+        "art-deco",
+        "gatsby",
+        "sunburst",
+        "gold",
+        "big-band"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "big band opener",
+        "swing finale",
+        "brass fanfare",
+        "concert title"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.2,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "jazz-vu-console",
+      "name": "Analog Studio VU Console",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Warm backlit dual analog VU meters with ballistic needles reacting accurately to bass and treble channels.",
+      "tags": [
+        "vu-meter",
+        "analog",
+        "studio",
+        "recording",
+        "retro"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "recording studio vibe",
+        "quartet groove",
+        "drum solo",
+        "bass"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.15,
+        "bloom": 0.35
+      }
+    },
+    {
+      "id": "jazz-staff-constellation",
+      "name": "Musical Staff Constellation",
+      "category": "jazz",
+      "engine": "canvas2d",
+      "description": "Five gently undulating golden staff lines carrying glowing harmonic note orbs drifting across the projection.",
+      "tags": [
+        "staff",
+        "sheet-music",
+        "notes",
+        "minimal",
+        "elegant"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "ballads",
+        "chamber jazz",
+        "intro",
+        "outro"
+      ],
+      "defaultParams": {
+        "palette": "champagne-noir",
+        "trail": 0.35,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "phys-boids-flock",
+      "name": "Reynolds Boids Flock",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Emergent flocking swarm obeying separation, alignment, and cohesion rules around an orbiting harmonic attractor.",
+      "tags": [
+        "boids",
+        "swarm",
+        "physics",
+        "emergence",
+        "flocking"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "piano solos",
+        "flowing swing",
+        "bebop lines",
+        "ensemble interplay"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "trail": 0.55,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "phys-nbody-gravity",
+      "name": "N-Body Orbital Gravity",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Mutual Newtonian gravity simulation with celestial bodies carving luminous elliptical orbits and trails.",
+      "tags": [
+        "gravity",
+        "orbits",
+        "n-body",
+        "astronomy",
+        "physics"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "space jazz",
+        "ballads",
+        "modal solos",
+        "intro"
+      ],
+      "defaultParams": {
+        "palette": "midnight-jazz",
+        "trail": 0.78,
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "phys-double-pendulum",
+      "name": "Chaotic Double Pendulums",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Ensemble of sensitivity-diverging Lagrangian double pendulums painting delicate chaotic ribbon trails.",
+      "tags": [
+        "pendulum",
+        "chaos",
+        "lagrangian",
+        "physics",
+        "trails"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "piano cadenza",
+        "polyrhythm",
+        "free jazz",
+        "drum solo"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "trail": 0.82,
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "phys-cloth-mesh",
+      "name": "Acoustic Silk Cloth",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Suspended spring-mass silk fabric curtain undulating gracefully across acoustic wind gusts.",
+      "tags": [
+        "cloth",
+        "mesh",
+        "silk",
+        "waves",
+        "physics"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "ballads",
+        "strings",
+        "flute",
+        "ambient jazz"
+      ],
+      "defaultParams": {
+        "palette": "deep-ocean",
+        "trail": 0.25,
+        "bloom": 0.35
+      }
+    },
+    {
+      "id": "phys-magnetic-field",
+      "name": "Dipole Magnetic Field",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Oriented magnetic iron-filing needles aligning dynamically around orbiting north and south acoustic dipoles.",
+      "tags": [
+        "magnetic",
+        "field",
+        "vector-field",
+        "physics",
+        "iron-filings"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "upright bass",
+        "vibraphone",
+        "minimal jazz",
+        "groove"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "trail": 0.25,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "phys-fluid-curl",
+      "name": "Curl-Noise Fluid Flow",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Hundreds of silky luminous tracers gliding through a divergence-free curl-noise velocity field.",
+      "tags": [
+        "fluid",
+        "flow-field",
+        "curl-noise",
+        "particles",
+        "silky"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "saxophone solo",
+        "midnight jazz",
+        "flowing ballads",
+        "rhodes"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.82,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "phys-billiard-elastic",
+      "name": "Harmonic Elastic Collisions",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Bouncing luminous spheres exchanging momentum in elastic collisions and spawning acoustic impact ripples.",
+      "tags": [
+        "collisions",
+        "elastic",
+        "billiard",
+        "ripples",
+        "physics"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "swing",
+        "walking bass",
+        "playful solos",
+        "percussion"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "trail": 0.35,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "phys-fireworks-burst",
+      "name": "Ballistic Harmonic Bursts",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Beat-triggered ballistic sparks blooming under gravity and aerodynamic drag like celebratory brass fireworks.",
+      "tags": [
+        "fireworks",
+        "ballistics",
+        "sparks",
+        "beats",
+        "celebration"
+      ],
+      "energyRange": [
+        0.2,
+        1
+      ],
+      "bestFor": [
+        "drum solo",
+        "finale",
+        "big band climax",
+        "cymbal crashes"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.72,
+        "bloom": 0.75
+      }
+    },
+    {
+      "id": "phys-sand-dunes",
+      "name": "Cymatic Sand Particles",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Thousands of vibrating acoustic sand grains settling organically along evolving harmonic resonance contours.",
+      "tags": [
+        "cymatics",
+        "sand",
+        "particles",
+        "acoustics",
+        "physics"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "vibraphone",
+        "percussion",
+        "ambient jazz",
+        "bass solo"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "trail": 0.45,
+        "bloom": 0.35
+      }
+    },
+    {
+      "id": "phys-spring-web",
+      "name": "Elastic Spring Lattice",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Interconnected Hookean spring web snapping and rippling dynamically when plucked by drum and bass transients.",
+      "tags": [
+        "spring",
+        "lattice",
+        "web",
+        "hooke",
+        "physics"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "upright bass",
+        "drum solo",
+        "modern fusion",
+        "rhythmic breaks"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "trail": 0.3,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "phys-wave-ripple",
+      "name": "Shallow-Water Wave Tank",
+      "category": "physics",
+      "engine": "canvas2d",
+      "description": "Real-time 2D wave-equation interference tank dropping luminous ripples on musical transients and beats.",
+      "tags": [
+        "water",
+        "ripples",
+        "interference",
+        "wave-equation",
+        "physics"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "piano ballad",
+        "vibraphone",
+        "rainy noir",
+        "intros"
+      ],
+      "defaultParams": {
+        "palette": "deep-ocean",
+        "trail": 0.25,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "org-reaction-diffusion",
+      "name": "Reaction-Diffusion Coral",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Live Gray-Scott chemical reaction-diffusion morphogenesis blooming into organic coral labyrinths.",
+      "tags": [
+        "reaction-diffusion",
+        "gray-scott",
+        "coral",
+        "organic",
+        "cellular"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "ambient jazz",
+        "deep groove",
+        "modal exploration",
+        "textured pads"
+      ],
+      "defaultParams": {
+        "palette": "bioluminescent",
+        "trail": 0.1,
+        "bloom": 0.3
+      }
+    },
+    {
+      "id": "org-slime-mold",
+      "name": "Physarum Slime Mold",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Emergent Physarum chemotaxis network weaving delicate glowing veins across an organic pheromone trail map.",
+      "tags": [
+        "physarum",
+        "slime-mold",
+        "chemotaxis",
+        "network",
+        "organic"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "experimental jazz",
+        "ambient",
+        "upright bass",
+        "slow builds"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.88,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "org-fractal-tree",
+      "name": "Acoustic L-System Tree",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Recursive botanical tree swaying in harmonic winds, blooming luminous blossom tips on treble sparkles.",
+      "tags": [
+        "l-system",
+        "tree",
+        "botanical",
+        "fractal",
+        "organic"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "acoustic jazz",
+        "ballads",
+        "guitar solo",
+        "nature theme"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0.3,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "org-game-of-life",
+      "name": "Harmonic Game of Life",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Beat-seeded Conway's Game of Life cellular automaton displaying glowing age-gradient birth halos.",
+      "tags": [
+        "game-of-life",
+        "automata",
+        "cellular",
+        "minimal",
+        "retro"
+      ],
+      "energyRange": [
+        0.08,
+        0.85
+      ],
+      "bestFor": [
+        "electronic jazz",
+        "rhythmic grooves",
+        "minimalist sets"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "trail": 0.35,
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "org-bioluminescent-jelly",
+      "name": "Bioluminescent Medusae",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Ethereal deep-sea glowing jellyfish drifting upward with rippling bell umbrellas and trailing silk tentacles.",
+      "tags": [
+        "jellyfish",
+        "bioluminescent",
+        "ocean",
+        "organic",
+        "ambient"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "slow ballads",
+        "late night quartet",
+        "outros",
+        "ambient jazz"
+      ],
+      "defaultParams": {
+        "palette": "bioluminescent",
+        "trail": 0.45,
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "org-aurora-curtains",
+      "name": "Borealis Aurora Curtains",
+      "category": "organic",
+      "engine": "webgl2",
+      "description": "Shimmering Northern Lights ribbons rippling silently over a starlit arctic horizon.",
+      "tags": [
+        "aurora",
+        "borealis",
+        "sky",
+        "atmospheric",
+        "shader"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "nordic jazz",
+        "ECM ballads",
+        "intros",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "org-lightning-branches",
+      "name": "Lichtenberg Lightning Arcs",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Recursive dielectric breakdown lightning branches crackling outward across the canvas on energetic hits.",
+      "tags": [
+        "lightning",
+        "electric",
+        "lichtenberg",
+        "dramatic",
+        "energy"
+      ],
+      "energyRange": [
+        0.3,
+        1
+      ],
+      "bestFor": [
+        "drum solo",
+        "electric fusion",
+        "guitar shred",
+        "climaxes"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "trail": 0.62,
+        "bloom": 0.85
+      }
+    },
+    {
+      "id": "org-ink-diffusion",
+      "name": "Sumi-e Ink Blossoms",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Soft translucent watercolor and Sumi-e ink droplets blooming gently like calligraphy on rice paper.",
+      "tags": [
+        "ink",
+        "watercolor",
+        "sumi-e",
+        "painterly",
+        "organic"
+      ],
+      "energyRange": [
+        0.05,
+        0.75
+      ],
+      "bestFor": [
+        "quiet ballads",
+        "flute",
+        "zen jazz",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "trail": 0.78,
+        "bloom": 0.2
+      }
+    },
+    {
+      "id": "org-neural-synapses",
+      "name": "Firing Neural Synapses",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Biological neural graph firing luminous action-potential pulses across synaptic bridges on musical onsets.",
+      "tags": [
+        "neural",
+        "synapse",
+        "network",
+        "brain",
+        "pulses"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "fusion",
+        "fast bebop",
+        "interplay",
+        "modern jazz"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "trail": 0.4,
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "org-mycelium-growth",
+      "name": "Mycelium Tendril Bloom",
+      "category": "organic",
+      "engine": "canvas2d",
+      "description": "Organic fungal mycelium filaments weaving radial branching arcs toward harmonic peaks across the frame.",
+      "tags": [
+        "mycelium",
+        "tendrils",
+        "growth",
+        "organic",
+        "web"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "spiritual jazz",
+        "bass intro",
+        "textured ambient",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "acid-prism",
+        "trail": 0.72,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "org-solar-coronas",
+      "name": "Solar Eclipse Corona",
+      "category": "organic",
+      "engine": "webgl2",
+      "description": "Fiery plasma corona loops roaring gracefully around a total solar eclipse disk.",
+      "tags": [
+        "solar",
+        "eclipse",
+        "corona",
+        "plasma",
+        "fire",
+        "shader"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "brass climax",
+        "sun-ra jazz",
+        "epic intro",
+        "finale"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "bloom": 0.75
+      }
+    },
+    {
+      "id": "frac2d-mandelbrot-zoom",
+      "name": "Mandelbrot Orbit Trap",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Smoothly zooming orbit-trapped Mandelbrot fractal highlighting intricate filigree seahorse valleys.",
+      "tags": [
+        "mandelbrot",
+        "fractal",
+        "complex",
+        "orbit-trap",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "psychedelic jazz",
+        "deep solo",
+        "fusion",
+        "exploration"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "frac2d-julia-morph",
+      "name": "Morphing Julia Set Dance",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Complex Julia set constantly morphing its c-parameter around the cardioid boundary to the music.",
+      "tags": [
+        "julia",
+        "fractal",
+        "complex",
+        "morph",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "saxophone solo",
+        "fusion",
+        "electric keys",
+        "hypnotic groove"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "frac2d-burning-ship",
+      "name": "Burning Ship Horizon",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Fiery absolute-value Burning Ship fractal resembling cathedrals and ghost galleons aflame.",
+      "tags": [
+        "burning-ship",
+        "fractal",
+        "fire",
+        "dramatic",
+        "shader"
+      ],
+      "energyRange": [
+        0.2,
+        0.95
+      ],
+      "bestFor": [
+        "intense solos",
+        "brass build",
+        "dramatic tension",
+        "rock-jazz"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "frac2d-newton-basins",
+      "name": "Newton Polynomial Basins",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Graceful cubic Newton-Raphson root basins shimmering with crystalline fractal boundary filaments.",
+      "tags": [
+        "newton",
+        "fractal",
+        "complex",
+        "basins",
+        "stained-glass",
+        "shader"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "modal jazz",
+        "piano solo",
+        "contemplative groove"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "frac2d-sierpinski-carpet",
+      "name": "Infinite Sierpinski Carpet",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Endless logarithmic zoom into a self-similar geometric Sierpinski carpet vault.",
+      "tags": [
+        "sierpinski",
+        "carpet",
+        "fractal",
+        "geometric",
+        "zoom",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "polyrhythm",
+        "structured solos",
+        "minimalist fusion"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "frac2d-dragon-curve",
+      "name": "Heighway Dragon Curve",
+      "category": "fractals2d",
+      "engine": "canvas2d",
+      "description": "Folding recursive Heighway dragon curve unfurling gracefully like golden origami ink.",
+      "tags": [
+        "dragon-curve",
+        "origami",
+        "fractal",
+        "minimal",
+        "line"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "intros",
+        "solo piano",
+        "minimal jazz",
+        "eastern modes"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.35,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "frac2d-barnsley-ifs",
+      "name": "IFS Fractal Flame Fern",
+      "category": "fractals2d",
+      "engine": "canvas2d",
+      "description": "Stochastic Iterated Function System chaos game rendering delicate glowing botanical fern flames.",
+      "tags": [
+        "ifs",
+        "fern",
+        "chaos-game",
+        "fractal-flame",
+        "botanical"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "bossa nova",
+        "acoustic guitar",
+        "ballads",
+        "warm sets"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.72,
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "frac2d-clifford-attractor",
+      "name": "Clifford Strange Attractor",
+      "category": "fractals2d",
+      "engine": "canvas2d",
+      "description": "Silky point-cloud density sculpture of a Clifford chaotic strange attractor slowly morphing with the music.",
+      "tags": [
+        "clifford",
+        "strange-attractor",
+        "chaos",
+        "silky",
+        "minimal"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "ambient jazz",
+        "piano trio",
+        "outros",
+        "dreamy solos"
+      ],
+      "defaultParams": {
+        "palette": "champagne-noir",
+        "trail": 0.78,
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "frac2d-lorenz-butterfly",
+      "name": "Lorenz Chaos Butterfly",
+      "category": "fractals2d",
+      "engine": "canvas2d",
+      "description": "3D-projected iconic Lorenz strange attractor weaving twin looping chaotic wings across space.",
+      "tags": [
+        "lorenz",
+        "butterfly",
+        "chaos",
+        "attractor",
+        "3d-projection"
+      ],
+      "energyRange": [
+        0.08,
+        0.85
+      ],
+      "bestFor": [
+        "bebop",
+        "improvisation",
+        "trumpet solo",
+        "mathematical jazz"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.72,
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "frac2d-domain-warp",
+      "name": "Liquid Marble Domain Warp",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Multi-octave recursive FBM domain warping creating hypnotic liquid silk and agate marble currents.",
+      "tags": [
+        "domain-warp",
+        "fbm",
+        "marble",
+        "liquid",
+        "painterly",
+        "shader"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "smooth jazz",
+        "rhodes",
+        "late night vibe",
+        "continuous bed"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "frac2d-kaleido-ifs",
+      "name": "Kaleidoscopic IFS Cathedral",
+      "category": "fractals2d",
+      "engine": "webgl2",
+      "description": "Mirror-folded 2D iterated function system cathedral mosaic radiating geometric stained-glass light.",
+      "tags": [
+        "kifs",
+        "kaleidoscope",
+        "cathedral",
+        "fractal",
+        "symmetry",
+        "shader"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "climaxes",
+        "big band",
+        "organ solo",
+        "psychedelic fusion"
+      ],
+      "defaultParams": {
+        "palette": "acid-prism",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "frac3d-mandelbulb",
+      "name": "3D Raymarched Mandelbulb",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Full 3D raymarched trigonometric Mandelbulb with orbit-trap coloring, surface normals, ambient occlusion, and pulsing power exponent.",
+      "tags": [
+        "mandelbulb",
+        "3d-fractal",
+        "raymarching",
+        "volumetric",
+        "epic"
+      ],
+      "energyRange": [
+        0.15,
+        1
+      ],
+      "bestFor": [
+        "climaxes",
+        "epic solos",
+        "fusion peak",
+        "headline visual"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "frac3d-menger-sponge",
+      "name": "Infinite Menger Sponge",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Architectural flythrough inside an endless repeating 3D Menger Sponge fractal citadel lit with volumetric fog.",
+      "tags": [
+        "menger",
+        "3d-fractal",
+        "architecture",
+        "flythrough",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "structural solos",
+        "fusion",
+        "big band drive",
+        "journeys"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "frac3d-apollonian-3d",
+      "name": "3D Apollonian Vaults",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Soaring infinite 3D Apollonian sphere-inversion cathedral vaults glowing with harmonic rim light.",
+      "tags": [
+        "apollonian",
+        "3d-fractal",
+        "raymarching",
+        "vaults",
+        "sacred"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "spiritual jazz",
+        "organ solo",
+        "epic builds",
+        "cathedral vibe"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "frac3d-sierpinski-tetra",
+      "name": "3D Sierpinski Tetrahedron",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Crystalline rotating 3D Sierpinski tetrahedron fractal illuminated by dual specular stage lights.",
+      "tags": [
+        "sierpinski",
+        "tetrahedron",
+        "3d-fractal",
+        "crystal",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "trumpet solo",
+        "vibraphone",
+        "modern jazz",
+        "clean geometric peak"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "frac3d-mandelbox",
+      "name": "Mandelbox Sci-Fi Citadel",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Box-folded, sphere-inverted Mandelbox mega-structure glowing along intricate geometric seams.",
+      "tags": [
+        "mandelbox",
+        "3d-fractal",
+        "citadel",
+        "sci-fi",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.2,
+        1
+      ],
+      "bestFor": [
+        "electric fusion",
+        "synth solo",
+        "big band peak",
+        "space jazz"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "frac3d-quaternion-julia",
+      "name": "4D Quaternion Julia Coral",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "3D cross-section slice of a 4D Quaternion Julia set breathing organically like pearlescent ivory coral.",
+      "tags": [
+        "quaternion",
+        "4d",
+        "julia",
+        "3d-fractal",
+        "organic"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "dreamy solos",
+        "modern jazz",
+        "ambient fusion",
+        "piano"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "frac3d-kleinian-arches",
+      "name": "Pseudo-Kleinian Arches",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Gothic pseudo-Kleinian limit-set fractal arches receding infinitely through atmospheric light haze.",
+      "tags": [
+        "kleinian",
+        "gothic",
+        "arches",
+        "3d-fractal",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "chamber jazz",
+        "organ",
+        "sacred mood",
+        "cinematic builds"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "frac3d-gyroid-cavern",
+      "name": "Bioluminescent Gyroid Cavern",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Infinite triply-periodic gyroid minimal surface tunnel drifting gracefully through glowing subterranean light.",
+      "tags": [
+        "gyroid",
+        "minimal-surface",
+        "cavern",
+        "3d-shader",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.08,
+        0.9
+      ],
+      "bestFor": [
+        "midnight quartet",
+        "deep bass solo",
+        "ambient jazz",
+        "late night"
+      ],
+      "defaultParams": {
+        "palette": "bioluminescent",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "frac3d-octahedral-kifs",
+      "name": "Octahedral KIFS Chandelier",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Mirror-folded 3D octahedral fractal chandelier spinning like faceted concert hall crystal prisms.",
+      "tags": [
+        "kifs",
+        "octahedron",
+        "crystal",
+        "3d-fractal",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "piano cascade",
+        "vibraphone",
+        "big band bridge",
+        "sparkle"
+      ],
+      "defaultParams": {
+        "palette": "champagne-noir",
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "frac3d-metaball-sculpture",
+      "name": "Iridescent Liquid Metaballs",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Raymarched smooth-min liquid chrome metaballs merging and dividing effortlessly to bass and drum hits.",
+      "tags": [
+        "metaballs",
+        "liquid",
+        "chrome",
+        "3d-shader",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "neo-soul jazz",
+        "rhodes groove",
+        "funky fusion",
+        "bassline"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "frac3d-blackhole-accretion",
+      "name": "Relativistic Black Hole",
+      "category": "fractals3d",
+      "engine": "webgl2",
+      "description": "Gravitationally bent light rays warping a blazing swirling accretion disk around a velvet event horizon.",
+      "tags": [
+        "black-hole",
+        "space",
+        "accretion",
+        "relativity",
+        "epic",
+        "raymarching"
+      ],
+      "energyRange": [
+        0.15,
+        1
+      ],
+      "bestFor": [
+        "cosmic jazz",
+        "big band finale",
+        "sun-ra tribute",
+        "space climax"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "bloom": 0.75
+      }
+    },
+    {
+      "id": "3d-terrain-wireframe",
+      "name": "3D Audio Terrain Range",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Endless scrolling 3D mountain wireframe landscape carved smoothly in real time by spectrum ripples.",
+      "tags": [
+        "three3d",
+        "terrain",
+        "wireframe",
+        "horizon",
+        "landscape"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "fusion groove",
+        "road-trip vibe",
+        "synth jazz",
+        "big builds"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "3d-torus-knot-morph",
+      "name": "Harmonic Torus Knot",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Sculptural iridescent 3D torus knot glowing under warm brass rim lights and pulsing with audio energy.",
+      "tags": [
+        "three3d",
+        "torus-knot",
+        "sculpture",
+        "iridescent",
+        "metallic"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "trumpet solo",
+        "elegant stage",
+        "modern quartet",
+        "ballads"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "3d-particle-galaxy",
+      "name": "15K Spiral Star Galaxy",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Fifteen thousand glowing star particles arranged into a swirling cosmic barred spiral galaxy.",
+      "tags": [
+        "three3d",
+        "galaxy",
+        "particles",
+        "stars",
+        "cosmic",
+        "space"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "space jazz",
+        "epic build",
+        "quartet climax",
+        "outros"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "3d-polyhedron-shatter",
+      "name": "Exploding Icosahedron Core",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Faceted low-poly crystal core floating over an inner energy sphere, pulsing outward with drum hits.",
+      "tags": [
+        "three3d",
+        "icosahedron",
+        "crystal",
+        "geometric",
+        "core"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "drum breaks",
+        "hard bop",
+        "energetic swing",
+        "brass hits"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "3d-cube-monolith",
+      "name": "3D Equalizer Monolith Grid",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Instanced 14x14 matrix of brutalist 3D monolith columns rising and falling in crisp acoustic waves.",
+      "tags": [
+        "three3d",
+        "monoliths",
+        "matrix",
+        "equalizer",
+        "architecture"
+      ],
+      "energyRange": [
+        0.15,
+        1
+      ],
+      "bestFor": [
+        "big band groove",
+        "fusion",
+        "funk",
+        "percussion showcase"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "3d-ribbon-vortex",
+      "name": "3D Orbiting Silk Ribbons",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Intertwining curved 3D luminous tubes orbiting gracefully around a pulsating core.",
+      "tags": [
+        "three3d",
+        "ribbons",
+        "tubes",
+        "vortex",
+        "flowing"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "saxophone solo",
+        "flowing jazz",
+        "waltz",
+        "lyrical passages"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "3d-cyber-tunnel",
+      "name": "3D Geometric Ring Tunnel",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Flying forward through an infinite corridor of glowing hexagonal portal rings pulsing to the beat.",
+      "tags": [
+        "three3d",
+        "tunnel",
+        "rings",
+        "portal",
+        "flight"
+      ],
+      "energyRange": [
+        0.15,
+        1
+      ],
+      "bestFor": [
+        "uptempo swing",
+        "fusion",
+        "energetic solos",
+        "finale"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "3d-orbital-orrery",
+      "name": "Celestial Gyroscope Orrery",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Nested brass astronomical gimbal rings spinning around a radiant miniature sun and orbiting spheres.",
+      "tags": [
+        "three3d",
+        "orrery",
+        "gyroscope",
+        "astronomy",
+        "brass"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "modal jazz",
+        "intros",
+        "ballads",
+        "waltz"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "3d-dna-helix",
+      "name": "Double-Helix Spectrum Ladder",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Rotating 3D double helix connected by glowing spectrum frequency rungs suspended in darkness.",
+      "tags": [
+        "three3d",
+        "helix",
+        "dna",
+        "spectrum",
+        "scientific"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "quartet groove",
+        "bass & horns",
+        "modern jazz",
+        "duets"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "3d-cathedral-columns",
+      "name": "Acoustic Brutalist Colonnade",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Monumental marching colonnade of tall stage arches passing overhead in atmospheric mist.",
+      "tags": [
+        "three3d",
+        "architecture",
+        "colonnade",
+        "arches",
+        "concert"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "cinematic jazz",
+        "noir",
+        "intro procession",
+        "slow builds"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "3d-mobius-strip",
+      "name": "Parametric 3D Möbius Band",
+      "category": "three3d",
+      "engine": "three3d",
+      "description": "Single-sided parametric Möbius surface rendered in crisp architectural wireframe with glowing orbiting beads.",
+      "tags": [
+        "three3d",
+        "mobius",
+        "topology",
+        "escher",
+        "minimal"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "escher theme",
+        "ballads",
+        "piano trio",
+        "modern jazz"
+      ],
+      "defaultParams": {
+        "palette": "escher-woodcut",
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "shd-plasma-interference",
+      "name": "Harmonic Plasma Waves",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Silky multi-frequency sinusoidal interference plasma sweeping seamlessly across the concert canvas.",
+      "tags": [
+        "plasma",
+        "waves",
+        "interference",
+        "shader",
+        "psychedelic"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "groove bed",
+        "organ solo",
+        "psychedelic jazz",
+        "transitions"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "bloom": 0.45
+      }
+    },
+    {
+      "id": "shd-voronoi-caustics",
+      "name": "Underwater Voronoi Caustics",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Refracted sunlight caustics shimmering continuously across deep turquoise acoustic water.",
+      "tags": [
+        "caustics",
+        "water",
+        "voronoi",
+        "shader",
+        "ambient"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "bossa nova",
+        "ballads",
+        "cool jazz",
+        "flute solo"
+      ],
+      "defaultParams": {
+        "palette": "deep-ocean",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "shd-nebula-volumetric",
+      "name": "Cosmic Volumetric Nebula",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Multi-layered glowing interstellar gas clouds drifting serenely past sparkling distant star clusters.",
+      "tags": [
+        "nebula",
+        "space",
+        "cosmic",
+        "clouds",
+        "shader"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "space jazz",
+        "ambient intros",
+        "outros",
+        "slow builds"
+      ],
+      "defaultParams": {
+        "palette": "cosmic-violet",
+        "bloom": 0.6
+      }
+    },
+    {
+      "id": "shd-tunnel-warp",
+      "name": "Hyperspace Wormhole Warp",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "High-speed polar light streaks racing past the viewer inside a glowing hyperspace wormhole.",
+      "tags": [
+        "wormhole",
+        "warp",
+        "tunnel",
+        "speed",
+        "shader"
+      ],
+      "energyRange": [
+        0.25,
+        1
+      ],
+      "bestFor": [
+        "climaxes",
+        "big band shout chorus",
+        "fast fusion",
+        "transitions"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "bloom": 0.65
+      }
+    },
+    {
+      "id": "shd-iridescent-silk",
+      "name": "Thin-Film Iridescent Silk",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Luminous soap-bubble thin-film interference contours billowing effortlessly like liquid satin curtains.",
+      "tags": [
+        "iridescent",
+        "silk",
+        "soap-bubble",
+        "smooth",
+        "shader"
+      ],
+      "energyRange": [
+        0.05,
+        0.85
+      ],
+      "bestFor": [
+        "smooth jazz",
+        "vocal ballads",
+        "lounge vibe",
+        "rhodes"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "bloom": 0.4
+      }
+    },
+    {
+      "id": "shd-chromatic-prism",
+      "name": "Chromatic Glass Prism Beams",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Spectral light beams split through rotating glass dispersion planes glowing across a dark stage.",
+      "tags": [
+        "prism",
+        "chromatic",
+        "beams",
+        "glass",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "modern jazz",
+        "piano trio",
+        "clean stage",
+        "spotlight moments"
+      ],
+      "defaultParams": {
+        "palette": "acid-prism",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "shd-starfield-warp",
+      "name": "Parallax Deep Starfield",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Multi-layer parallax flight through sparkling star clusters drifting peacefully into infinity.",
+      "tags": [
+        "stars",
+        "starfield",
+        "parallax",
+        "space",
+        "minimal",
+        "shader"
+      ],
+      "energyRange": [
+        0.02,
+        0.85
+      ],
+      "bestFor": [
+        "quiet intros",
+        "ballads",
+        "outros",
+        "ambient jazz"
+      ],
+      "defaultParams": {
+        "palette": "midnight-jazz",
+        "bloom": 0.55
+      }
+    },
+    {
+      "id": "shd-lava-lamp",
+      "name": "Retro Thermal Lava Lamp",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Warm nostalgic 1960s molten wax blobs rising and merging softly inside a glowing lounge lamp.",
+      "tags": [
+        "lava-lamp",
+        "retro",
+        "warm",
+        "lounge",
+        "blobs",
+        "shader"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "soul jazz",
+        "organ trio",
+        "cocktail lounge",
+        "warm ballad"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "shd-kaleido-tunnel",
+      "name": "Mirrored Kaleidoscope Chamber",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Infinite N-sided mirror chamber folding live spectral rings into crystalline kaleidoscope symmetry.",
+      "tags": [
+        "kaleidoscope",
+        "mirror",
+        "chamber",
+        "symmetry",
+        "shader"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "fusion",
+        "drum break",
+        "psychedelic solo",
+        "festival"
+      ],
+      "defaultParams": {
+        "palette": "acid-prism",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "shd-ferrofluid-spikes",
+      "name": "Metallic Ferrofluid Spikes",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Magnetic liquid-metal ferrofluid surface erupting into crisp glossy geometric crests with the bass.",
+      "tags": [
+        "ferrofluid",
+        "metallic",
+        "magnetic",
+        "bass",
+        "shader"
+      ],
+      "energyRange": [
+        0.15,
+        0.95
+      ],
+      "bestFor": [
+        "bass solo",
+        "heavy groove",
+        "modern jazz-hop",
+        "synth bass"
+      ],
+      "defaultParams": {
+        "palette": "monochrome-ink",
+        "bloom": 0.5
+      }
+    },
+    {
+      "id": "shd-synth-horizon",
+      "name": "Dual-Sun Liquid Horizon",
+      "category": "shaders",
+      "engine": "webgl2",
+      "description": "Warm nostalgic retro sun setting over a shimmering liquid perspective grid ocean.",
+      "tags": [
+        "horizon",
+        "sun",
+        "retro",
+        "ocean",
+        "synthwave",
+        "shader"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "sunset set",
+        "encore",
+        "fusion ballad",
+        "outro"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "bloom": 0.65
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Midnight Quartet in D Minor",
+    "artist": "Nocturne Ensemble",
+    "duration": 200,
+    "bpm": 78,
+    "timeSignature": "4/4",
+    "moodArc": "Intimate phosphor silence -> smoky brass spotlights -> Escher labyrinth -> fluid sax improvisation -> deep gyroid immersion -> cosmic climax -> bioluminescent exhale -> vinyl stillness",
+    "globalPalette": "midnight-jazz"
+  },
+  "cues": [
+    {
+      "id": "cue-intro",
+      "name": "Phosphor Intro",
+      "startTime": 0,
+      "endTime": 24,
+      "sceneId": "osc-crt-trace",
+      "transition": { "type": "dissolve-black", "duration": 2.0, "easing": "easeOutQuad" },
+      "params": {
+        "palette": "midnight-jazz",
+        "intensity": 0.85,
+        "speed": 0.75,
+        "complexity": 0.3,
+        "scale": 1.0,
+        "bloom": 0.65,
+        "trail": 0.52,
+        "audioFocus": "full"
+      },
+      "automation": [
+        { "param": "complexity", "from": 0.15, "to": 0.55, "curve": "easeInOutCubic" }
+      ],
+      "notes": "Solo upright bass and gentle brush ride establishing late-night club stillness."
+    },
+    {
+      "id": "cue-head",
+      "name": "Stage Head Melody",
+      "startTime": 24,
+      "endTime": 50,
+      "sceneId": "jazz-smoky-spotlights",
+      "transition": { "type": "crossfade", "duration": 3.0, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "golden-brass",
+        "intensity": 0.95,
+        "speed": 0.8,
+        "complexity": 0.45,
+        "scale": 1.0,
+        "bloom": 0.6,
+        "trail": 0.32,
+        "audioFocus": "mid"
+      },
+      "automation": [
+        { "param": "intensity", "from": 0.8, "to": 1.15, "curve": "easeInQuad" }
+      ],
+      "notes": "Muted trumpet enters over warm Rhodes voicings."
+    },
+    {
+      "id": "cue-bridge",
+      "name": "Hyperbolic Bridge",
+      "startTime": 50,
+      "endTime": 76,
+      "sceneId": "escher-poincare-disk",
+      "transition": { "type": "iris-wipe", "duration": 2.2, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "midnight-jazz",
+        "intensity": 1.0,
+        "speed": 0.9,
+        "complexity": 0.6,
+        "scale": 1.05,
+        "symmetry": 0.5,
+        "bloom": 0.45,
+        "rotation": 0.35,
+        "audioFocus": "lowMid"
+      },
+      "automation": [
+        { "param": "symmetry", "from": 0.25, "to": 0.75, "curve": "sinePulse" }
+      ],
+      "notes": "Geometric Escher bridge shifting harmony underneath walking bass."
+    },
+    {
+      "id": "cue-piano-solo",
+      "name": "Rhodes Fluid Solo",
+      "startTime": 76,
+      "endTime": 102,
+      "sceneId": "phys-fluid-curl",
+      "transition": { "type": "crossfade", "duration": 2.8, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "blue-note",
+        "intensity": 1.05,
+        "speed": 1.0,
+        "complexity": 0.7,
+        "scale": 1.0,
+        "bloom": 0.55,
+        "trail": 0.84,
+        "audioFocus": "mid"
+      },
+      "automation": [
+        { "param": "speed", "from": 0.75, "to": 1.4, "curve": "sinePulse" }
+      ],
+      "notes": "Flowing liquid particle traces responding to Rhodes chord clusters."
+    },
+    {
+      "id": "cue-bass-deep",
+      "name": "Subterranean Bass Solo",
+      "startTime": 102,
+      "endTime": 128,
+      "sceneId": "frac3d-gyroid-cavern",
+      "transition": { "type": "zoom-blend", "duration": 2.6, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "bioluminescent",
+        "intensity": 1.1,
+        "speed": 0.85,
+        "complexity": 0.65,
+        "scale": 1.0,
+        "bloom": 0.6,
+        "rotation": 0.2,
+        "audioFocus": "bass"
+      },
+      "automation": [
+        { "param": "scale", "from": 0.9, "to": 1.25, "curve": "sinePulse" }
+      ],
+      "notes": "Deep 3D gyroid cave pulsing softly with each plucked upright bass note."
+    },
+    {
+      "id": "cue-climax",
+      "name": "Ensemble Star Galaxy",
+      "startTime": 128,
+      "endTime": 156,
+      "sceneId": "3d-particle-galaxy",
+      "transition": { "type": "zoom-blend", "duration": 2.5, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "midnight-jazz",
+        "intensity": 1.25,
+        "speed": 1.15,
+        "complexity": 0.8,
+        "scale": 1.05,
+        "bloom": 0.7,
+        "rotation": 0.45,
+        "audioFocus": "full"
+      },
+      "automation": [
+        { "param": "intensity", "from": 1.0, "to": 1.4, "curve": "sinePulse" },
+        { "param": "rotation", "from": 0.25, "to": 0.9, "curve": "easeInOutCubic" }
+      ],
+      "notes": "Full quartet soaring together through a swirling 3D galaxy."
+    },
+    {
+      "id": "cue-exhale",
+      "name": "Bioluminescent Exhale",
+      "startTime": 156,
+      "endTime": 178,
+      "sceneId": "org-bioluminescent-jelly",
+      "transition": { "type": "crossfade", "duration": 3.2, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "bioluminescent",
+        "intensity": 0.9,
+        "speed": 0.7,
+        "complexity": 0.5,
+        "scale": 1.0,
+        "bloom": 0.65,
+        "trail": 0.48,
+        "audioFocus": "treble"
+      },
+      "automation": [
+        { "param": "intensity", "from": 1.0, "to": 0.72, "curve": "easeOutQuad" }
+      ],
+      "notes": "Post-climax cooldown over glistening ride cymbals."
+    },
+    {
+      "id": "cue-coda",
+      "name": "Lissajous Coda",
+      "startTime": 178,
+      "endTime": 200,
+      "sceneId": "osc-lissajous-xy",
+      "transition": { "type": "dissolve-black", "duration": 2.8, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "golden-brass",
+        "intensity": 0.8,
+        "speed": 0.6,
+        "complexity": 0.35,
+        "scale": 0.95,
+        "bloom": 0.6,
+        "trail": 0.76,
+        "audioFocus": "full"
+      },
+      "automation": [
+        { "param": "speed", "from": 0.8, "to": 0.3, "curve": "easeOutQuad" }
+      ],
+      "notes": "Return to serene minimal oscilloscope symmetry for the final ring-out."
+    }
+  ]
+}

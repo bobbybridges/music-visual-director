@@ -1,0 +1,30 @@
+{
+  "name": "jazz-visualizer",
+  "version": "1.0.0",
+  "description": "Procedural Web Audio Visualizer Library (110 scenes) & Live Jazz Concert Performance Studio with AI Director Skill",
+  "type": "module",
+  "main": "./dist-lib/jazz-visualizer.es.js",
+  "module": "./dist-lib/jazz-visualizer.es.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist-lib/jazz-visualizer.es.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "preview": "vite preview",
+    "export:catalog": "tsx scripts/export-catalog.ts"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

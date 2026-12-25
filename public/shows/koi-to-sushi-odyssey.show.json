@@ -1,0 +1,144 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Koi to Sushi Odyssey",
+    "artist": "Pacific Jazz Quartet",
+    "duration": 140,
+    "bpm": 96,
+    "timeSignature": "4/4",
+    "moodArc": "Serene Kyoto Koi Pond -> wave-morph into Alaskan Bears Catching Leaping Salmon -> follow-zoom into Conveyor-Belt Sushi Bar -> dolly-pan into Victorian Botanical Conservatory -> iris back to Rainy Midnight Café",
+    "globalPalette": "emerald-smoke"
+  },
+  "cues": [
+    {
+      "id": "ks-01",
+      "name": "Zen Koi Sanctuary",
+      "startTime": 0,
+      "endTime": 30,
+      "sceneId": "life-koi-pond",
+      "transition": { "type": "dissolve-black", "duration": 1.8 },
+      "params": {
+        "palette": "emerald-smoke",
+        "intensity": 1.0,
+        "speed": 0.95,
+        "bloom": 0.45,
+        "audioFocus": "full",
+        "custom": {
+          "koiCount": 12,
+          "petalFall": 0.9,
+          "waterClarity": 0.75,
+          "gardenStyle": "kyoto-gold",
+          "bridgeArch": true,
+          "swimSpeed": 1.0
+        }
+      },
+      "automation": [
+        { "param": "custom.koiCount", "from": 8, "to": 18, "curve": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "ks-02",
+      "name": "Salmon Falls & Bears",
+      "startTime": 30,
+      "endTime": 60,
+      "sceneId": "life-bear-river",
+      "transition": { "type": "water-morph", "duration": 2.4 },
+      "params": {
+        "palette": "copper-patina",
+        "intensity": 1.05,
+        "speed": 1.0,
+        "bloom": 0.4,
+        "audioFocus": "bass",
+        "custom": {
+          "bearCount": 2,
+          "salmonSurge": 1.25,
+          "riverFlow": 1.1,
+          "seasonTheme": "alaskan-gold",
+          "pineLayers": 3,
+          "splashFoam": 1.0
+        }
+      },
+      "automation": [
+        { "param": "custom.salmonSurge", "from": 0.7, "to": 1.9, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "ks-03",
+      "name": "Conveyor-Belt Sushi Bar",
+      "startTime": 60,
+      "endTime": 90,
+      "sceneId": "life-sushi-conveyor",
+      "transition": { "type": "follow-zoom", "duration": 2.0 },
+      "params": {
+        "palette": "pastel-bauhaus",
+        "intensity": 1.05,
+        "speed": 1.05,
+        "bloom": 0.45,
+        "audioFocus": "beat",
+        "custom": {
+          "plateCount": 22,
+          "beltSpeed": 1.1,
+          "dinerCount": 10,
+          "chefHustle": 1.1,
+          "barStyle": "tokyo-wood",
+          "showLanterns": true
+        }
+      },
+      "automation": [
+        { "param": "custom.beltSpeed", "from": 0.65, "to": 1.85, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "ks-04",
+      "name": "Victorian Conservatory",
+      "startTime": 90,
+      "endTime": 116,
+      "sceneId": "life-greenhouse-conservatory",
+      "transition": { "type": "pan-dolly", "duration": 2.2 },
+      "params": {
+        "palette": "emerald-smoke",
+        "intensity": 0.95,
+        "speed": 0.9,
+        "bloom": 0.5,
+        "audioFocus": "treble",
+        "custom": {
+          "butterflyCount": 14,
+          "foliageDensity": 1.05,
+          "mistCycle": 0.85,
+          "glassStyle": "emerald-victorian",
+          "rainOnGlass": true,
+          "pollenGlow": 1.0
+        }
+      },
+      "automation": [
+        { "param": "custom.butterflyCount", "from": 6, "to": 22, "curve": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "ks-05",
+      "name": "Rainy Café Coda",
+      "startTime": 116,
+      "endTime": 140,
+      "sceneId": "life-rainy-cafe",
+      "transition": { "type": "curtain-iris", "duration": 2.2 },
+      "params": {
+        "palette": "amber-vinyl",
+        "intensity": 0.9,
+        "speed": 0.8,
+        "bloom": 0.55,
+        "audioFocus": "full",
+        "custom": {
+          "rainIntensity": 0.9,
+          "steamPlumes": 1.1,
+          "streetTraffic": 0.75,
+          "cafeTheme": "kyoto-kissaten",
+          "warmth": 0.85,
+          "showWindowReflections": true
+        }
+      },
+      "automation": [
+        { "param": "custom.warmth", "from": 0.6, "to": 0.95, "curve": "easeOutQuad" }
+      ]
+    }
+  ]
+}

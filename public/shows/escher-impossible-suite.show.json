@@ -1,0 +1,204 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Escher Impossible Suite",
+    "artist": "Nocturne Architectural Ensemble",
+    "duration": 196,
+    "bpm": 98,
+    "timeSignature": "5/4",
+    "moodArc": "Perpetual Waterfall woodcut -> Ascending Monastery procession -> Truchet Marble-Run groove -> Sky & Water metamorphosis -> Hyperbolic Circle Limit -> Droste Print Gallery spiral -> Kinetic Vasarely Op-Art climax",
+    "globalPalette": "escher-woodcut"
+  },
+  "cues": [
+    {
+      "id": "es-01",
+      "name": "Perpetual Waterfall",
+      "startTime": 0,
+      "endTime": 32,
+      "sceneId": "escher-impossible-waterfall",
+      "transition": { "type": "dissolve-black", "duration": 2.0, "easing": "easeOutQuad" },
+      "params": {
+        "palette": "escher-woodcut",
+        "intensity": 1.0,
+        "speed": 1.0,
+        "complexity": 0.75,
+        "scale": 1.0,
+        "bloom": 0.55,
+        "trail": 0.08,
+        "audioFocus": "full",
+        "custom": {
+          "flowRate": 1.1,
+          "wheelCoupling": 1.0,
+          "mistDensity": 0.7,
+          "architectureStyle": "nocturne-gold",
+          "towerFinials": "polyhedra",
+          "showCrosshatch": true
+        }
+      },
+      "automation": [
+        { "param": "custom.flowRate", "from": 0.75, "to": 1.75, "curve": "easeInOutCubic" }
+      ],
+      "notes": "Opening woodcut waterfall diorama gradually accelerating as bass and brushes enter."
+    },
+    {
+      "id": "es-02",
+      "name": "Monastery Procession",
+      "startTime": 32,
+      "endTime": 60,
+      "sceneId": "escher-impossible-stairs",
+      "transition": { "type": "crossfade", "duration": 2.6, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "amber-vinyl",
+        "intensity": 0.95,
+        "speed": 0.95,
+        "scale": 1.0,
+        "bloom": 0.5,
+        "trail": 0.14,
+        "audioFocus": "mid",
+        "custom": {
+          "walkerCount": 12,
+          "counterMarch": true,
+          "stepHeight": 0.15,
+          "courtyardArt": "fountain",
+          "archDetail": 0.85,
+          "strideBounce": 1.0
+        }
+      },
+      "automation": [
+        { "param": "custom.walkerCount", "from": 6, "to": 20, "curve": "easeInQuad" }
+      ]
+    },
+    {
+      "id": "es-03",
+      "name": "Truchet Marble-Run",
+      "startTime": 60,
+      "endTime": 88,
+      "sceneId": "escher-truchet-maze",
+      "transition": { "type": "iris-wipe", "duration": 2.0, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "golden-brass",
+        "intensity": 1.05,
+        "speed": 1.05,
+        "bloom": 0.55,
+        "trail": 0.18,
+        "audioFocus": "beat",
+        "custom": {
+          "marbleCount": 32,
+          "pipeWidth": 0.25,
+          "flipWaveRate": 0.45,
+          "multiScale": true,
+          "tileStyle": "brass-pipes"
+        }
+      },
+      "automation": [
+        { "param": "custom.marbleCount", "from": 14, "to": 48, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "es-04",
+      "name": "Sky & Water Metamorphosis",
+      "startTime": 88,
+      "endTime": 116,
+      "sceneId": "escher-morphing-hex",
+      "transition": { "type": "crossfade", "duration": 2.8, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "blue-note",
+        "intensity": 1.0,
+        "speed": 0.95,
+        "bloom": 0.35,
+        "trail": 0.1,
+        "audioFocus": "lowMid",
+        "custom": {
+          "morphAxis": "horizontal",
+          "creatureAmplitude": 1.0,
+          "tileScale": 56,
+          "showContours": true,
+          "contrastSplit": 0.8
+        }
+      },
+      "automation": [
+        { "param": "custom.creatureAmplitude", "from": 0.4, "to": 1.35, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "es-05",
+      "name": "Circle Limit Bridge",
+      "startTime": 116,
+      "endTime": 144,
+      "sceneId": "escher-poincare-disk",
+      "transition": { "type": "zoom-blend", "duration": 2.4, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "escher-woodcut",
+        "intensity": 1.05,
+        "speed": 1.0,
+        "bloom": 0.45,
+        "rotation": 0.3,
+        "audioFocus": "bass",
+        "custom": {
+          "pOrder": 5,
+          "qOrder": 4,
+          "motifStyle": "woodcut-fins",
+          "panOrbit": 0.75,
+          "rimGlow": 1.0,
+          "mouseLens": true
+        }
+      },
+      "automation": [
+        { "param": "custom.panOrbit", "from": 0.25, "to": 1.25, "curve": "sinePulse" }
+      ]
+    },
+    {
+      "id": "es-06",
+      "name": "Print Gallery Recursion",
+      "startTime": 144,
+      "endTime": 170,
+      "sceneId": "escher-droste-spiral",
+      "transition": { "type": "zoom-blend", "duration": 2.2, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "copper-patina",
+        "intensity": 1.1,
+        "speed": 1.05,
+        "bloom": 0.5,
+        "rotation": 0.35,
+        "audioFocus": "mid",
+        "custom": {
+          "frameTheme": "clockwork-gears",
+          "spiralArms": 2,
+          "zoomSpeed": 0.9,
+          "frameDepth": 0.75,
+          "twistRatio": 1.1
+        }
+      },
+      "automation": [
+        { "param": "custom.twistRatio", "from": 0.5, "to": 1.8, "curve": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "es-07",
+      "name": "Vasarely Op-Art Finale",
+      "startTime": 170,
+      "endTime": 196,
+      "sceneId": "escher-op-art-vortex",
+      "transition": { "type": "flash-cut", "duration": 0.6 },
+      "params": {
+        "palette": "monochrome-ink",
+        "intensity": 1.15,
+        "speed": 1.1,
+        "bloom": 0.35,
+        "audioFocus": "full",
+        "custom": {
+          "illusionType": "vasarely-sphere",
+          "gridDensity": 12,
+          "warpStrength": 1.15,
+          "chromaticEdge": 0.45,
+          "twistAmount": 0.7,
+          "mouseBulge": true
+        }
+      },
+      "automation": [
+        { "param": "custom.warpStrength", "from": 0.5, "to": 1.7, "curve": "sinePulse" },
+        { "param": "custom.chromaticEdge", "from": 0.15, "to": 0.75, "curve": "easeInOutCubic" }
+      ]
+    }
+  ]
+}
