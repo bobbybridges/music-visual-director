@@ -31,6 +31,14 @@ Choose **one anchor palette** and at most **two neighboring palettes** per song:
 | Coda / Quiet Outro | `oscilloscope`, `jazz`, `shaders` | `jazz-vinyl-grooves`, `osc-lissajous-xy`, `shd-starfield-warp`, `org-ink-diffusion` | `lowMid` or `full` |
 
 ## 4. Transitions & Easing
+- **Geometric Shape-Morph Transitions (Recommended Default)**:
+  - `shape-morph` (`1.4–2.0s`): rotating parametric polygon morphs (`diamond → hex → star → sunburst`) clipping the incoming scene inside triple gilded echoes.
+  - `deco-fan-unfold` (`1.6–2.2s`): 14 alternating Art Deco sunburst fan blades sweep open in opposite directions.
+  - `diamond-tile-morph` (`1.8–2.4s`): interlocking 9×5 diamond lattice flips in a crisp 3D perspective wave.
+  - `kaleido-shard-morph` (`1.6–2.2s`): counter-rotating concentric stained-glass shard rings expand into place.
+  - `chevron-louver-wipe` (`1.5–2.1s`): 8 V-chevron architectural ribbons slide across with double brass rails.
+  - `ziggurat-iris` (`1.6–2.2s`): 5-tier stepped Art Deco portal closes with a golden drafting gleam and reopens.
+  - `ribbon-weave-morph` (`1.6–2.2s`): 12 alternating pinstripes slide in and weave to full height.
 - **Narrative / Slice-of-Life Transitions**:
   - `follow-zoom` (`1.8–2.4s`): dives straight into the outgoing scene's tracked character/object (`getFocalPoint()`, e.g., Featured Subway Traveler, Golden Koi, Leaping Salmon) and opens onto the next world!
   - `door-slide` (`1.8–2.4s`): symmetrical brass & pastel metro doors slide shut then glide open onto the next station/room.

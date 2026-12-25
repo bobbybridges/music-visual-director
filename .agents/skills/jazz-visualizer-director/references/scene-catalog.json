@@ -1,7 +1,12 @@
 {
   "version": "1.0",
-  "sceneCount": 120,
+  "sceneCount": 128,
   "categories": [
+    {
+      "id": "art-deco",
+      "label": "Art Deco & Geometric",
+      "count": 8
+    },
     {
       "id": "slice-of-life",
       "label": "Slice of Life",
@@ -311,7 +316,30 @@
     "treble",
     "beat"
   ],
+  "decoFrameOptions": [
+    "none",
+    "proscenium",
+    "chrysler-arch",
+    "ziggurat-corner",
+    "marquee-double",
+    "diamond-keyline"
+  ],
+  "decoMotifOptions": [
+    "none",
+    "sunburst-rays",
+    "fan-scales",
+    "chevron-weave",
+    "diamond-lattice",
+    "compass-halo"
+  ],
   "transitionTypes": [
+    "shape-morph",
+    "deco-fan-unfold",
+    "diamond-tile-morph",
+    "kaleido-shard-morph",
+    "chevron-louver-wipe",
+    "ziggurat-iris",
+    "ribbon-weave-morph",
     "crossfade",
     "dissolve-black",
     "iris-wipe",
@@ -331,6 +359,561 @@
     "sinePulse"
   ],
   "scenes": [
+    {
+      "id": "deco-chrysler-spire",
+      "name": "Chrysler Spire & Sunburst",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Monumental Manhattan Art Deco skyline crowned by a fluted Chrysler arch spire, radiating golden sunburst fans, and searching brass skybeams.",
+      "tags": [
+        "art-deco",
+        "chrysler",
+        "sunburst",
+        "skyline",
+        "geometric",
+        "manhattan"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "concert opener",
+        "big band brass",
+        "swing finale",
+        "title backdrop"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.14,
+        "bloom": 0.45,
+        "decoFrame": "ziggurat-corner",
+        "decoAccent": 0.65
+      },
+      "interactionHint": "Move pointer to steer the sunburst zenith & brass skybeams; click to fire a golden starburst flare.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "rayCount",
+          "label": "Sunburst Rays",
+          "min": 12,
+          "max": 48,
+          "step": 2,
+          "default": 28
+        },
+        {
+          "type": "range",
+          "key": "towerCount",
+          "label": "Skyline Towers",
+          "min": 3,
+          "max": 11,
+          "step": 2,
+          "default": 7
+        },
+        {
+          "type": "range",
+          "key": "crownTiers",
+          "label": "Crown Tiers",
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "type": "range",
+          "key": "beamSweep",
+          "label": "Skybeam Sweep",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "toggle",
+          "key": "litWindows",
+          "label": "Audio Windows",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "deco-great-gatsby-fans",
+      "name": "Gilded Peacock Fans",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Layered rows of shimmering Art Deco peacock fan scallops opening and undulating with inlaid brass hairlines and diamond pips.",
+      "tags": [
+        "art-deco",
+        "gatsby",
+        "peacock",
+        "fans",
+        "scallops",
+        "pattern"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "swing groove",
+        "cocktail jazz",
+        "vocal ballads",
+        "glamour stage"
+      ],
+      "defaultParams": {
+        "palette": "emerald-smoke",
+        "trail": 0.12,
+        "bloom": 0.35,
+        "decoFrame": "marquee-double",
+        "decoAccent": 0.6
+      },
+      "interactionHint": "Sweep pointer across the stage to ripple the fans open; click to trigger a diagonal shimmer wave.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "fanColumns",
+          "label": "Fan Columns",
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "default": 7
+        },
+        {
+          "type": "range",
+          "key": "fanRows",
+          "label": "Fan Rows",
+          "min": 3,
+          "max": 9,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "type": "range",
+          "key": "ribsPerFan",
+          "label": "Ribs per Fan",
+          "min": 5,
+          "max": 19,
+          "step": 2,
+          "default": 11
+        },
+        {
+          "type": "range",
+          "key": "shimmer",
+          "label": "Brass Shimmer",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.72
+        },
+        {
+          "type": "toggle",
+          "key": "counterRipple",
+          "label": "Counter Ripple",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "deco-radio-city-proscenium",
+      "name": "Radio City Proscenium",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Iconic nested telescoping glowing stage arches framing a geometric equalizing horizon and gilded chevron apron.",
+      "tags": [
+        "art-deco",
+        "radio-city",
+        "proscenium",
+        "arches",
+        "stage",
+        "theater"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "concert intro",
+        "big band shout",
+        "encore",
+        "horns spotlight"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "trail": 0.16,
+        "bloom": 0.55
+      },
+      "interactionHint": "Move pointer vertically to adjust arch perspective; click to cascade an arch light chase.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "archCount",
+          "label": "Nested Arches",
+          "min": 4,
+          "max": 14,
+          "step": 1,
+          "default": 9
+        },
+        {
+          "type": "range",
+          "key": "eqBars",
+          "label": "Stage EQ Bars",
+          "min": 12,
+          "max": 48,
+          "step": 4,
+          "default": 28
+        },
+        {
+          "type": "range",
+          "key": "chaseSpeed",
+          "label": "Light Chase",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.2
+        },
+        {
+          "type": "toggle",
+          "key": "showCurtainLines",
+          "label": "Deco Drapery",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "deco-metropolis-clockwork",
+      "name": "Metropolis Clockwork Dial",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Monumental brass astronomical horology dial with counter-rotating notched gear rings, Roman ticks, and beat-locked sweep hands.",
+      "tags": [
+        "art-deco",
+        "metropolis",
+        "clock",
+        "gears",
+        "roman",
+        "geometric"
+      ],
+      "energyRange": [
+        0.1,
+        0.9
+      ],
+      "bestFor": [
+        "odd meter",
+        "drum solo",
+        "syncopated swing",
+        "tempo build"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0.15,
+        "bloom": 0.38,
+        "decoFrame": "diamond-keyline",
+        "decoAccent": 0.5
+      },
+      "interactionHint": "Move pointer to shift the dial tilt; click to chime a radial harmonic tick pulse.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "ringCount",
+          "label": "Gear Rings",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "range",
+          "key": "tickDensity",
+          "label": "Dial Ticks",
+          "min": 24,
+          "max": 96,
+          "step": 12,
+          "default": 60
+        },
+        {
+          "type": "range",
+          "key": "gearTeeth",
+          "label": "Gear Teeth",
+          "min": 12,
+          "max": 40,
+          "step": 4,
+          "default": 24
+        },
+        {
+          "type": "toggle",
+          "key": "beatLock",
+          "label": "Beat-Lock Hands",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "deco-stained-chevron-cathedral",
+      "name": "Chevron & Diamond Cathedral",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Soaring symmetrical stained-glass chevron ribs and luminous diamond lancets pulsing upward with cathedral organ brilliance.",
+      "tags": [
+        "art-deco",
+        "chevron",
+        "cathedral",
+        "stained-glass",
+        "symmetry",
+        "diamonds"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "spiritual jazz",
+        "modal vamp",
+        "brass chorale",
+        "anthem"
+      ],
+      "defaultParams": {
+        "palette": "arctic-aurora",
+        "trail": 0.18,
+        "bloom": 0.5
+      },
+      "interactionHint": "Move pointer to steer vertical symmetry glow; click to illuminate every lancet upward.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "tiers",
+          "label": "Chevron Tiers",
+          "min": 5,
+          "max": 16,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "range",
+          "key": "panels",
+          "label": "Lancet Columns",
+          "min": 3,
+          "max": 9,
+          "step": 2,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "pitch",
+          "label": "Chevron Pitch",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "toggle",
+          "key": "invertFlow",
+          "label": "Invert Flow",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "deco-orient-express-lounge",
+      "name": "Orient Express Marquetry",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Warm inlaid walnut-and-brass train carriage marquetry panels gliding past scrolling twilight silhouettes and geometric frosted lamps.",
+      "tags": [
+        "art-deco",
+        "orient-express",
+        "train",
+        "marquetry",
+        "brass",
+        "luxury"
+      ],
+      "energyRange": [
+        0.05,
+        0.8
+      ],
+      "bestFor": [
+        "late-night lounge",
+        "bossa nova",
+        "tenor ballad",
+        "noir"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.14,
+        "bloom": 0.42
+      },
+      "interactionHint": "Move pointer horizontally to adjust travel speed; click to chime the carriage brass sconce lamps.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "trainSpeed",
+          "label": "Travel Speed",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "windowCount",
+          "label": "Window Bays",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "inlayDetail",
+          "label": "Inlay Detail",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.75
+        },
+        {
+          "type": "toggle",
+          "key": "rainStreaks",
+          "label": "Rain Streaks",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "deco-bauhaus-prism-lines",
+      "name": "Deco Minimal Line & Prism",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Ultra-clean Swiss/Art Deco geometric composition of floating intersecting circles, razor hairlines, offset prism bars, and golden diamonds.",
+      "tags": [
+        "art-deco",
+        "minimal",
+        "lines",
+        "bauhaus",
+        "shapes",
+        "swiss",
+        "clean"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "cool jazz",
+        "minimalist intro",
+        "piano trio",
+        "album poster"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.1,
+        "bloom": 0.22
+      },
+      "interactionHint": "Move pointer to parallax the geometric composition; click to cycle the prism orientation.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "ringLayers",
+          "label": "Circle Rings",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "barPairs",
+          "label": "Prism Bars",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "lineDensity",
+          "label": "Drafting Lines",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "toggle",
+          "key": "goldenGrid",
+          "label": "Golden Ratio Grid",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "deco-celestial-astrolabe",
+      "name": "Gilded Deco Astrolabe",
+      "category": "art-deco",
+      "engine": "canvas2d",
+      "description": "Celestial Art Deco planetarium astrolabe with nested brass meridian arcs, orbiting geometric moons, and crisp constellation drafting lines.",
+      "tags": [
+        "art-deco",
+        "astrolabe",
+        "celestial",
+        "stars",
+        "brass",
+        "geometry"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "space jazz",
+        "celestial ballad",
+        "quartet build",
+        "encore finale"
+      ],
+      "defaultParams": {
+        "palette": "midnight-jazz",
+        "trail": 0.22,
+        "bloom": 0.48,
+        "decoFrame": "chrysler-arch",
+        "decoAccent": 0.48
+      },
+      "interactionHint": "Move pointer to tilt the orbital plane; click to fire a golden equinox alignment.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "orbitRings",
+          "label": "Orbital Rings",
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "starCount",
+          "label": "Starbursts",
+          "min": 6,
+          "max": 24,
+          "step": 2,
+          "default": 14
+        },
+        {
+          "type": "range",
+          "key": "tilt",
+          "label": "Elliptic Tilt",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.58
+        },
+        {
+          "type": "toggle",
+          "key": "constellationLines",
+          "label": "Drafting Chords",
+          "default": true
+        }
+      ]
+    },
     {
       "id": "life-subway-car",
       "name": "Midnight Jazz Subway Car",
@@ -3019,7 +3602,33 @@
         "palette": "blue-note",
         "trail": 0.15,
         "bloom": 0.15
-      }
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "columns",
+          "label": "Block Columns",
+          "min": 6,
+          "max": 18,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "range",
+          "key": "ruleWeight",
+          "label": "Hairline Weight",
+          "min": 0.6,
+          "max": 2.5,
+          "step": 0.1,
+          "default": 1.2
+        },
+        {
+          "type": "toggle",
+          "key": "showGridRules",
+          "label": "Swiss Guide Lines",
+          "default": true
+        }
+      ]
     },
     {
       "id": "jazz-vinyl-grooves",
@@ -3251,7 +3860,33 @@
         "palette": "golden-brass",
         "trail": 0.2,
         "bloom": 0.45
-      }
+      },
+      "customParams": [
+        {
+          "type": "range",
+          "key": "rays",
+          "label": "Sunburst Rays",
+          "min": 10,
+          "max": 40,
+          "step": 2,
+          "default": 22
+        },
+        {
+          "type": "range",
+          "key": "arches",
+          "label": "Stepped Arches",
+          "min": 3,
+          "max": 10,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "type": "toggle",
+          "key": "chevrons",
+          "label": "Chevron Plinth",
+          "default": true
+        }
+      ]
     },
     {
       "id": "jazz-vu-console",

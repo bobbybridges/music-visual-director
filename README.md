@@ -1,13 +1,14 @@
 # Nocturne Viz — Procedural Jazz Audio Visualizer Library, Concert Studio & AI Director Skill
 
-A web-based procedural audio visualizer studio and framework-agnostic TypeScript library featuring **120 distinct scenes** across **11 visual disciplines**, built for live jazz band concerts and AI-choreographed audiovisual tracks.
+A web-based procedural audio visualizer studio and framework-agnostic TypeScript library featuring **128 distinct scenes** across **12 visual disciplines**, built for live jazz band concerts and AI-choreographed audiovisual tracks.
 
 ## Highlights
 
-- **Bespoke Scene Controls & Interactive Dioramas** — rich per-scene sliders and pointer interactivity across Escher/Op-Art dioramas and Slice of Life real-world environments.
+- **Modular Art Deco Stage Layer** — composable `decoFrame` (`proscenium`, `chrysler-arch`, `ziggurat-corner`, `marquee-double`, `diamond-keyline`), `decoMotif` (`sunburst-rays`, `fan-scales`, `chevron-weave`, `diamond-lattice`, `compass-halo`), `decoAccent`, and `decoLineWeight` controls that layer cleanly over **any** 2D, GLSL, or Three.js scene.
+- **17 Procedural Transitions (7 Geometric Shape Morphs)** — `shape-morph`, `deco-fan-unfold`, `diamond-tile-morph`, `kaleido-shard-morph`, `chevron-louver-wipe`, `ziggurat-iris`, and `ribbon-weave-morph`, plus cinematic story transitions (`follow-zoom`, `door-slide`, `water-morph`, `pan-dolly`, `curtain-iris`) and classics.
+- **Bespoke Scene Controls & Interactive Dioramas** — rich per-scene sliders and pointer interactivity across Art Deco, Escher/Op-Art dioramas, and Slice of Life real-world environments.
 - **Real-Time AudioCues Engine** — beat- and bar-synced colors, orientations, spawning, and phrase-synced transitions, paired with a live `B M H P [BPM]` cue monitor.
-- **10 Seamless Procedural Transitions** — `crossfade`, `flash-cut`, `zoom-warp`, `radial-wipe`, `kaleido-melt`, `follow-zoom`, `door-slide`, `water-morph`, `pan-dolly`, and `curtain-iris` with focal-point handoff.
-- **5 Bundled `.show.json` Tracks** — `midnight-transit-story`, `koi-to-sushi-odyssey`, `escher-impossible-suite`, `midnight-quartet`, and `cosmic-big-band`.
+- **6 Bundled `.show.json` Tracks** — `art-deco-gala`, `midnight-transit-story`, `koi-to-sushi-odyssey`, `escher-impossible-suite`, `midnight-quartet`, and `cosmic-big-band`.
 
 ## Quick Start
 
@@ -23,7 +24,7 @@ Open `http://localhost:5173`.
 - Switch to **Live Mic** during a concert to react directly to stage microphones or a mixer line-in (feedback-safe: live mic input is never routed back to speakers).
 - Press **`H`** to enter pure **Concert Projection Mode** (hides all UI), **`F`** for fullscreen, **`Space`** to play/pause (or advance to the next cue in **Live Concert Cues** mode), and **`[` / `]`** to step through scenes.
 
-## Scene Library (120 Scenes · 11 Categories)
+## Scene Library (128 Scenes · 12 Categories)
 
 1. **Oscilloscope & Waveforms (11)** — CRT phosphor trace, XY Lissajous harmonograph, polar radial scope, Fourier epicycles, spirograph rose, perspective ribbons, pulsar spectrogram ridges, radar scope, Chladni acoustic plate, plucked strings, Takens phase portrait.
 2. **Euclidean & Sacred Geometry (11)** — nested polygons, Flower of Life, Metatron's cube, Fibonacci phyllotaxis, Voronoi stained glass, constellation mesh, N-fold vector mandala, Bauhaus concentric arcs, interlocking triangles, Bjorklund Euclidean polyrhythms, Apollonian packing.
@@ -38,6 +39,8 @@ Open `http://localhost:5173`.
 11. **Slice of Life (10)** — Wes Anderson-inspired geometric real-world scenes with moving characters, procedural choreography, and focal-point story transitions:
     - `life-subway-car`, `life-subway-station`, `life-rainy-cafe`, `life-rooftop-jazz`, `life-vinyl-shop`
     - `life-koi-pond`, `life-bear-river`, `life-sushi-conveyor`, `life-ferris-pier`, `life-greenhouse-conservatory`
+12. **Art Deco & Geometric (8)** — crisp modular architectural linework, sunburst fans, stepped ziggurats, clockwork horology, chevron cathedrals, and minimal Swiss/Deco compositions:
+    - `deco-chrysler-spire`, `deco-great-gatsby-fans`, `deco-radio-city-proscenium`, `deco-metropolis-clockwork`, `deco-stained-chevron-cathedral`, `deco-orient-express-lounge`, `deco-bauhaus-prism-lines`, `deco-celestial-astrolabe`
 
 ## Using the TypeScript Library
 
@@ -65,7 +68,7 @@ Located at `.agents/skills/jazz-visualizer-director/`:
 python .agents/skills/jazz-visualizer-director/scripts/analyze_song.py song.wav --out analysis.json
 
 # 2. Ask your LLM to run the jazz-visualizer-director skill on analysis.json
-# 3. Validate the generated show against all 120 scenes and 20 palettes
+# 3. Validate the generated show against all 128 scenes and 20 palettes
 python .agents/skills/jazz-visualizer-director/scripts/validate_show.py public/shows/my-song.show.json \
   --catalog .agents/skills/jazz-visualizer-director/references/scene-catalog.json
 

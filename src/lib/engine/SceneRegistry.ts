@@ -86,7 +86,11 @@ export class SceneRegistry {
         hueShift: [-180, 180],
       },
       audioFocusOptions: ['full', 'bass', 'lowMid', 'mid', 'highMid', 'treble', 'beat'],
+      decoFrameOptions: ['none', 'proscenium', 'chrysler-arch', 'ziggurat-corner', 'marquee-double', 'diamond-keyline'],
+      decoMotifOptions: ['none', 'sunburst-rays', 'fan-scales', 'chevron-weave', 'diamond-lattice', 'compass-halo'],
       transitionTypes: [
+        'shape-morph', 'deco-fan-unfold', 'diamond-tile-morph', 'kaleido-shard-morph',
+        'chevron-louver-wipe', 'ziggurat-iris', 'ribbon-weave-morph',
         'crossfade', 'dissolve-black', 'iris-wipe', 'flash-cut', 'zoom-blend',
         'follow-zoom', 'door-slide', 'water-morph', 'pan-dolly', 'curtain-iris',
       ],

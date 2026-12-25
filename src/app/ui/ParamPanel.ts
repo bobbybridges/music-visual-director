@@ -1,14 +1,33 @@
 import {
-  DEFAULT_SCENE_PARAMS,
   PALETTE_LIST,
   PARAM_RANGES,
   type AudioFocus,
   type CustomParamDef,
   type CustomParamValues,
+  type DecoFrameStyle,
+  type DecoMotifStyle,
   type NumericSceneParams,
   type SceneDefinition,
   type SceneParams,
 } from '../../lib';
+
+const DECO_FRAMES: Array<{ id: DecoFrameStyle; label: string }> = [
+  { id: 'none', label: 'Off' },
+  { id: 'proscenium', label: 'Proscenium' },
+  { id: 'chrysler-arch', label: 'Chrysler' },
+  { id: 'ziggurat-corner', label: 'Ziggurat' },
+  { id: 'marquee-double', label: 'Marquee' },
+  { id: 'diamond-keyline', label: 'Keyline' },
+];
+
+const DECO_MOTIFS: Array<{ id: DecoMotifStyle; label: string }> = [
+  { id: 'none', label: 'Off' },
+  { id: 'sunburst-rays', label: 'Sunburst' },
+  { id: 'fan-scales', label: 'Fans' },
+  { id: 'chevron-weave', label: 'Chevrons' },
+  { id: 'diamond-lattice', label: 'Lattice' },
+  { id: 'compass-halo', label: 'Compass' },
+];
 
 const FOCUS_OPTIONS: Array<{ id: AudioFocus; label: string }> = [
   { id: 'full', label: 'Full' },
@@ -28,6 +47,10 @@ export class ParamPanel {
   private sliders = new Map<keyof NumericSceneParams, { input: HTMLInputElement; val: HTMLElement }>();
   private paletteBtns = new Map<string, HTMLElement>();
   private focusBtns = new Map<AudioFocus, HTMLElement>();
+  private decoFrameBtns = new Map<DecoFrameStyle, HTMLButtonElement>();
+  private decoMotifBtns = new Map<DecoMotifStyle, HTMLButtonElement>();
+  private decoAccentSlider!: { input: HTMLInputElement; val: HTMLElement };
+  private decoLineSlider!: { input: HTMLInputElement; val: HTMLElement };
 
   private customSection: HTMLElement;
   private customTitleEl: HTMLElement;
@@ -66,6 +89,25 @@ export class ParamPanel {
           <div data-role="custom-body"></div>
         </div>
         <div class="param-section">
+          <div class="param-label"><span>Modular Art Deco Stage</span></div>
+          <div class="custom-select-row" style="margin-bottom:6px">
+            <div class="param-label" style="font-size:9.5px"><span>Frame</span></div>
+            <div class="seg-pills" data-role="deco-frames"></div>
+          </div>
+          <div class="custom-select-row" style="margin-bottom:8px">
+            <div class="param-label" style="font-size:9.5px"><span>Motif</span></div>
+            <div class="seg-pills" data-role="deco-motifs"></div>
+          </div>
+          <div class="slider-row">
+            <div class="param-label"><span>Deco Accent</span><span data-role="deco-accent-val">0.60</span></div>
+            <input type="range" min="0" max="1" step="0.01" value="${initial.decoAccent ?? 0.6}" data-role="deco-accent" />
+          </div>
+          <div class="slider-row">
+            <div class="param-label"><span>Line Weight</span><span data-role="deco-lw-val">1.25</span></div>
+            <input type="range" min="0.5" max="3" step="0.05" value="${initial.decoLineWeight ?? 1.25}" data-role="deco-lw" />
+          </div>
+        </div>
+        <div class="param-section">
           <div class="param-label"><span>Color Palette (20)</span></div>
           <div class="palette-grid" data-role="palettes"></div>
         </div>
@@ -84,6 +126,50 @@ export class ParamPanel {
     this.customTitleEl = this.el.querySelector('[data-role="custom-title"]')!;
     this.hintEl = this.el.querySelector('[data-role="hint"]')!;
     this.customBody = this.el.querySelector('[data-role="custom-body"]')!;
+
+    const decoFrameRow = this.el.querySelector('[data-role="deco-frames"]')!;
+    for (const df of DECO_FRAMES) {
+      const b = document.createElement('button');
+      b.className = 'seg-pill';
+      b.textContent = df.label;
+      b.addEventListener('click', () => {
+        this.onChange({ decoFrame: df.id });
+        this.decoFrameBtns.forEach((el, id) => el.classList.toggle('active', id === df.id));
+      });
+      this.decoFrameBtns.set(df.id, b);
+      decoFrameRow.appendChild(b);
+    }
+
+    const decoMotifRow = this.el.querySelector('[data-role="deco-motifs"]')!;
+    for (const dm of DECO_MOTIFS) {
+      const b = document.createElement('button');
+      b.className = 'seg-pill';
+      b.textContent = dm.label;
+      b.addEventListener('click', () => {
+        this.onChange({ decoMotif: dm.id });
+        this.decoMotifBtns.forEach((el, id) => el.classList.toggle('active', id === dm.id));
+      });
+      this.decoMotifBtns.set(dm.id, b);
+      decoMotifRow.appendChild(b);
+    }
+
+    const decoAccentInput = this.el.querySelector<HTMLInputElement>('[data-role="deco-accent"]')!;
+    const decoAccentVal = this.el.querySelector<HTMLElement>('[data-role="deco-accent-val"]')!;
+    decoAccentInput.addEventListener('input', () => {
+      const v = parseFloat(decoAccentInput.value);
+      decoAccentVal.textContent = v.toFixed(2);
+      this.onChange({ decoAccent: v });
+    });
+    this.decoAccentSlider = { input: decoAccentInput, val: decoAccentVal };
+
+    const decoLwInput = this.el.querySelector<HTMLInputElement>('[data-role="deco-lw"]')!;
+    const decoLwVal = this.el.querySelector<HTMLElement>('[data-role="deco-lw-val"]')!;
+    decoLwInput.addEventListener('input', () => {
+      const v = parseFloat(decoLwInput.value);
+      decoLwVal.textContent = v.toFixed(2);
+      this.onChange({ decoLineWeight: v });
+    });
+    this.decoLineSlider = { input: decoLwInput, val: decoLwVal };
 
     const palGrid = this.el.querySelector('[data-role="palettes"]')!;
     for (const p of PALETTE_LIST) {
@@ -148,6 +234,9 @@ export class ParamPanel {
           }
         }
       }
+      const useDeco = Math.random() > 0.35;
+      const df = useDeco ? DECO_FRAMES[1 + Math.floor(Math.random() * (DECO_FRAMES.length - 1))].id : 'none';
+      const dm = Math.random() > 0.55 ? DECO_MOTIFS[1 + Math.floor(Math.random() * (DECO_MOTIFS.length - 1))].id : 'none';
       const patch: Partial<SceneParams> = {
         palette: p,
         intensity: Number((0.78 + Math.random() * 0.62).toFixed(2)),
@@ -160,6 +249,10 @@ export class ParamPanel {
         trail: Number((0.08 + Math.random() * 0.45).toFixed(2)),
         rotation: Number(((Math.random() - 0.5) * 1.4).toFixed(2)),
         hueShift: 0,
+        decoFrame: df,
+        decoMotif: dm,
+        decoAccent: Number((0.45 + Math.random() * 0.4).toFixed(2)),
+        decoLineWeight: Number((0.9 + Math.random() * 1.0).toFixed(2)),
         custom: customPatch,
       };
       this.onChange(patch);
@@ -264,6 +357,16 @@ export class ParamPanel {
   public sync(params: SceneParams): void {
     this.paletteBtns.forEach((btn, id) => btn.classList.toggle('active', id === params.palette));
     this.focusBtns.forEach((btn, id) => btn.classList.toggle('active', id === params.audioFocus));
+    const df = params.decoFrame ?? 'none';
+    const dm = params.decoMotif ?? 'none';
+    this.decoFrameBtns.forEach((btn, id) => btn.classList.toggle('active', id === df));
+    this.decoMotifBtns.forEach((btn, id) => btn.classList.toggle('active', id === dm));
+    const da = params.decoAccent ?? 0.6;
+    if (document.activeElement !== this.decoAccentSlider.input) this.decoAccentSlider.input.value = String(da);
+    this.decoAccentSlider.val.textContent = da.toFixed(2);
+    const dlw = params.decoLineWeight ?? 1.25;
+    if (document.activeElement !== this.decoLineSlider.input) this.decoLineSlider.input.value = String(dlw);
+    this.decoLineSlider.val.textContent = dlw.toFixed(2);
     this.sliders.forEach(({ input, val }, key) => {
       const v = params[key];
       if (document.activeElement !== input) input.value = String(v);

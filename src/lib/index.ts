@@ -6,4 +6,7 @@ export { analyzeAudioFile } from './audio/OfflineAnalyzer';
 export { SceneRegistry } from './engine/SceneRegistry';
 export { TimelineDirector, applyEasing, type DirectorMode } from './engine/TimelineDirector';
 export { VisualizerEngine, type VisualizerEngineOptions } from './engine/VisualizerEngine';
+export { renderArtDecoStageLayer } from './renderers/ArtDecoLayer';
+export { isGeometricTransition, renderGeometricTransition, type GeometricTransitionContext } from './renderers/GeometricTransitions';
+export * from './scenes/artDecoKit';
 export { ALL_SCENES } from './scenes';

@@ -1,5 +1,6 @@
 import type { SceneDefinition } from '../types';
 import { mixRgb, mulberry32 } from './helpers2d';
+import { drawChevronBand, drawDecoBorder, drawPinstripeRule, drawStarburstMedallion, drawSteppedArch, drawSunburstFan } from './artDecoKit';
 
 export const CAT04_JAZZ: SceneDefinition[] = [
   {
@@ -13,38 +14,50 @@ export const CAT04_JAZZ: SceneDefinition[] = [
       energyRange: [0.1, 0.85],
       bestFor: ['hard bop', 'swing head', 'trumpet intro', 'album tribute'],
       defaultParams: { palette: 'blue-note', trail: 0.15, bloom: 0.15 },
+      customParams: [
+        { type: 'range', key: 'columns', label: 'Block Columns', min: 6, max: 18, step: 1, default: 10 },
+        { type: 'range', key: 'ruleWeight', label: 'Hairline Weight', min: 0.6, max: 2.5, step: 0.1, default: 1.2 },
+        { type: 'toggle', key: 'showGridRules', label: 'Swiss Guide Lines', default: true },
+      ],
     },
     create2D: () => ({
-      render({ ctx, width, height, audio, params, palette, sceneTime }) {
-        const bars = 6 + Math.round(params.complexity * 10);
+      render({ ctx, width, height, audio, params, palette, sceneTime, custom }) {
+        const bars = Math.max(6, Math.round(Number(custom.columns ?? 10) + (params.complexity - 0.5) * 6));
+        const ruleW = Number(custom.ruleWeight ?? 1.2);
+        const showRules = custom.showGridRules !== false;
         const padX = width * 0.08;
         const barW = ((width - padX * 2) / bars) * 0.84;
         const gap = ((width - padX * 2) / bars) * 0.16;
 
         ctx.save();
-        // Horizontal Swiss guide rules
-        ctx.fillStyle = palette.css(palette.accent, 0.14);
-        ctx.fillRect(padX, height * 0.5 - 1, width - padX * 2, 2);
+        if (showRules) {
+          drawPinstripeRule(ctx, padX, height * 0.5, width - padX, height * 0.5, palette.css(palette.primary, 0.35), palette.accent, 6, ruleW);
+          drawPinstripeRule(ctx, padX, height * 0.16, width - padX, height * 0.16, palette.css(palette.accent, 0.22), palette.accent, 4, ruleW * 0.8);
+          drawPinstripeRule(ctx, padX, height * 0.84, width - padX, height * 0.84, palette.css(palette.accent, 0.22), palette.accent, 4, ruleW * 0.8);
+        }
 
         for (let i = 0; i < bars; i++) {
           const u = i / Math.max(1, bars - 1);
           const sp = audio.spectrum[Math.floor(u * 90)] ?? 0.2;
           const h = height * (0.16 + sp * 0.62 * params.intensity);
           const x = padX + i * (barW + gap);
-          const yShift = Math.sin(sceneTime * 0.8 + i * 0.7) * height * 0.06;
+          const yShift = Math.sin(sceneTime * 0.8 * audio.cues.orientationSign + i * 0.7) * height * 0.06;
           const y = height * 0.5 - h * 0.5 + yShift;
 
           ctx.fillStyle = i % 3 === 0 ? palette.primary : i % 3 === 1 ? palette.secondary : palette.accent;
           ctx.fillRect(x, y, barW, h);
 
-          // Constructivist offset accent cap
+          // Crisp Swiss offset wireframe echo & geometric cap
+          ctx.strokeStyle = palette.css(palette.accent, 0.55);
+          ctx.lineWidth = ruleW;
+          ctx.strokeRect(x + 4, y - 4, barW, h);
           ctx.fillStyle = palette.bg;
           ctx.fillRect(x + barW * 0.18, y + h * 0.14, barW * 0.64, 5);
         }
 
-        // Bold vinyl-sleeve disc accent
-        const discR = Math.min(width, height) * (0.12 + audio.beatPulse * 0.04) * params.scale;
-        ctx.fillStyle = palette.css(palette.accent, 0.9);
+        // Bold vinyl-sleeve disc accent + hairline crosshairs
+        const discR = Math.min(width, height) * (0.11 + audio.beatPulse * 0.035) * params.scale;
+        ctx.fillStyle = palette.css(palette.accent, 0.92);
         ctx.beginPath();
         ctx.arc(width * 0.16, height * 0.24, discR, 0, Math.PI * 2);
         ctx.fill();
@@ -52,6 +65,7 @@ export const CAT04_JAZZ: SceneDefinition[] = [
         ctx.beginPath();
         ctx.arc(width * 0.16, height * 0.24, discR * 0.34, 0, Math.PI * 2);
         ctx.fill();
+        drawDecoBorder(ctx, width, height, palette.css(palette.primary, 0.42), palette.css(palette.accent, 0.55), ruleW * 0.9, 24, audio.beatPulse * 0.4);
         ctx.restore();
       },
     }),
@@ -547,41 +561,46 @@ export const CAT04_JAZZ: SceneDefinition[] = [
       energyRange: [0.15, 0.95],
       bestFor: ['big band opener', 'swing finale', 'brass fanfare', 'concert title'],
       defaultParams: { palette: 'golden-brass', trail: 0.2, bloom: 0.45 },
+      customParams: [
+        { type: 'range', key: 'rays', label: 'Sunburst Rays', min: 10, max: 40, step: 2, default: 22 },
+        { type: 'range', key: 'arches', label: 'Stepped Arches', min: 3, max: 10, step: 1, default: 6 },
+        { type: 'toggle', key: 'chevrons', label: 'Chevron Plinth', default: true },
+      ],
     },
     create2D: () => ({
-      render({ ctx, width, height, audio, params, palette, sceneTime }) {
+      render({ ctx, width, height, audio, params, palette, sceneTime, custom }) {
         const cx = width * 0.5;
-        const cy = height * 0.72;
+        const cy = height * 0.74;
         const maxR = Math.hypot(width, height) * 0.78 * params.scale;
-        const rays = 14 + Math.round(params.complexity * 18);
+        const rays = Math.max(10, Math.round(Number(custom.rays ?? 22)));
+        const arches = Math.max(3, Math.round(Number(custom.arches ?? 6)));
+        const showChevrons = custom.chevrons !== false;
+        const pulse = audio.beatPulse * 0.6 + audio.cues.bassPulse * 0.4;
 
         ctx.save();
-        ctx.translate(cx, cy);
-        // Radiating golden rays
-        for (let i = 0; i < rays; i++) {
-          const u = i / rays;
-          const a0 = -Math.PI + u * Math.PI;
-          const a1 = a0 + (Math.PI / rays) * (0.48 + (audio.spectrum[Math.floor(u * 80)] ?? 0) * 0.35);
-          ctx.fillStyle = i % 2 === 0 ? palette.css(palette.primary, 0.24 + audio.energy * 0.35) : palette.css(palette.secondary, 0.16);
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.arc(0, 0, maxR * (0.9 + Math.sin(sceneTime * 0.8 + i) * 0.08), a0, a1);
-          ctx.closePath();
-          ctx.fill();
-        }
+        drawSunburstFan(
+          ctx,
+          cx,
+          cy,
+          Math.min(width, height) * 0.08,
+          maxR,
+          rays,
+          -Math.PI + Math.sin(sceneTime * 0.25) * 0.04 * audio.cues.orientationSign,
+          Math.sin(sceneTime * 0.25) * 0.04 * audio.cues.orientationSign,
+          palette.css(palette.primary, 0.26 + audio.energy * 0.3),
+          palette.css(palette.secondary, 0.14),
+          palette.css(palette.accent, 0.55),
+          1.2,
+          pulse,
+        );
 
-        // Stepped Art Deco concentric arches
-        const arches = 5 + Math.round(params.symmetry * 4);
-        for (let i = 1; i <= arches; i++) {
-          const r = (Math.min(width, height) * 0.62 * i) / arches * (1 + audio.beatPulse * 0.05);
-          ctx.strokeStyle = i % 2 === 0 ? palette.accent : palette.primary;
-          ctx.lineWidth = i === arches ? 3.5 : 2.0;
-          ctx.shadowColor = palette.accent;
-          ctx.shadowBlur = params.bloom * 16;
-          ctx.beginPath();
-          ctx.arc(0, 0, r, -Math.PI, 0);
-          ctx.stroke();
+        drawSteppedArch(ctx, cx, cy, Math.min(width, height) * 0.52, Math.min(width, height) * 0.48, arches, palette.accent, palette.css(palette.primary, 0.15), 2.0);
+        drawStarburstMedallion(ctx, cx, cy, Math.min(width, height) * (0.1 + pulse * 0.03), 12, sceneTime * 0.35 * audio.cues.orientationSign, palette.primary, palette.accent, 1.3);
+
+        if (showChevrons) {
+          drawChevronBand(ctx, 0, cy + 16, width, Math.max(24, height - cy - 28), 14, false, palette.css(palette.secondary, 0.25), palette.accent, 1.4);
         }
+        drawPinstripeRule(ctx, width * 0.04, cy, width * 0.96, cy, palette.primary, palette.accent, 6, 1.5);
         ctx.restore();
       },
     }),

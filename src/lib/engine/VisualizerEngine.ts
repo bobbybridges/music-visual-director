@@ -15,6 +15,8 @@ import { JazzSynthDemo } from '../audio/JazzSynthDemo';
 import { Canvas2DHost } from '../renderers/Canvas2DHost';
 import { WebGLShaderHost } from '../renderers/WebGLShaderHost';
 import { Three3DHost } from '../renderers/Three3DHost';
+import { renderArtDecoStageLayer } from '../renderers/ArtDecoLayer';
+import { isGeometricTransition, renderGeometricTransition } from '../renderers/GeometricTransitions';
 import { SceneRegistry } from './SceneRegistry';
 import { TimelineDirector, applyEasing } from './TimelineDirector';
 
@@ -314,17 +316,29 @@ export class VisualizerEngine {
     this.activeScene = def;
     this.sceneTime = 0;
 
-    // Seed fresh scene-specific custom defaults when entering a new scene
+    // Seed fresh scene-specific custom defaults when entering a new scene.
+    // Keep modular Art Deco frame/motif sticky across manual browsing unless explicitly overridden.
     const defaultsCustom = this.buildDefaultCustom(def);
+    const stickyDeco = {
+      decoFrame: this.params.decoFrame ?? 'none',
+      decoMotif: this.params.decoMotif ?? 'none',
+      decoAccent: this.params.decoAccent ?? 0.6,
+      decoLineWeight: this.params.decoLineWeight ?? 1.25,
+    };
     if (applyDefaults && def.meta.defaultParams) {
       this.params = {
         ...this.params,
         ...def.meta.defaultParams,
+        decoFrame: def.meta.defaultParams.decoFrame !== undefined ? def.meta.defaultParams.decoFrame : stickyDeco.decoFrame,
+        decoMotif: def.meta.defaultParams.decoMotif !== undefined ? def.meta.defaultParams.decoMotif : stickyDeco.decoMotif,
+        decoAccent: def.meta.defaultParams.decoAccent !== undefined ? def.meta.defaultParams.decoAccent : stickyDeco.decoAccent,
+        decoLineWeight: def.meta.defaultParams.decoLineWeight !== undefined ? def.meta.defaultParams.decoLineWeight : stickyDeco.decoLineWeight,
         custom: { ...defaultsCustom, ...(def.meta.defaultParams.custom ?? {}) },
       };
     } else {
       this.params = {
         ...this.params,
+        ...stickyDeco,
         custom: defaultsCustom,
       };
     }
@@ -347,7 +361,7 @@ export class VisualizerEngine {
     const idx = this.activeScene ? list.findIndex((s) => s.meta.id === this.activeScene!.meta.id) : 0;
     const nextIdx = (idx + delta + list.length) % list.length;
     const next = list[nextIdx];
-    this.setScene(next.meta.id, { type: 'crossfade', duration: 0.75 });
+    this.setScene(next.meta.id, { type: 'shape-morph', duration: 1.35 });
     return next;
   }
 
@@ -440,7 +454,23 @@ export class VisualizerEngine {
       const t = applyEasing(rawT, this.transition.easing);
       const { type } = this.transition;
 
-      if (type === 'crossfade') {
+      if (isGeometricTransition(type)) {
+        renderGeometricTransition({
+          ctx: dctx,
+          width: this.width,
+          height: this.height,
+          outgoing: this.snapshotCanvas,
+          incoming: activeSrc,
+          type,
+          rawT,
+          easedT: t,
+          focalX: this.transition.focalX,
+          focalY: this.transition.focalY,
+          focalColor: this.transition.focalColor,
+          palette,
+          orientationSign: audio.cues.orientationSign,
+        });
+      } else if (type === 'crossfade') {
         dctx.drawImage(this.snapshotCanvas, 0, 0, this.width, this.height);
         dctx.globalAlpha = t;
         dctx.drawImage(activeSrc, 0, 0, this.width, this.height);
@@ -650,6 +680,9 @@ export class VisualizerEngine {
     } else {
       dctx.drawImage(activeSrc, 0, 0, this.width, this.height);
     }
+
+    // Modular Art Deco architectural frame & geometric linework stage layer
+    renderArtDecoStageLayer(dctx, this.width, this.height, audio, this.params, palette, this.sceneTime);
 
     // Subtle global vignette for concert stage polish
     const grad = dctx.createRadialGradient(

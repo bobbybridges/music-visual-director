@@ -1,0 +1,215 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Art Deco Midnight Gala",
+    "artist": "Nocturne Viz Brass Orchestra",
+    "duration": 192,
+    "bpm": 116,
+    "timeSignature": "4/4",
+    "moodArc": "Gilded Manhattan overture morphing through peacock fans, Radio City arches, clockwork horology, cathedral chevrons, Orient Express twilight, and a minimal Deco coda",
+    "globalPalette": "golden-brass"
+  },
+  "cues": [
+    {
+      "id": "gala-1-chrysler",
+      "name": "Chrysler Overture",
+      "startTime": 0,
+      "endTime": 24,
+      "sceneId": "deco-chrysler-spire",
+      "transition": { "type": "ziggurat-iris", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "golden-brass",
+        "intensity": 1.05,
+        "speed": 0.9,
+        "scale": 1.0,
+        "bloom": 0.48,
+        "audioFocus": "full",
+        "decoFrame": "ziggurat-corner",
+        "decoMotif": "none",
+        "decoAccent": 0.68,
+        "decoLineWeight": 1.35,
+        "custom": { "rayCount": 28, "towerCount": 7, "crownTiers": 6, "beamSweep": 0.72, "litWindows": true }
+      },
+      "automation": [
+        { "param": "custom.beamSweep", "from": 0.35, "to": 0.95, "curve": "easeInOutCubic" },
+        { "param": "bloom", "from": 0.35, "to": 0.65, "curve": "easeOutQuad" }
+      ],
+      "notes": "Opening brass fanfare rising behind the Chrysler spire"
+    },
+    {
+      "id": "gala-2-fans",
+      "name": "Peacock Ballroom",
+      "startTime": 24,
+      "endTime": 48,
+      "sceneId": "deco-great-gatsby-fans",
+      "transition": { "type": "deco-fan-unfold", "duration": 1.9, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "emerald-smoke",
+        "intensity": 1.0,
+        "speed": 1.0,
+        "scale": 1.02,
+        "bloom": 0.38,
+        "audioFocus": "mid",
+        "decoFrame": "marquee-double",
+        "decoMotif": "none",
+        "decoAccent": 0.62,
+        "decoLineWeight": 1.25,
+        "custom": { "fanColumns": 7, "fanRows": 6, "ribsPerFan": 11, "shimmer": 0.78, "counterRipple": true }
+      },
+      "automation": [
+        { "param": "custom.shimmer", "from": 0.45, "to": 0.95, "curve": "sinePulse" }
+      ],
+      "notes": "Alternating sunburst fan blades unfold directly into emerald peacock scallops"
+    },
+    {
+      "id": "gala-3-radiocity",
+      "name": "Radio City Shout",
+      "startTime": 48,
+      "endTime": 72,
+      "sceneId": "deco-radio-city-proscenium",
+      "transition": { "type": "shape-morph", "duration": 1.75, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "velvet-crimson",
+        "intensity": 1.18,
+        "speed": 1.1,
+        "scale": 1.0,
+        "bloom": 0.56,
+        "audioFocus": "full",
+        "decoFrame": "none",
+        "decoMotif": "sunburst-rays",
+        "decoAccent": 0.48,
+        "decoLineWeight": 1.15,
+        "custom": { "archCount": 9, "eqBars": 32, "chaseSpeed": 1.45, "showCurtainLines": true }
+      },
+      "automation": [
+        { "param": "custom.chaseSpeed", "from": 0.9, "to": 2.1, "curve": "easeInQuad" }
+      ],
+      "notes": "Parametric star polygon morphs from ballroom center into the proscenium stage"
+    },
+    {
+      "id": "gala-4-clockwork",
+      "name": "Metropolis Horology",
+      "startTime": 72,
+      "endTime": 96,
+      "sceneId": "deco-metropolis-clockwork",
+      "transition": { "type": "diamond-tile-morph", "duration": 2.1, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "copper-patina",
+        "intensity": 1.08,
+        "speed": 1.05,
+        "scale": 1.04,
+        "bloom": 0.4,
+        "audioFocus": "beat",
+        "decoFrame": "diamond-keyline",
+        "decoMotif": "none",
+        "decoAccent": 0.55,
+        "decoLineWeight": 1.3,
+        "custom": { "ringCount": 4, "tickDensity": 60, "gearTeeth": 24, "beatLock": true }
+      },
+      "automation": [
+        { "param": "scale", "from": 0.96, "to": 1.12, "curve": "sinePulse" }
+      ],
+      "notes": "3D flipping diamond lattice turns crimson arches into brass gears for the drum solo"
+    },
+    {
+      "id": "gala-5-cathedral",
+      "name": "Chevron Cathedral",
+      "startTime": 96,
+      "endTime": 120,
+      "sceneId": "deco-stained-chevron-cathedral",
+      "transition": { "type": "chevron-louver-wipe", "duration": 1.85, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "arctic-aurora",
+        "intensity": 1.12,
+        "speed": 1.0,
+        "scale": 1.0,
+        "bloom": 0.52,
+        "audioFocus": "highMid",
+        "decoFrame": "none",
+        "decoMotif": "none",
+        "decoAccent": 0.5,
+        "decoLineWeight": 1.2,
+        "custom": { "tiers": 11, "panels": 5, "pitch": 0.85, "invertFlow": false }
+      },
+      "automation": [
+        { "param": "custom.pitch", "from": 0.55, "to": 1.15, "curve": "easeInOutCubic" }
+      ],
+      "notes": "Interlocking V-chevron louvers sweep across into luminous stained-glass lancets"
+    },
+    {
+      "id": "gala-6-orient",
+      "name": "Orient Express Nocturne",
+      "startTime": 120,
+      "endTime": 144,
+      "sceneId": "deco-orient-express-lounge",
+      "transition": { "type": "ribbon-weave-morph", "duration": 1.95, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "amber-vinyl",
+        "intensity": 0.95,
+        "speed": 0.92,
+        "scale": 1.0,
+        "bloom": 0.42,
+        "audioFocus": "lowMid",
+        "decoFrame": "proscenium",
+        "decoMotif": "none",
+        "decoAccent": 0.45,
+        "decoLineWeight": 1.15,
+        "custom": { "trainSpeed": 1.1, "windowCount": 3, "inlayDetail": 0.82, "rainStreaks": true }
+      },
+      "automation": [
+        { "param": "custom.trainSpeed", "from": 0.7, "to": 1.6, "curve": "sinePulse" }
+      ],
+      "notes": "Alternating pinstripe ribbons weave smoothly into walnut-and-brass train windows"
+    },
+    {
+      "id": "gala-7-astrolabe",
+      "name": "Celestial Astrolabe",
+      "startTime": 144,
+      "endTime": 168,
+      "sceneId": "deco-celestial-astrolabe",
+      "transition": { "type": "kaleido-shard-morph", "duration": 2.0, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "midnight-jazz",
+        "intensity": 1.12,
+        "speed": 0.95,
+        "scale": 1.05,
+        "bloom": 0.5,
+        "audioFocus": "treble",
+        "decoFrame": "chrysler-arch",
+        "decoMotif": "compass-halo",
+        "decoAccent": 0.52,
+        "decoLineWeight": 1.15,
+        "custom": { "orbitRings": 5, "starCount": 14, "tilt": 0.58, "constellationLines": true }
+      },
+      "automation": [
+        { "param": "custom.tilt", "from": 0.38, "to": 0.82, "curve": "sinePulse" }
+      ],
+      "notes": "Counter-rotating kaleido shards lock into a celestial planetarium astrolabe"
+    },
+    {
+      "id": "gala-8-coda",
+      "name": "Swiss Deco Coda",
+      "startTime": 168,
+      "endTime": 192,
+      "sceneId": "deco-bauhaus-prism-lines",
+      "transition": { "type": "ziggurat-iris", "duration": 2.0, "easing": "easeInOutCubic" },
+      "params": {
+        "palette": "blue-note",
+        "intensity": 0.88,
+        "speed": 0.72,
+        "scale": 1.0,
+        "bloom": 0.25,
+        "audioFocus": "full",
+        "decoFrame": "ziggurat-corner",
+        "decoMotif": "diamond-lattice",
+        "decoAccent": 0.42,
+        "decoLineWeight": 1.1,
+        "custom": { "ringLayers": 5, "barPairs": 5, "lineDensity": 0.7, "goldenGrid": true }
+      },
+      "automation": [
+        { "param": "intensity", "from": 0.95, "to": 0.58, "curve": "easeOutQuad" }
+      ],
+      "notes": "Stepped temple iris resolves into crisp minimal lines and golden-ratio geometry"
+    }
+  ]
+}

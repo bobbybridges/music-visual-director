@@ -104,11 +104,31 @@ export interface PointerState {
   clickCount: number;
 }
 
+export type DecoFrameStyle =
+  | 'none'
+  | 'proscenium'
+  | 'chrysler-arch'
+  | 'ziggurat-corner'
+  | 'marquee-double'
+  | 'diamond-keyline';
+
+export type DecoMotifStyle =
+  | 'none'
+  | 'sunburst-rays'
+  | 'fan-scales'
+  | 'chevron-weave'
+  | 'diamond-lattice'
+  | 'compass-halo';
+
 export interface SceneParams extends NumericSceneParams {
   palette: string;
   customColors?: [string, string, string, string]; // [bg, primary, secondary, accent]
   audioFocus: AudioFocus;
   custom?: CustomParamValues;
+  decoFrame?: DecoFrameStyle;
+  decoMotif?: DecoMotifStyle;
+  decoAccent?: number;     // 0..1
+  decoLineWeight?: number; // 0.5..3
 }
 
 export const DEFAULT_SCENE_PARAMS: SceneParams = {
@@ -125,6 +145,10 @@ export const DEFAULT_SCENE_PARAMS: SceneParams = {
   hueShift: 0,
   audioFocus: 'full',
   custom: {},
+  decoFrame: 'none',
+  decoMotif: 'none',
+  decoAccent: 0.6,
+  decoLineWeight: 1.25,
 };
 
 export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: number; step: number; label: string }> = {
@@ -141,6 +165,7 @@ export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: 
 };
 
 export type SceneCategory =
+  | 'art-deco'
   | 'slice-of-life'
   | 'escher'
   | 'oscilloscope'
@@ -154,6 +179,7 @@ export type SceneCategory =
   | 'shaders';
 
 export const CATEGORY_LABELS: Record<SceneCategory, string> = {
+  'art-deco': 'Art Deco & Geometric',
   'slice-of-life': 'Slice of Life',
   escher: 'Escher & Op-Art',
   oscilloscope: 'Oscilloscope',
@@ -260,6 +286,13 @@ export interface SceneDefinition {
 }
 
 export type TransitionType =
+  | 'shape-morph'
+  | 'deco-fan-unfold'
+  | 'diamond-tile-morph'
+  | 'kaleido-shard-morph'
+  | 'chevron-louver-wipe'
+  | 'ziggurat-iris'
+  | 'ribbon-weave-morph'
   | 'crossfade'
   | 'dissolve-black'
   | 'iris-wipe'

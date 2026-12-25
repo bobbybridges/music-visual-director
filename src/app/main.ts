@@ -31,7 +31,7 @@ audioEl.style.display = 'none';
 appEl.appendChild(audioEl);
 
 const paramsUrl = new URLSearchParams(window.location.search);
-const initialSceneId = paramsUrl.get('scene') || 'life-subway-car';
+const initialSceneId = paramsUrl.get('scene') || 'deco-chrysler-spire';
 let sourceMode: 'demo' | 'file' | 'mic' = 'demo';
 let isPlaying = false;
 let hudHidden = paramsUrl.get('concert') === '1';
@@ -208,6 +208,11 @@ browser = new SceneBrowser(
     engine.setScene(pick.meta.id, { type: transitionType, duration: 1.45 }, true);
     paramPanel.setScene(pick, engine.getParams());
   },
+  (nextScene, transitionType) => {
+    engine.setShowClockEnabled(false);
+    engine.setScene(nextScene.meta.id, { type: transitionType, duration: 1.45 }, true);
+    paramPanel.setScene(nextScene, engine.getParams());
+  },
 );
 
 paramPanel = new ParamPanel(
@@ -221,6 +226,7 @@ paramPanel = new ParamPanel(
   },
   () => {
     engine.resetSceneCustomParams();
+    engine.setParams({ decoFrame: 'none', decoMotif: 'none', decoAccent: 0.6, decoLineWeight: 1.25 });
     const sc = engine.getActiveScene();
     if (sc?.meta.defaultParams) engine.setParams(sc.meta.defaultParams);
     paramPanel.sync(engine.getParams());
@@ -358,7 +364,7 @@ if (paramsUrl.get('selftest') === '1') {
   const banner = document.createElement('pre');
   banner.id = 'selftest-result';
   banner.style.cssText = 'position:fixed;inset:76px 24px 24px 24px;z-index:99;overflow:auto;padding:18px;border-radius:14px;background:rgba(6,8,14,0.94);border:1px solid #f5b951;color:#eceff4;font:12px/1.5 "JetBrains Mono",monospace;user-select:text;';
-  banner.textContent = 'Running self-test across all 110 scenes…';
+  banner.textContent = `Running self-test across all ${engine.registry.count()} scenes…`;
   appEl.appendChild(banner);
   window.setTimeout(async () => {
     const res = await engine.runSelfTest();
@@ -371,7 +377,7 @@ const showParam = paramsUrl.get('show');
 if (showParam) {
   void loadShowFromUrl(showParam);
 } else if (!paramsUrl.get('scene') && paramsUrl.get('selftest') !== '1') {
-  void loadShowFromUrl('/shows/midnight-transit-story.show.json').then(() => {
+  void loadShowFromUrl('/shows/art-deco-gala.show.json').then(() => {
     engine.setShowClockEnabled(false);
   });
 }

@@ -47,6 +47,7 @@ export class TimelinePanel {
         <div class="topbar-spacer"></div>
         <span class="time-readout" data-role="time">0:00 / 0:00</span>
         <select class="select" style="max-width:165px" data-role="preset-select">
+          <option value="/shows/art-deco-gala.show.json">Art Deco Gala (8 cues)</option>
           <option value="/shows/midnight-transit-story.show.json">Transit Story (6 cues)</option>
           <option value="/shows/koi-to-sushi-odyssey.show.json">Koi → Bears → Sushi (5)</option>
           <option value="/shows/escher-impossible-suite.show.json">Escher Suite (7 cues)</option>

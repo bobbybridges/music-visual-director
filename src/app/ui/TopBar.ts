@@ -34,7 +34,7 @@ export class TopBar {
     this.el.innerHTML = `
       <div class="brand">
         <span class="brand-mark">Nocturne Viz</span>
-        <span class="brand-sub">120 Scenes</span>
+        <span class="brand-sub">128 Scenes</span>
       </div>
       <div class="sep"></div>
       <div class="scene-badge">

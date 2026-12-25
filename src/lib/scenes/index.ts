@@ -11,8 +11,10 @@ import { CAT09_THREE3D } from './cat09-three3d';
 import { CAT10_SHADERS } from './cat10-shaders';
 import { CAT11_SLICE_TRANSIT } from './cat11-slice-transit';
 import { CAT11_SLICE_NATURE } from './cat11-slice-nature';
+import { CAT12_ARTDECO } from './cat12-artdeco';
 
 export const ALL_SCENES: SceneDefinition[] = [
+  ...CAT12_ARTDECO,
   ...CAT11_SLICE_TRANSIT,
   ...CAT11_SLICE_NATURE,
   ...CAT03_ESCHER,

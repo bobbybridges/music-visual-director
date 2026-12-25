@@ -5,6 +5,7 @@ export class SceneBrowser {
   private registry: SceneRegistry;
   private onSelect: (scene: SceneDefinition, transitionType: TransitionType) => void;
   private onShuffle: (transitionType: TransitionType) => void;
+  private onMorphNext?: (nextScene: SceneDefinition, transitionType: TransitionType) => void;
   private listEl: HTMLElement;
   private countEl: HTMLElement;
   private searchInput: HTMLInputElement;
@@ -17,10 +18,12 @@ export class SceneBrowser {
     registry: SceneRegistry,
     onSelect: (scene: SceneDefinition, transitionType: TransitionType) => void,
     onShuffle: (transitionType: TransitionType) => void,
+    onMorphNext?: (nextScene: SceneDefinition, transitionType: TransitionType) => void,
   ) {
     this.registry = registry;
     this.onSelect = onSelect;
     this.onShuffle = onShuffle;
+    this.onMorphNext = onMorphNext;
 
     this.el = document.createElement('aside');
     this.el.className = 'drawer left glass-panel';
@@ -30,19 +33,35 @@ export class SceneBrowser {
         <button class="btn outline" style="padding:4px 8px;font-size:10px" data-role="shuffle">Shuffle</button>
       </div>
       <div class="drawer-body">
-        <input class="search-input" type="search" placeholder="Search subway, koi, sushi, escher…" data-role="search" />
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
-          <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em">Transition</span>
+        <input class="search-input" type="search" placeholder="Search deco, chevron, subway, koi, escher…" data-role="search" />
+        <div style="display:flex;align-items:center;gap:5px;margin-bottom:10px">
+          <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em">Morph</span>
           <select class="select" style="flex:1;max-width:none" data-role="trans">
-            <option value="follow-zoom">Follow Zoom (Character)</option>
-            <option value="door-slide">Door Slide (Subway)</option>
-            <option value="water-morph">Water Morph (Liquid)</option>
-            <option value="pan-dolly">Wes Dolly Pan (Lateral)</option>
-            <option value="curtain-iris">Curtain Iris (Cinema)</option>
-            <option value="crossfade">Crossfade</option>
-            <option value="zoom-blend">Zoom Blend</option>
-            <option value="dissolve-black">Dissolve Black</option>
+            <optgroup label="Geometric Shape Morphs">
+              <option value="shape-morph" selected>Shape Morph (Polygon)</option>
+              <option value="deco-fan-unfold">Deco Fan Unfold</option>
+              <option value="diamond-tile-morph">Diamond Tile Flip</option>
+              <option value="kaleido-shard-morph">Kaleido Shard Morph</option>
+              <option value="chevron-louver-wipe">Chevron Louver Wipe</option>
+              <option value="ziggurat-iris">Ziggurat Portal Iris</option>
+              <option value="ribbon-weave-morph">Ribbon Weave Morph</option>
+            </optgroup>
+            <optgroup label="Cinematic & Story">
+              <option value="follow-zoom">Follow Zoom (Character)</option>
+              <option value="door-slide">Door Slide (Subway)</option>
+              <option value="water-morph">Water Morph (Liquid)</option>
+              <option value="pan-dolly">Wes Dolly Pan (Lateral)</option>
+              <option value="curtain-iris">Curtain Iris (Cinema)</option>
+            </optgroup>
+            <optgroup label="Classic">
+              <option value="crossfade">Crossfade</option>
+              <option value="zoom-blend">Zoom Blend</option>
+              <option value="iris-wipe">Iris Wipe</option>
+              <option value="flash-cut">Flash Cut</option>
+              <option value="dissolve-black">Dissolve Black</option>
+            </optgroup>
           </select>
+          <button class="btn outline" style="padding:4px 7px;font-size:11px;line-height:1" data-role="morph-next" title="Morph into next scene in current list">⟳</button>
         </div>
         <div class="cat-pills" data-role="cats"></div>
         <div data-role="list"></div>
@@ -57,6 +76,15 @@ export class SceneBrowser {
 
     this.el.querySelector('[data-role="shuffle"]')!.addEventListener('click', () => {
       this.onShuffle(this.transSelect.value as TransitionType);
+    });
+    this.el.querySelector('[data-role="morph-next"]')!.addEventListener('click', () => {
+      const matches = this.registry.search(this.searchInput.value, this.activeCat);
+      if (matches.length === 0) return;
+      const idx = matches.findIndex((m) => m.meta.id === this.activeId);
+      const next = matches[(idx + 1 + matches.length) % matches.length];
+      const tt = this.transSelect.value as TransitionType;
+      if (this.onMorphNext) this.onMorphNext(next, tt);
+      else this.onSelect(next, tt);
     });
     this.searchInput.addEventListener('input', () => this.renderList());
 

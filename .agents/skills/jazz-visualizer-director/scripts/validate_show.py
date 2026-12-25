@@ -38,6 +38,8 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
     palette_ids = {p["id"] for p in catalog.get("palettes", [])}
     param_ranges = catalog.get("paramRanges", {})
     focus_opts = set(catalog.get("audioFocusOptions", []))
+    deco_frame_opts = set(catalog.get("decoFrameOptions", []))
+    deco_motif_opts = set(catalog.get("decoMotifOptions", []))
     trans_types = set(catalog.get("transitionTypes", []))
     easing_types = set(catalog.get("easingTypes", []))
 
@@ -103,6 +105,18 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
             focus = params.get("audioFocus")
             if focus is not None and focus not in focus_opts:
                 errors.append(f"{label}: invalid audioFocus {focus!r}")
+            deco_frame = params.get("decoFrame")
+            if deco_frame is not None and deco_frame_opts and deco_frame not in deco_frame_opts:
+                errors.append(f"{label}: invalid decoFrame {deco_frame!r}")
+            deco_motif = params.get("decoMotif")
+            if deco_motif is not None and deco_motif_opts and deco_motif not in deco_motif_opts:
+                errors.append(f"{label}: invalid decoMotif {deco_motif!r}")
+            deco_accent = params.get("decoAccent")
+            if deco_accent is not None and (not isinstance(deco_accent, (int, float)) or deco_accent < 0 or deco_accent > 1):
+                errors.append(f"{label}: decoAccent={deco_accent!r} out of range [0, 1]")
+            deco_lw = params.get("decoLineWeight")
+            if deco_lw is not None and (not isinstance(deco_lw, (int, float)) or deco_lw < 0.5 or deco_lw > 3):
+                errors.append(f"{label}: decoLineWeight={deco_lw!r} out of range [0.5, 3]")
             for pk, pv in params.items():
                 if pk in param_ranges:
                     lo, hi = param_ranges[pk]
