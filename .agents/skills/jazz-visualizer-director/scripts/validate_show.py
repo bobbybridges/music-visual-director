@@ -176,6 +176,35 @@ def validate_show(show: dict, catalog: dict) -> list[str]:
     if isinstance(duration, (int, float)) and prev_end > duration + 1.0:
         errors.append(f"Last cue ends at {prev_end}s, exceeding meta.duration {duration}s")
 
+    keyframes = show.get("keyframes")
+    if keyframes is not None:
+        if not isinstance(keyframes, list):
+            errors.append("keyframes must be an array")
+        else:
+            valid_kf_kinds = {"param", "color", "toggle", "scene", "click"}
+            seen_kf_ids = set()
+            for ki, kf in enumerate(keyframes):
+                klabel = f"keyframes[{ki}]"
+                if not isinstance(kf, dict):
+                    errors.append(f"{klabel}: must be an object")
+                    continue
+                kid = kf.get("id")
+                if not kid or kid in seen_kf_ids:
+                    errors.append(f"{klabel}: missing or duplicate keyframe id")
+                else:
+                    seen_kf_ids.add(kid)
+                kt = kf.get("time")
+                if not isinstance(kt, (int, float)) or kt < 0:
+                    errors.append(f"{klabel}: time must be >= 0, got {kt!r}")
+                kk = kf.get("kind")
+                if kk not in valid_kf_kinds:
+                    errors.append(f"{klabel}: invalid kind {kk!r}")
+                if not kf.get("target"):
+                    errors.append(f"{klabel}: missing target")
+                ke = kf.get("easing")
+                if ke is not None and ke not in easing_types:
+                    errors.append(f"{klabel}: invalid easing {ke!r}")
+
     return errors
 
 

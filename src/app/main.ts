@@ -3,6 +3,7 @@ import {
   ALL_SCENES,
   VisualizerEngine,
   type JazzGrooveId,
+  type SceneParams,
   type ShowTrack,
 } from '../lib';
 import { TopBar } from './ui/TopBar';
@@ -22,7 +23,7 @@ appEl.appendChild(hudEl);
 
 const hintEl = document.createElement('div');
 hintEl.className = 'concert-hint';
-hintEl.textContent = 'Concert Mode · Press H to show controls · Space: Play/Next Cue · [ / ]: Step Scene';
+hintEl.textContent = 'Concert Mode · H: UI · Space: Play/Next Cue · R: Record · K: Stamp Key · [ / ]: Step Scene';
 appEl.appendChild(hintEl);
 
 const audioEl = document.createElement('audio');
@@ -47,6 +48,51 @@ let topBar: TopBar;
 let timeline: TimelinePanel;
 let engine: VisualizerEngine;
 
+const getPlayheadTime = (): number => {
+  if (sourceMode === 'file' && audioEl.src) return audioEl.currentTime;
+  if (sourceMode === 'demo' && engine.demo.isPlaying()) return engine.demo.getCurrentTime();
+  return engine.director.getCurrentTime();
+};
+
+const NUMERIC_KEYS = new Set([
+  'intensity', 'speed', 'complexity', 'scale', 'symmetry',
+  'reactivity', 'bloom', 'trail', 'rotation', 'hueShift',
+  'decoAccent', 'decoLineWeight',
+]);
+
+const recordParamPatch = (patch: Partial<SceneParams>) => {
+  if (!engine.director.isRecording()) return;
+  const t = getPlayheadTime();
+  for (const [key, val] of Object.entries(patch)) {
+    if (key === 'custom' && val && typeof val === 'object') {
+      for (const [ck, cv] of Object.entries(val as Record<string, unknown>)) {
+        if (typeof cv === 'number') {
+          engine.director.recordKeyframe({ time: t, kind: 'param', target: `custom.${ck}`, value: cv, easing: 'easeInOutCubic' });
+        } else if (typeof cv === 'boolean' || typeof cv === 'string') {
+          engine.director.recordKeyframe({ time: t, kind: 'toggle', target: `custom.${ck}`, value: cv });
+        }
+      }
+    } else if (NUMERIC_KEYS.has(key) && typeof val === 'number') {
+      engine.director.recordKeyframe({ time: t, kind: 'param', target: key, value: val, easing: 'easeInOutCubic' });
+    } else if (key === 'palette' && typeof val === 'string') {
+      engine.director.recordKeyframe({ time: t, kind: 'color', target: 'palette', value: val });
+    } else if (key === 'customColors') {
+      if (Array.isArray(val) && val.length === 4) {
+        engine.director.recordKeyframe({
+          time: t,
+          kind: 'color',
+          target: 'customColors',
+          value: [...val] as [string, string, string, string],
+        });
+      } else if (val === undefined) {
+        engine.director.recordKeyframe({ time: t, kind: 'color', target: 'palette', value: engine.getParams().palette });
+      }
+    } else if ((key === 'decoFrame' || key === 'decoMotif' || key === 'audioFocus') && typeof val === 'string') {
+      engine.director.recordKeyframe({ time: t, kind: 'toggle', target: key, value: val });
+    }
+  }
+};
+
 engine = new VisualizerEngine(stageEl, {
   scenes: ALL_SCENES,
   initialSceneId,
@@ -57,6 +103,17 @@ engine = new VisualizerEngine(stageEl, {
       engine?.setParams(scene.meta.defaultParams);
     }
     if (engine) paramPanel?.setScene(scene, engine.getParams());
+  },
+  onStageClick: (x, y) => {
+    if (engine.director.isRecording()) {
+      engine.director.recordKeyframe({
+        time: getPlayheadTime(),
+        kind: 'click',
+        target: 'stageClick',
+        value: { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)) },
+        label: 'Stage Click',
+      });
+    }
   },
   onStats: ({ fps, audio }) => {
     topBar?.updateStats(fps, audio);
@@ -87,6 +144,39 @@ const togglePlay = () => {
   }
   topBar.setPlaying(isPlaying);
   engine.setShowClockEnabled(isPlaying || engine.director.getMode() === 'live-cue');
+};
+
+const toggleRecord = () => {
+  const next = !engine.director.isRecording();
+  if (next && !isPlaying) {
+    if (sourceMode === 'file' && audioEl.src) {
+      void audioEl.play();
+      engine.audio.setPlaying(true);
+      isPlaying = true;
+      topBar.setPlaying(true);
+    } else if (sourceMode === 'demo') {
+      engine.demo.start();
+      isPlaying = true;
+      topBar.setPlaying(true);
+    }
+  }
+  engine.director.setRecording(next);
+  if (next) engine.setShowClockEnabled(true);
+};
+
+const stampSnapshot = () => {
+  const t = getPlayheadTime();
+  const p = engine.getParams();
+  if (p.customColors) {
+    engine.director.addKeyframe({ time: t, kind: 'color', target: 'customColors', value: [...p.customColors] as [string, string, string, string] });
+  } else {
+    engine.director.addKeyframe({ time: t, kind: 'color', target: 'palette', value: p.palette });
+  }
+  if (p.decoFrame) engine.director.addKeyframe({ time: t, kind: 'toggle', target: 'decoFrame', value: p.decoFrame });
+  if (p.decoMotif) engine.director.addKeyframe({ time: t, kind: 'toggle', target: 'decoMotif', value: p.decoMotif });
+  (['intensity', 'scale', 'hueShift', 'bloom'] as const).forEach((k) => {
+    engine.director.addKeyframe({ time: t, kind: 'param', target: k, value: p[k], easing: 'easeInOutCubic' });
+  });
 };
 
 const loadShowFromUrl = async (url: string) => {
@@ -130,13 +220,21 @@ engine.director.setListeners({
     timeline.renderTrack(track, engine.director.getActiveCueIndex());
   },
   onCueChange: (cue, index, transition) => {
-    engine.setScene(cue.sceneId, transition ?? { type: 'crossfade', duration: 2.0 }, false);
+    engine.setScene(cue.sceneId, transition ?? { type: 'shape-morph', duration: 1.5 }, false);
     if (cue.params) engine.setParams(cue.params);
     paramPanel.sync(engine.getParams());
     timeline.updateProgress(cue.startTime, index);
   },
   onTimeUpdate: (t, idx) => {
     timeline.updateProgress(t, idx);
+  },
+  onKeyframesChange: (kfs) => {
+    timeline.renderKeyframes(kfs);
+  },
+  onRecordStateChange: (rec) => {
+    topBar.setRecording(rec);
+    paramPanel.setRecording(rec);
+    timeline.setRecording(rec);
   },
 });
 
@@ -194,24 +292,40 @@ topBar = new TopBar({
   },
 });
 
+const selectSceneWithOptionalRecord = (sceneId: string, sceneName: string, transitionType: Parameters<VisualizerEngine['setScene']>[1]) => {
+  if (engine.director.isRecording()) {
+    engine.director.recordKeyframe({
+      time: getPlayheadTime(),
+      kind: 'scene',
+      target: 'scene',
+      value: { sceneId, transition: transitionType },
+      label: sceneName,
+    });
+    engine.setShowClockEnabled(true);
+  } else {
+    engine.setShowClockEnabled(false);
+  }
+  engine.setScene(sceneId, transitionType, true);
+  const sc = engine.getActiveScene();
+  if (sc) paramPanel.setScene(sc, engine.getParams());
+};
+
 browser = new SceneBrowser(
   engine.registry,
   (scene, transitionType) => {
-    engine.setShowClockEnabled(false);
-    engine.setScene(scene.meta.id, { type: transitionType, duration: transitionType === 'door-slide' || transitionType === 'pan-dolly' ? 1.8 : 1.45 }, true);
-    paramPanel.setScene(scene, engine.getParams());
+    selectSceneWithOptionalRecord(
+      scene.meta.id,
+      scene.meta.name,
+      { type: transitionType, duration: transitionType === 'door-slide' || transitionType === 'pan-dolly' ? 1.8 : 1.45 },
+    );
   },
   (transitionType) => {
     const list = engine.registry.list();
     const pick = list[Math.floor(Math.random() * list.length)];
-    engine.setShowClockEnabled(false);
-    engine.setScene(pick.meta.id, { type: transitionType, duration: 1.45 }, true);
-    paramPanel.setScene(pick, engine.getParams());
+    selectSceneWithOptionalRecord(pick.meta.id, pick.meta.name, { type: transitionType, duration: 1.45 });
   },
   (nextScene, transitionType) => {
-    engine.setShowClockEnabled(false);
-    engine.setScene(nextScene.meta.id, { type: transitionType, duration: 1.45 }, true);
-    paramPanel.setScene(nextScene, engine.getParams());
+    selectSceneWithOptionalRecord(nextScene.meta.id, nextScene.meta.name, { type: transitionType, duration: 1.45 });
   },
 );
 
@@ -219,17 +333,28 @@ paramPanel = new ParamPanel(
   engine.getParams(),
   (patch) => {
     engine.setParams(patch);
+    recordParamPatch(patch);
     paramPanel.sync(engine.getParams());
   },
   (key, val) => {
     engine.setCustomParam(key, val);
+    recordParamPatch({ custom: { [key]: val } });
   },
   () => {
     engine.resetSceneCustomParams();
-    engine.setParams({ decoFrame: 'none', decoMotif: 'none', decoAccent: 0.6, decoLineWeight: 1.25 });
+    engine.setParams({ decoFrame: 'none', decoMotif: 'none', decoAccent: 0.6, decoLineWeight: 1.25, customColors: undefined });
     const sc = engine.getActiveScene();
     if (sc?.meta.defaultParams) engine.setParams(sc.meta.defaultParams);
     paramPanel.sync(engine.getParams());
+  },
+  (target, value) => {
+    engine.director.addKeyframe({
+      time: getPlayheadTime(),
+      kind: 'param',
+      target,
+      value,
+      easing: 'easeInOutCubic',
+    });
   },
 );
 
@@ -269,6 +394,37 @@ timeline = new TimelinePanel({
     a.download = 'jazz-show.show.json';
     a.click();
   },
+  onToggleRecord: toggleRecord,
+  onSeek: (timeSec) => {
+    if (sourceMode === 'file' && audioEl.src) audioEl.currentTime = timeSec;
+    if (sourceMode === 'demo') engine.demo.setCurrentTime(timeSec);
+    engine.seekShowClock(timeSec);
+    paramPanel.sync(engine.getParams());
+  },
+  onStampSnapshot: stampSnapshot,
+  onQuantize: () => {
+    const bpm = engine.director.getTrack()?.meta.bpm || 116;
+    engine.director.quantizeKeyframes(bpm, 1);
+  },
+  onUpdateKeyframe: (id, patch) => {
+    engine.director.updateKeyframe(id, patch);
+    engine.seekShowClock(engine.director.getCurrentTime());
+    paramPanel.sync(engine.getParams());
+  },
+  onDeleteKeyframe: (id) => {
+    engine.director.deleteKeyframe(id);
+  },
+  onDuplicateKeyframe: (id, offsetSec) => {
+    engine.director.duplicateKeyframe(id, offsetSec);
+  },
+  onClearKeyframes: () => {
+    engine.director.clearKeyframes();
+  },
+  onTestClick: (x, y) => {
+    engine.injectClick(x, y, true);
+  },
+  getScenes: () => engine.registry.list(),
+  getActiveScene: () => engine.getActiveScene(),
 });
 
 const aiModal = new AIDirectorModal(loadShowFromText);
@@ -308,7 +464,7 @@ window.addEventListener('drop', async (e) => {
   }
 });
 
-// Global concert keyboard shortcuts
+// Global concert & director keyboard shortcuts
 window.addEventListener('keydown', (e) => {
   const tag = (e.target as HTMLElement)?.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -319,6 +475,15 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'f' || e.key === 'F') {
     if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();
     else void document.exitFullscreen?.();
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    toggleRecord();
+  } else if (e.key === 'k' || e.key === 'K') {
+    e.preventDefault();
+    stampSnapshot();
+  } else if ((e.key === 'Delete' || e.key === 'Backspace') && timeline.getSelectedKeyframeId()) {
+    e.preventDefault();
+    engine.director.deleteKeyframe(timeline.getSelectedKeyframeId()!);
   } else if (e.key === ' ') {
     e.preventDefault();
     if (engine.director.getMode() === 'live-cue') {

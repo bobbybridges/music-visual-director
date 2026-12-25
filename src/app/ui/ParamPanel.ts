@@ -1,4 +1,5 @@
 import {
+  PALETTES,
   PALETTE_LIST,
   PARAM_RANGES,
   type AudioFocus,
@@ -44,6 +45,7 @@ export class ParamPanel {
   private onChange: (patch: Partial<SceneParams>) => void;
   private onCustomChange: (key: string, value: number | string | boolean) => void;
   private onResetAll: () => void;
+  private onStampParamKey?: (target: string, value: number) => void;
   private sliders = new Map<keyof NumericSceneParams, { input: HTMLInputElement; val: HTMLElement }>();
   private paletteBtns = new Map<string, HTMLElement>();
   private focusBtns = new Map<AudioFocus, HTMLElement>();
@@ -51,6 +53,8 @@ export class ParamPanel {
   private decoMotifBtns = new Map<DecoMotifStyle, HTMLButtonElement>();
   private decoAccentSlider!: { input: HTMLInputElement; val: HTMLElement };
   private decoLineSlider!: { input: HTMLInputElement; val: HTMLElement };
+  private colorPickers: HTMLInputElement[] = [];
+  private latestParams: SceneParams;
 
   private customSection: HTMLElement;
   private customTitleEl: HTMLElement;
@@ -64,10 +68,13 @@ export class ParamPanel {
     onChange: (patch: Partial<SceneParams>) => void,
     onCustomChange: (key: string, value: number | string | boolean) => void,
     onResetAll: () => void,
+    onStampParamKey?: (target: string, value: number) => void,
   ) {
     this.onChange = onChange;
     this.onCustomChange = onCustomChange;
     this.onResetAll = onResetAll;
+    this.onStampParamKey = onStampParamKey;
+    this.latestParams = initial;
 
     this.el = document.createElement('aside');
     this.el.className = 'drawer right glass-panel';
@@ -108,8 +115,15 @@ export class ParamPanel {
           </div>
         </div>
         <div class="param-section">
-          <div class="param-label"><span>Color Palette (20)</span></div>
+          <div class="param-label"><span>Color Palette (20) & Live Chord</span></div>
           <div class="palette-grid" data-role="palettes"></div>
+          <div class="custom-color-row">
+            <label class="custom-color-chip"><input type="color" data-col="0" value="#0e0a05" /><span>BG</span></label>
+            <label class="custom-color-chip"><input type="color" data-col="1" value="#eab308" /><span>Pri</span></label>
+            <label class="custom-color-chip"><input type="color" data-col="2" value="#b45309" /><span>Sec</span></label>
+            <label class="custom-color-chip"><input type="color" data-col="3" value="#fffbeb" /><span>Acc</span></label>
+            <button class="btn outline" style="padding:4px 6px;font-size:9px" data-role="reset-colors" title="Revert to palette colors">Pal</button>
+          </div>
         </div>
         <div class="param-section">
           <div class="param-label"><span>Audio Focus</span></div>
@@ -171,6 +185,18 @@ export class ParamPanel {
     });
     this.decoLineSlider = { input: decoLwInput, val: decoLwVal };
 
+    this.colorPickers = [0, 1, 2, 3].map((idx) => {
+      const inp = this.el.querySelector<HTMLInputElement>(`[data-col="${idx}"]`)!;
+      inp.addEventListener('input', () => {
+        const chord = this.colorPickers.map((c) => c.value) as [string, string, string, string];
+        this.onChange({ customColors: chord });
+      });
+      return inp;
+    });
+    this.el.querySelector('[data-role="reset-colors"]')!.addEventListener('click', () => {
+      this.onChange({ customColors: undefined });
+    });
+
     const palGrid = this.el.querySelector('[data-role="palettes"]')!;
     for (const p of PALETTE_LIST) {
       const btn = document.createElement('button');
@@ -201,11 +227,14 @@ export class ParamPanel {
       const row = document.createElement('div');
       row.className = 'slider-row';
       row.innerHTML = `
-        <div class="param-label"><span>${cfg.label}</span><span data-role="val">0</span></div>
+        <div class="param-label"><span>${cfg.label}<button type="button" class="stamp-key-btn" title="Drop keyframe for ${cfg.label}">◆</button></span><span data-role="val">0</span></div>
         <input type="range" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${initial[key]}" />
       `;
       const input = row.querySelector('input')!;
       const val = row.querySelector<HTMLElement>('[data-role="val"]')!;
+      row.querySelector('.stamp-key-btn')!.addEventListener('click', () => {
+        this.onStampParamKey?.(key, parseFloat(input.value));
+      });
       input.addEventListener('input', () => {
         const num = parseFloat(input.value);
         val.textContent = key === 'hueShift' ? `${Math.round(num)}°` : num.toFixed(2);
@@ -290,11 +319,14 @@ export class ParamPanel {
         const row = document.createElement('div');
         row.className = 'slider-row';
         row.innerHTML = `
-          <div class="param-label"><span>${def.label}</span><span data-role="val"></span></div>
+          <div class="param-label"><span>${def.label}<button type="button" class="stamp-key-btn" title="Drop keyframe for ${def.label}">◆</button></span><span data-role="val"></span></div>
           <input type="range" min="${def.min}" max="${def.max}" step="${def.step}" value="${initialVal}" />
         `;
         const input = row.querySelector('input')!;
         const valEl = row.querySelector<HTMLElement>('[data-role="val"]')!;
+        row.querySelector('.stamp-key-btn')!.addEventListener('click', () => {
+          this.onStampParamKey?.(`custom.${def.key}`, parseFloat(input.value));
+        });
         const fmt = (n: number) => (def.step >= 1 ? String(Math.round(n)) : n.toFixed(2));
         valEl.textContent = fmt(Number(initialVal));
         input.addEventListener('input', () => {
@@ -354,9 +386,19 @@ export class ParamPanel {
     this.sync(params);
   }
 
+  public setRecording(on: boolean): void {
+    this.el.classList.toggle('is-recording', on);
+  }
+
   public sync(params: SceneParams): void {
-    this.paletteBtns.forEach((btn, id) => btn.classList.toggle('active', id === params.palette));
+    this.latestParams = params;
+    this.paletteBtns.forEach((btn, id) => btn.classList.toggle('active', id === params.palette && !params.customColors));
     this.focusBtns.forEach((btn, id) => btn.classList.toggle('active', id === params.audioFocus));
+    const basePal = PALETTES[params.palette] ?? PALETTES['midnight-jazz'];
+    const activeColors: [string, string, string, string] = params.customColors ?? [basePal.bg, basePal.primary, basePal.secondary, basePal.accent];
+    this.colorPickers.forEach((inp, i) => {
+      if (document.activeElement !== inp) inp.value = activeColors[i];
+    });
     const df = params.decoFrame ?? 'none';
     const dm = params.decoMotif ?? 'none';
     this.decoFrameBtns.forEach((btn, id) => btn.classList.toggle('active', id === df));

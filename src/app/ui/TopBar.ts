@@ -21,6 +21,7 @@ export class TopBar {
   private playBtn: HTMLButtonElement;
   private fpsEl: HTMLElement;
   private beatDot: HTMLElement;
+  private recChip: HTMLElement;
   private cueChips: { bass: HTMLElement; mid: HTMLElement; hi: HTMLElement; phrase: HTMLElement; bpm: HTMLElement };
   private meterBars: HTMLElement[] = [];
   private demoSelect: HTMLSelectElement;
@@ -34,7 +35,7 @@ export class TopBar {
     this.el.innerHTML = `
       <div class="brand">
         <span class="brand-mark">Nocturne Viz</span>
-        <span class="brand-sub">128 Scenes</span>
+        <span class="brand-sub">140 Scenes</span>
       </div>
       <div class="sep"></div>
       <div class="scene-badge">
@@ -63,13 +64,14 @@ export class TopBar {
         <span class="cue-bpm" data-cue="bpm">82</span>
       </div>
       <div class="beat-dot" data-role="beat"></div>
+      <span class="rec-chip" data-role="rec-chip" style="display:none">● REC</span>
       <span class="fps-chip" data-role="fps">60 FPS</span>
       <div class="topbar-spacer"></div>
       <button class="btn outline" data-role="left" title="Toggle Scene Browser">Scenes</button>
       <button class="btn outline" data-role="right" title="Toggle Parameters">Params</button>
       <button class="btn outline" data-role="timeline" title="Toggle Timeline">Timeline</button>
-      <button class="btn outline" data-role="ai" title="Open AI Director">AI Director</button>
-      <button class="btn outline" data-role="concert" title="Hide UI (H)">Concert (H)</button>
+      <button class="btn outline" data-role="ai" title="Open AI Director">AI</button>
+      <button class="btn outline" data-role="concert" title="Hide UI (H)">Stage (H)</button>
       <button class="btn outline" data-role="fs" title="Fullscreen (F)">⛶</button>
     `;
 
@@ -78,6 +80,7 @@ export class TopBar {
     this.playBtn = this.el.querySelector('[data-role="play"]')!;
     this.fpsEl = this.el.querySelector('[data-role="fps"]')!;
     this.beatDot = this.el.querySelector('[data-role="beat"]')!;
+    this.recChip = this.el.querySelector('[data-role="rec-chip"]')!;
     this.cueChips = {
       bass: this.el.querySelector('[data-cue="bass"]')!,
       mid: this.el.querySelector('[data-cue="mid"]')!,
@@ -134,6 +137,10 @@ export class TopBar {
 
   public setPlaying(playing: boolean): void {
     this.playBtn.textContent = playing ? 'Pause' : 'Play';
+  }
+
+  public setRecording(on: boolean): void {
+    this.recChip.style.display = on ? 'inline-flex' : 'none';
   }
 
   public setScene(scene: SceneDefinition): void {

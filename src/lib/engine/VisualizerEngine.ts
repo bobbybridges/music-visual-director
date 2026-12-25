@@ -25,6 +25,7 @@ export interface VisualizerEngineOptions {
   initialSceneId?: string;
   initialParams?: Partial<SceneParams>;
   onSceneChange?: (scene: SceneDefinition) => void;
+  onStageClick?: (x: number, y: number) => void;
   onStats?: (stats: { fps: number; audio: AudioFeatures; sceneId: string }) => void;
 }
 
@@ -99,11 +100,14 @@ export class VisualizerEngine {
   private showClockTime = 0;
   private externalTimeProvider: (() => number | null) | null = null;
   private onSceneChange?: (scene: SceneDefinition) => void;
+  private onStageClick?: (x: number, y: number) => void;
   private onStats?: (stats: { fps: number; audio: AudioFeatures; sceneId: string }) => void;
+  private directorRipples: Array<{ x: number; y: number; life: number; color: string }> = [];
 
   constructor(container: HTMLElement, options: VisualizerEngineOptions) {
     this.container = container;
     this.onSceneChange = options.onSceneChange;
+    this.onStageClick = options.onStageClick;
     this.onStats = options.onStats;
 
     this.displayCanvas = document.createElement('canvas');
@@ -178,7 +182,42 @@ export class VisualizerEngine {
     this.pointer.clickX = x;
     this.pointer.clickY = y;
     this.pointer.clickCount++;
+    if (this.director.isRecording()) {
+      this.directorRipples.push({ x, y, life: 1.0, color: '#f43f5e' });
+    }
+    this.onStageClick?.(x, y);
   };
+
+  public injectClick(x: number, y: number, showRipple = true): void {
+    const cx = Math.max(0, Math.min(1, x));
+    const cy = Math.max(0, Math.min(1, y));
+    this.pointer.x = cx;
+    this.pointer.y = cy;
+    this.pointer.ndcX = cx * 2 - 1;
+    this.pointer.ndcY = 1 - cy * 2;
+    this.pointer.justClicked = true;
+    this.pointer.clickPulse = 1.0;
+    this.pointer.clickX = cx;
+    this.pointer.clickY = cy;
+    this.pointer.clickCount++;
+    if (showRipple) {
+      this.directorRipples.push({ x: cx, y: cy, life: 1.0, color: '#22d3ee' });
+    }
+  }
+
+  public seekShowClock(timeSec: number): void {
+    this.showClockTime = Math.max(0, timeSec);
+    const res = this.director.evaluateAt(this.showClockTime);
+    if (res.cue && res.cueChanged) {
+      this.setScene(res.cue.sceneId, { type: 'crossfade', duration: 0.25 }, false);
+    }
+    if (res.paramPatch) {
+      const mergedCustom = res.paramPatch.custom
+        ? { ...(this.params.custom ?? {}), ...res.paramPatch.custom }
+        : this.params.custom;
+      this.params = { ...this.params, ...res.paramPatch, custom: mergedCustom };
+    }
+  }
 
   private handlePointerUp = (): void => {
     this.pointer.isDown = false;
@@ -401,11 +440,23 @@ export class VisualizerEngine {
         this.showClockTime += dt;
       }
       const dir = this.director.update(this.showClockTime, dt);
+      if (dir.triggeredScene) {
+        this.setScene(
+          dir.triggeredScene.sceneId,
+          dir.triggeredScene.transition ?? { type: 'shape-morph', duration: 1.35 },
+          false,
+        );
+      }
       if (dir.paramPatch) {
         const mergedCustom = dir.paramPatch.custom
           ? { ...(this.params.custom ?? {}), ...dir.paramPatch.custom }
           : this.params.custom;
         this.params = { ...this.params, ...dir.paramPatch, custom: mergedCustom };
+      }
+      if (dir.triggeredClicks.length > 0) {
+        for (const clk of dir.triggeredClicks) {
+          this.injectClick(clk.x, clk.y, true);
+        }
       }
     }
 
@@ -683,6 +734,35 @@ export class VisualizerEngine {
 
     // Modular Art Deco architectural frame & geometric linework stage layer
     renderArtDecoStageLayer(dctx, this.width, this.height, audio, this.params, palette, this.sceneTime);
+
+    // Visual director click ripples (recorded & replayed stage clicks)
+    if (this.directorRipples.length > 0) {
+      dctx.save();
+      for (let i = this.directorRipples.length - 1; i >= 0; i--) {
+        const rp = this.directorRipples[i];
+        rp.life -= dt * 1.45;
+        if (rp.life <= 0) {
+          this.directorRipples.splice(i, 1);
+          continue;
+        }
+        const rx = rp.x * this.width;
+        const ry = rp.y * this.height;
+        const r = (1 - rp.life) * 76 + 10;
+        dctx.strokeStyle = rp.color;
+        dctx.globalAlpha = rp.life * 0.85;
+        dctx.lineWidth = 2.4;
+        dctx.beginPath();
+        dctx.arc(rx, ry, r, 0, Math.PI * 2);
+        dctx.stroke();
+        dctx.beginPath();
+        dctx.moveTo(rx - 8, ry);
+        dctx.lineTo(rx + 8, ry);
+        dctx.moveTo(rx, ry - 8);
+        dctx.lineTo(rx, ry + 8);
+        dctx.stroke();
+      }
+      dctx.restore();
+    }
 
     // Subtle global vignette for concert stage polish
     const grad = dctx.createRadialGradient(

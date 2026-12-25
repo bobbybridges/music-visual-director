@@ -33,7 +33,7 @@ export class SceneBrowser {
         <button class="btn outline" style="padding:4px 8px;font-size:10px" data-role="shuffle">Shuffle</button>
       </div>
       <div class="drawer-body">
-        <input class="search-input" type="search" placeholder="Search deco, chevron, subway, koi, escher…" data-role="search" />
+        <input class="search-input" type="search" placeholder="Search shibuya, trumpet, liberty, deco, subway…" data-role="search" />
         <div style="display:flex;align-items:center;gap:5px;margin-bottom:10px">
           <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em">Morph</span>
           <select class="select" style="flex:1;max-width:none" data-role="trans">

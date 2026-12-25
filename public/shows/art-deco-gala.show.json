@@ -211,5 +211,15 @@
       ],
       "notes": "Stepped temple iris resolves into crisp minimal lines and golden-ratio geometry"
     }
+  ],
+  "keyframes": [
+    { "id": "kf-demo-1", "time": 4.0, "kind": "param", "target": "scale", "value": 1.0, "easing": "easeInOutCubic" },
+    { "id": "kf-demo-2", "time": 12.0, "kind": "click", "target": "stageClick", "value": { "x": 0.5, "y": 0.28 }, "label": "Spire Flare" },
+    { "id": "kf-demo-3", "time": 18.0, "kind": "param", "target": "scale", "value": 1.18, "easing": "easeInOutCubic" },
+    { "id": "kf-demo-4", "time": 34.0, "kind": "click", "target": "stageClick", "value": { "x": 0.35, "y": 0.52 }, "label": "Peacock Ripple" },
+    { "id": "kf-demo-5", "time": 58.0, "kind": "color", "target": "customColors", "value": ["#12040a", "#f43f5e", "#f59e0b", "#fef3c7"] },
+    { "id": "kf-demo-6", "time": 82.0, "kind": "toggle", "target": "decoFrame", "value": "diamond-keyline" },
+    { "id": "kf-demo-7", "time": 110.0, "kind": "param", "target": "scale", "value": 1.06, "easing": "sinePulse" },
+    { "id": "kf-demo-8", "time": 156.0, "kind": "click", "target": "stageClick", "value": { "x": 0.5, "y": 0.5 }, "label": "Equinox Align" }
   ]
 }

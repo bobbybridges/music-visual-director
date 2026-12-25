@@ -2,7 +2,7 @@
 name: jazz-visualizer-director
 description: >-
   Choreograph cohesive, multi-scene audio-reactive concert shows (.show.json) for
-  the Nocturne Viz web audio visualizer (128 scenes, 20 palettes, modular Art Deco stage). Use whenever
+  the Nocturne Viz web audio visualizer (140 scenes, 20 palettes, modular Art Deco stage, live keyframes). Use whenever
   the user wants an LLM to analyze a song or jazz piece and control visualizer
   scenes, palettes, transitions, and parameter automation to form one unified
   audiovisual track.
@@ -13,7 +13,7 @@ description: >-
 Act as a live jazz concert visual director. Given an audio file (or a song's
 structure, tempo, instrumentation, and mood), produce a validated
 `*.show.json` track that flows cohesively through distinct scenes from the
-128-scene Nocturne Viz library.
+140-scene Nocturne Viz library.
 
 ## Workflow
 

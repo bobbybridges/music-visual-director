@@ -1,11 +1,21 @@
 {
   "version": "1.0",
-  "sceneCount": 128,
+  "sceneCount": 140,
   "categories": [
     {
       "id": "art-deco",
       "label": "Art Deco & Geometric",
       "count": 8
+    },
+    {
+      "id": "landmarks",
+      "label": "Landmarks & Traffic",
+      "count": 7
+    },
+    {
+      "id": "diagnostics",
+      "label": "Instrument Diagnostics",
+      "count": 5
     },
     {
       "id": "slice-of-life",
@@ -910,6 +920,953 @@
           "type": "toggle",
           "key": "constellationLines",
           "label": "Drafting Chords",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-shibuya-crossing",
+      "name": "Shibuya Scramble & Traffic",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "Aerial Tokyo scramble intersection alternating between neon avenue traffic streams and diagonal pedestrian umbrella waves on musical phrases.",
+      "tags": [
+        "shibuya",
+        "tokyo",
+        "traffic",
+        "intersection",
+        "pedestrians",
+        "aerial",
+        "neon"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "uptempo fusion",
+        "city jazz",
+        "neon groove",
+        "phrase breaks"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "trail": 0.16,
+        "bloom": 0.45
+      },
+      "interactionHint": "Click to toggle the crossing signal phase; move pointer to sweep the neon corner billboard sheen.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "trafficDensity",
+          "label": "Traffic Density",
+          "min": 0.3,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "pedestrianWave",
+          "label": "Pedestrian Wave",
+          "min": 0.3,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "select",
+          "key": "signalMode",
+          "label": "Signal Phase",
+          "default": "auto-phrase",
+          "options": [
+            {
+              "value": "auto-phrase",
+              "label": "Auto Phrase"
+            },
+            {
+              "value": "traffic",
+              "label": "Traffic"
+            },
+            {
+              "value": "scramble",
+              "label": "Scramble"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "neonSignage",
+          "label": "Neon Billboards",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "toggle",
+          "key": "rainGloss",
+          "label": "Rain Gloss",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-arc-de-triomphe",
+      "name": "Étoile 12-Avenue Roundabout",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "Top-down Parisian Place Charles de Gaulle roundabout with 12 radiating avenues, swirling multi-lane headlight ribbons, and the glowing Arc de Triomphe.",
+      "tags": [
+        "paris",
+        "roundabout",
+        "traffic",
+        "arc-de-triomphe",
+        "radial",
+        "aerial"
+      ],
+      "energyRange": [
+        0.1,
+        0.95
+      ],
+      "bestFor": [
+        "gypsy jazz",
+        "waltz",
+        "walking bass",
+        "mesmerizing loops"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.25,
+        "bloom": 0.48
+      },
+      "interactionHint": "Move pointer to steer roundabout glow; click to pulse the eternal flame outward down all avenues.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "avenues",
+          "label": "Radial Avenues",
+          "min": 6,
+          "max": 16,
+          "step": 2,
+          "default": 12
+        },
+        {
+          "type": "range",
+          "key": "carCount",
+          "label": "Car Count",
+          "min": 24,
+          "max": 100,
+          "step": 4,
+          "default": 64
+        },
+        {
+          "type": "range",
+          "key": "ringLanes",
+          "label": "Ring Lanes",
+          "min": 3,
+          "max": 7,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "key": "headlightTrails",
+          "label": "Light Trails",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.72
+        },
+        {
+          "type": "toggle",
+          "key": "archGlow",
+          "label": "Eternal Flame",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-golden-gate-traffic",
+      "name": "Golden Gate Twilight Bridge",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "Iconic Art Deco International Orange suspension bridge spanning SF bay reflections, vibrating cables, drifting fog banks, and flowing twilight traffic ribbons.",
+      "tags": [
+        "golden-gate",
+        "san-francisco",
+        "bridge",
+        "traffic",
+        "landmark",
+        "usa"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "west coast cool jazz",
+        "ballads",
+        "sunset groove",
+        "roadtrip"
+      ],
+      "defaultParams": {
+        "palette": "solar-flare",
+        "trail": 0.14,
+        "bloom": 0.45
+      },
+      "interactionHint": "Move pointer vertically to lift or lower the bay fog bank; click to pulse bridge deck beacons.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "trafficFlow",
+          "label": "Traffic Speed",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "fogLayer",
+          "label": "Bay Fog Bank",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.42
+        },
+        {
+          "type": "range",
+          "key": "cableVibration",
+          "label": "Cable Harmonics",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.65
+        },
+        {
+          "type": "select",
+          "key": "timeOfDay",
+          "label": "Sky Mood",
+          "default": "twilight",
+          "options": [
+            {
+              "value": "twilight",
+              "label": "Twilight"
+            },
+            {
+              "value": "golden",
+              "label": "Golden Hour"
+            },
+            {
+              "value": "midnight",
+              "label": "Midnight"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "waterShimmer",
+          "label": "Water Shimmer",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-times-square",
+      "name": "Times Square Bowtie Traffic",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "Aerial Manhattan bowtie intersection of Broadway & 7th Ave with yellow NYC cab streams, kinetic neon billboards, and sweeping skybeams.",
+      "tags": [
+        "times-square",
+        "nyc",
+        "broadway",
+        "traffic",
+        "taxi",
+        "landmark",
+        "usa"
+      ],
+      "energyRange": [
+        0.15,
+        1
+      ],
+      "bestFor": [
+        "bebop",
+        "nyc jazz",
+        "big band shout",
+        "encore"
+      ],
+      "defaultParams": {
+        "palette": "neon-tokyo",
+        "trail": 0.18,
+        "bloom": 0.52
+      },
+      "interactionHint": "Move pointer to steer Broadway spotlights; click to fire a golden marquee strobe wave.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "cabDensity",
+          "label": "NYC Cabs",
+          "min": 12,
+          "max": 56,
+          "step": 4,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "key": "marqueeIntensity",
+          "label": "Billboard Glow",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "skybeams",
+          "label": "Broadway Beams",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "crosswalkPulse",
+          "label": "Crosswalk Pulse",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-liberty-harbor",
+      "name": "Statue of Liberty & Harbor",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "WPA / Art Deco silkscreen vista of Lady Liberty with radiating crown halo, glowing torch beacon, stepped skyline, and geometric harbor fireworks.",
+      "tags": [
+        "statue-of-liberty",
+        "nyc",
+        "patriotic",
+        "usa",
+        "fireworks",
+        "landmark",
+        "wpa"
+      ],
+      "energyRange": [
+        0.05,
+        1
+      ],
+      "bestFor": [
+        "patriotic concert",
+        "americana",
+        "finale",
+        "encore"
+      ],
+      "defaultParams": {
+        "palette": "copper-patina",
+        "trail": 0.16,
+        "bloom": 0.48
+      },
+      "interactionHint": "Click anywhere in the harbor sky to launch a geometric firework starburst.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "fireworkRate",
+          "label": "Fireworks",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.1,
+          "default": 0.85
+        },
+        {
+          "type": "range",
+          "key": "crownRays",
+          "label": "Crown Rays",
+          "min": 5,
+          "max": 15,
+          "step": 2,
+          "default": 7
+        },
+        {
+          "type": "range",
+          "key": "harborReflection",
+          "label": "Water Glow",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.72
+        },
+        {
+          "type": "select",
+          "key": "decoStyle",
+          "label": "Poster Style",
+          "default": "wpa-poster",
+          "options": [
+            {
+              "value": "wpa-poster",
+              "label": "WPA Poster"
+            },
+            {
+              "value": "gilded-deco",
+              "label": "Gilded Deco"
+            },
+            {
+              "value": "midnight-glow",
+              "label": "Midnight"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "torchFlare",
+          "label": "Torch Flare",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-national-mall-monument",
+      "name": "National Mall Reflecting Pool",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "Symmetrical architectural vista of the Washington Monument mirrored in the Reflecting Pool with patriotic sunburst rays, flanking trees, and July 4th starbursts.",
+      "tags": [
+        "washington-monument",
+        "dc",
+        "patriotic",
+        "usa",
+        "reflecting-pool",
+        "landmark"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "patriotic anthem",
+        "brass fanfare",
+        "concert opener",
+        "americana"
+      ],
+      "defaultParams": {
+        "palette": "blue-note",
+        "trail": 0.14,
+        "bloom": 0.42
+      },
+      "interactionHint": "Click to launch a symmetrical pair of celebration fireworks over the monument.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "starRings",
+          "label": "Star Halo Rings",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "key": "stripeCount",
+          "label": "Sunburst Stripes",
+          "min": 7,
+          "max": 19,
+          "step": 2,
+          "default": 13
+        },
+        {
+          "type": "range",
+          "key": "poolRipple",
+          "label": "Pool Ripple",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5
+        },
+        {
+          "type": "select",
+          "key": "season",
+          "label": "Season",
+          "default": "july-fourth",
+          "options": [
+            {
+              "value": "cherry-blossom",
+              "label": "Cherry Blossom"
+            },
+            {
+              "value": "july-fourth",
+              "label": "July 4th"
+            },
+            {
+              "value": "twilight-gold",
+              "label": "Twilight Gold"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "fireworks",
+          "label": "Fireworks",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "landmark-americana-stars-stripes",
+      "name": "Patriotic Art Deco Banner",
+      "category": "landmarks",
+      "engine": "canvas2d",
+      "description": "1940s gilded Jazz-at-Lincoln-Center patriotic banner with billowing geometric stripes, rotating 5-point star constellations, and brass sunburst chevrons.",
+      "tags": [
+        "patriotic",
+        "usa",
+        "stars",
+        "stripes",
+        "americana",
+        "art-deco",
+        "flag"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "patriotic encore",
+        "big band parade",
+        "swing anthem",
+        "july 4th"
+      ],
+      "defaultParams": {
+        "palette": "velvet-crimson",
+        "trail": 0.12,
+        "bloom": 0.35,
+        "decoFrame": "ziggurat-corner",
+        "decoAccent": 0.55
+      },
+      "interactionHint": "Move pointer to wave the banner; click to ripple a golden star salute across the field.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "stripeWave",
+          "label": "Ribbon Wave",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.8
+        },
+        {
+          "type": "range",
+          "key": "starField",
+          "label": "Star Count",
+          "min": 13,
+          "max": 50,
+          "step": 1,
+          "default": 25
+        },
+        {
+          "type": "range",
+          "key": "ribbonCount",
+          "label": "Stripes",
+          "min": 7,
+          "max": 17,
+          "step": 2,
+          "default": 13
+        },
+        {
+          "type": "select",
+          "key": "style",
+          "label": "Banner Style",
+          "default": "deco-banner",
+          "options": [
+            {
+              "value": "deco-banner",
+              "label": "Deco Banner"
+            },
+            {
+              "value": "radial-shield",
+              "label": "Radial Shield"
+            },
+            {
+              "value": "parade-chevrons",
+              "label": "Chevrons"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "gilding",
+          "label": "Gold Trim",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.72
+        }
+      ]
+    },
+    {
+      "id": "diag-trumpet-valves",
+      "name": "Trumpet Valve & Bore Cutaway",
+      "category": "diagnostics",
+      "engine": "canvas2d",
+      "description": "Technical blueprint cutaway of a jazz Bb trumpet showing 3 piston valves pumping in fingering combinations, airflow routing, standing waves, and bell radiation lobes.",
+      "tags": [
+        "trumpet",
+        "diagnostic",
+        "blueprint",
+        "valves",
+        "brass",
+        "acoustics",
+        "jazz"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "trumpet solo",
+        "horn section",
+        "technical showcase",
+        "hard bop"
+      ],
+      "defaultParams": {
+        "palette": "cyber-cyan",
+        "trail": 0.12,
+        "bloom": 0.35
+      },
+      "interactionHint": "Click to trigger a fresh valve fingering chord; move pointer to tilt harmonic pressure display.",
+      "customParams": [
+        {
+          "type": "select",
+          "key": "harmonicMode",
+          "label": "Flow Mode",
+          "default": "standing-wave",
+          "options": [
+            {
+              "value": "standing-wave",
+              "label": "Standing Wave"
+            },
+            {
+              "value": "airflow-particles",
+              "label": "Airflow Dots"
+            },
+            {
+              "value": "pressure-heat",
+              "label": "Pressure Map"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "key": "valveSpeed",
+          "label": "Valve Speed",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "bellRadiation",
+          "label": "Bell Radiation",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "blueprintGrid",
+          "label": "Blueprint Grid",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "telemetry",
+          "label": "Hz Telemetry",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diag-saxophone-bore",
+      "name": "Saxophone Keywork & Bore",
+      "category": "diagnostics",
+      "engine": "canvas2d",
+      "description": "Precision blueprint of a curved tenor saxophone displaying animated tone-hole key cups, magnified oscillating cane reed, standing pressure nodes, and overtone dial.",
+      "tags": [
+        "saxophone",
+        "diagnostic",
+        "blueprint",
+        "reed",
+        "keywork",
+        "jazz",
+        "woodwind"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "sax solo",
+        "ballads",
+        "bebop lines",
+        "modal jazz"
+      ],
+      "defaultParams": {
+        "palette": "golden-brass",
+        "trail": 0.14,
+        "bloom": 0.35
+      },
+      "interactionHint": "Move pointer vertically to adjust airflow intensity; click to trigger an overtone key ripple.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "padCount",
+          "label": "Key Pads",
+          "min": 6,
+          "max": 14,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "range",
+          "key": "reedZoom",
+          "label": "Reed Zoom",
+          "min": 0.4,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "airflowGlow",
+          "label": "Bore Airflow",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "toggle",
+          "key": "blueprintGrid",
+          "label": "Blueprint Grid",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "overtoneDial",
+          "label": "Overtone Dial",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diag-grand-piano-action",
+      "name": "Grand Piano Action & Harp",
+      "category": "diagnostics",
+      "engine": "canvas2d",
+      "description": "Split acoustic cutaway showing the cast-iron grand piano harp with vibrating transverse strings above an animated key, whippen, felt hammer, and damper mechanism.",
+      "tags": [
+        "piano",
+        "diagnostic",
+        "blueprint",
+        "hammer",
+        "harp",
+        "strings",
+        "jazz"
+      ],
+      "energyRange": [
+        0.05,
+        0.95
+      ],
+      "bestFor": [
+        "piano solo",
+        "comping",
+        "ballads",
+        "cocktail jazz"
+      ],
+      "defaultParams": {
+        "palette": "champagne-noir",
+        "trail": 0.14,
+        "bloom": 0.3
+      },
+      "interactionHint": "Click to strike the hero felt hammer and send a soundboard resonance ripple.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "stringCount",
+          "label": "Harp Strings",
+          "min": 18,
+          "max": 48,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "key": "damperPedal",
+          "label": "Sustain Pedal",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.55
+        },
+        {
+          "type": "range",
+          "key": "soundboardWaves",
+          "label": "Resonance Ripples",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        },
+        {
+          "type": "toggle",
+          "key": "hammerDetail",
+          "label": "Hammer Action",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "schematicLines",
+          "label": "Schematic Grid",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diag-upright-bass-bridge",
+      "name": "Upright Bass Acoustics",
+      "category": "diagnostics",
+      "engine": "canvas2d",
+      "description": "Symmetrical acoustic blueprint of an upright double bass with 4 wound strings, carved f-hole Chladni resonance contours, rocking maple bridge gauge, and sub-bass oscilloscope.",
+      "tags": [
+        "bass",
+        "upright",
+        "diagnostic",
+        "blueprint",
+        "f-hole",
+        "chladni",
+        "jazz"
+      ],
+      "energyRange": [
+        0.05,
+        0.9
+      ],
+      "bestFor": [
+        "upright bass solo",
+        "walking bass",
+        "rubato intro",
+        "duo"
+      ],
+      "defaultParams": {
+        "palette": "amber-vinyl",
+        "trail": 0.14,
+        "bloom": 0.32
+      },
+      "interactionHint": "Click to pluck all 4 wound strings; move pointer horizontally to choose pluck position.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "chladniPlate",
+          "label": "Chladni Glow",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "pluckDecay",
+          "label": "String Decay",
+          "min": 0.3,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.9
+        },
+        {
+          "type": "toggle",
+          "key": "harmonicOverlay",
+          "label": "Harmonic Envelope",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "bridgeGauge",
+          "label": "Bridge Gauge",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "blueprintGrid",
+          "label": "Blueprint Grid",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diag-drum-kit-telemetry",
+      "name": "Drum Kit Overhead Telemetry",
+      "category": "diagnostics",
+      "engine": "canvas2d",
+      "description": "Overhead acoustic blueprint of a 4-piece jazz trap kit displaying Bessel drumhead vibration rings, bronze cymbal shimmers, stick impact vectors, and 4-beat metronome ring.",
+      "tags": [
+        "drums",
+        "diagnostic",
+        "blueprint",
+        "cymbals",
+        "percussion",
+        "jazz",
+        "telemetry"
+      ],
+      "energyRange": [
+        0.1,
+        1
+      ],
+      "bestFor": [
+        "drum solo",
+        "trading fours",
+        "swing ride",
+        "odd meter"
+      ],
+      "defaultParams": {
+        "palette": "midnight-jazz",
+        "trail": 0.16,
+        "bloom": 0.42
+      },
+      "interactionHint": "Click directly on any drum or cymbal to trigger a live impact ripple.",
+      "customParams": [
+        {
+          "type": "range",
+          "key": "cymbalShimmer",
+          "label": "Cymbal Shimmer",
+          "min": 0.3,
+          "max": 1.8,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "key": "membraneModes",
+          "label": "Nodal Rings",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "toggle",
+          "key": "metronomeRing",
+          "label": "Metronome Ring",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "stickVectors",
+          "label": "Stick Vectors",
+          "default": true
+        },
+        {
+          "type": "toggle",
+          "key": "blueprintGrid",
+          "label": "Blueprint Grid",
           "default": true
         }
       ]

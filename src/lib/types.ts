@@ -166,6 +166,8 @@ export const PARAM_RANGES: Record<keyof NumericSceneParams, { min: number; max: 
 
 export type SceneCategory =
   | 'art-deco'
+  | 'landmarks'
+  | 'diagnostics'
   | 'slice-of-life'
   | 'escher'
   | 'oscilloscope'
@@ -180,6 +182,8 @@ export type SceneCategory =
 
 export const CATEGORY_LABELS: Record<SceneCategory, string> = {
   'art-deco': 'Art Deco & Geometric',
+  landmarks: 'Landmarks & Traffic',
+  diagnostics: 'Instrument Diagnostics',
   'slice-of-life': 'Slice of Life',
   escher: 'Escher & Op-Art',
   oscilloscope: 'Oscilloscope',
@@ -330,6 +334,24 @@ export interface ShowCue {
   notes?: string;
 }
 
+export type KeyframeKind = 'param' | 'color' | 'toggle' | 'scene' | 'click';
+
+export interface Keyframe {
+  id: string;
+  time: number; // seconds along song timeline
+  kind: KeyframeKind;
+  target: string; // e.g. 'intensity', 'hueShift', 'decoAccent', 'custom.rayCount', 'palette', 'customColors', 'decoFrame', 'decoMotif', 'audioFocus', 'scene', 'stageClick'
+  value:
+    | number
+    | string
+    | boolean
+    | [string, string, string, string]
+    | { x: number; y: number }
+    | { sceneId: string; transition?: CueTransition };
+  easing?: EasingType;
+  label?: string;
+}
+
 export interface ShowTrackMeta {
   title: string;
   artist?: string;
@@ -344,6 +366,7 @@ export interface ShowTrack {
   version: '1.0';
   meta: ShowTrackMeta;
   cues: ShowCue[];
+  keyframes?: Keyframe[];
 }
 
 export interface OfflineAnalysisSection {

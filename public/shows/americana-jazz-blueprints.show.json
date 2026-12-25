@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Americana & Jazz Blueprints",
+    "artist": "Nocturne Viz Brass & Rhythm",
+    "duration": 192,
+    "bpm": 120,
+    "timeSignature": "4/4",
+    "moodArc": "From Shibuya & Parisian traffic vortices across US landmarks and patriotic fanfare into acoustic cutaway blueprints of trumpet, saxophone, bass, and drums",
+    "globalPalette": "golden-brass"
+  },
+  "cues": [
+    {
+      "id": "ab-1-shibuya",
+      "name": "Shibuya Scramble",
+      "startTime": 0,
+      "endTime": 24,
+      "sceneId": "landmark-shibuya-crossing",
+      "transition": { "type": "shape-morph", "duration": 1.6, "easing": "easeInOutCubic" },
+      "params": { "palette": "neon-tokyo", "intensity": 1.05, "speed": 1.0, "audioFocus": "full", "custom": { "trafficDensity": 1.1, "pedestrianWave": 1.0, "signalMode": "auto-phrase", "neonSignage": 0.85, "rainGloss": true } }
+    },
+    {
+      "id": "ab-2-etoile",
+      "name": "Étoile Roundabout",
+      "startTime": 24,
+      "endTime": 48,
+      "sceneId": "landmark-arc-de-triomphe",
+      "transition": { "type": "deco-fan-unfold", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "amber-vinyl", "intensity": 1.0, "speed": 1.0, "audioFocus": "bass", "custom": { "avenues": 12, "carCount": 68, "ringLanes": 5, "headlightTrails": 0.78, "archGlow": true } }
+    },
+    {
+      "id": "ab-3-goldengate",
+      "name": "Golden Gate Twilight",
+      "startTime": 48,
+      "endTime": 72,
+      "sceneId": "landmark-golden-gate-traffic",
+      "transition": { "type": "ribbon-weave-morph", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "solar-flare", "intensity": 1.05, "speed": 0.95, "audioFocus": "lowMid", "custom": { "trafficFlow": 1.1, "fogLayer": 0.42, "cableVibration": 0.72, "timeOfDay": "twilight", "waterShimmer": true } }
+    },
+    {
+      "id": "ab-4-liberty",
+      "name": "Liberty Harbor",
+      "startTime": 72,
+      "endTime": 96,
+      "sceneId": "landmark-liberty-harbor",
+      "transition": { "type": "ziggurat-iris", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "copper-patina", "intensity": 1.12, "speed": 1.0, "audioFocus": "full", "custom": { "fireworkRate": 0.9, "crownRays": 7, "harborReflection": 0.75, "decoStyle": "wpa-poster", "torchFlare": true } }
+    },
+    {
+      "id": "ab-5-americana",
+      "name": "Stars & Stripes Fanfare",
+      "startTime": 96,
+      "endTime": 120,
+      "sceneId": "landmark-americana-stars-stripes",
+      "transition": { "type": "chevron-louver-wipe", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "velvet-crimson", "intensity": 1.08, "speed": 1.0, "audioFocus": "mid", "decoFrame": "ziggurat-corner", "decoAccent": 0.55, "custom": { "stripeWave": 0.85, "starField": 25, "ribbonCount": 13, "style": "radial-shield", "gilding": 0.78 } }
+    },
+    {
+      "id": "ab-6-trumpet",
+      "name": "Trumpet Bore Schematic",
+      "startTime": 120,
+      "endTime": 144,
+      "sceneId": "diag-trumpet-valves",
+      "transition": { "type": "diamond-tile-morph", "duration": 1.9, "easing": "easeInOutCubic" },
+      "params": { "palette": "cyber-cyan", "intensity": 1.08, "speed": 1.0, "audioFocus": "mid", "custom": { "harmonicMode": "standing-wave", "valveSpeed": 1.1, "bellRadiation": 1.05, "blueprintGrid": true, "telemetry": true } }
+    },
+    {
+      "id": "ab-7-sax",
+      "name": "Saxophone Keywork Solo",
+      "startTime": 144,
+      "endTime": 168,
+      "sceneId": "diag-saxophone-bore",
+      "transition": { "type": "kaleido-shard-morph", "duration": 1.8, "easing": "easeInOutCubic" },
+      "params": { "palette": "golden-brass", "intensity": 1.05, "speed": 1.0, "audioFocus": "highMid", "custom": { "padCount": 10, "reedZoom": 1.05, "airflowGlow": 1.1, "blueprintGrid": true, "overtoneDial": true } }
+    },
+    {
+      "id": "ab-8-drums",
+      "name": "Trap Kit Telemetry",
+      "startTime": 168,
+      "endTime": 192,
+      "sceneId": "diag-drum-kit-telemetry",
+      "transition": { "type": "shape-morph", "duration": 1.7, "easing": "easeInOutCubic" },
+      "params": { "palette": "midnight-jazz", "intensity": 1.15, "speed": 1.0, "audioFocus": "beat", "custom": { "cymbalShimmer": 1.15, "membraneModes": 3, "metronomeRing": true, "stickVectors": true, "blueprintGrid": true } }
+    }
+  ],
+  "keyframes": [
+    { "id": "ab-kf-1", "time": 12.0, "kind": "click", "target": "stageClick", "value": { "x": 0.5, "y": 0.5 }, "label": "Toggle Scramble" },
+    { "id": "ab-kf-2", "time": 80.0, "kind": "click", "target": "stageClick", "value": { "x": 0.3, "y": 0.25 }, "label": "Harbor Burst L" },
+    { "id": "ab-kf-3", "time": 86.0, "kind": "click", "target": "stageClick", "value": { "x": 0.72, "y": 0.22 }, "label": "Harbor Burst R" },
+    { "id": "ab-kf-4", "time": 130.0, "kind": "param", "target": "custom.bellRadiation", "value": 1.45, "easing": "sinePulse" },
+    { "id": "ab-kf-5", "time": 176.0, "kind": "click", "target": "stageClick", "value": { "x": 0.62, "y": 0.42 }, "label": "Ride Cymbal Ping" }
+  ]
+}
